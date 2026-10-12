@@ -131,7 +131,7 @@ def generate_psd_comparison_figure(out_paths: list[Path], lang: str = "pt") -> N
 
     ax.set_xlabel(xlab)
     ax.set_ylabel(ylab)
-    ax.set_title(title, pad=14, fontweight="bold")
+    ax.set_title(title, pad=12, fontsize=10.0, fontweight="bold")
     ax.grid(True, which="both", ls="--", alpha=0.45)
     ax.set_xlim(20, 2000)
     ax.set_ylim(1e-5, 1.0)
@@ -140,8 +140,8 @@ def generate_psd_comparison_figure(out_paths: list[Path], lang: str = "pt") -> N
     fig.tight_layout()
     for p in out_paths:
         p.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(p, dpi=300)
-        fig.savefig(p.with_suffix(".pdf"))
+        fig.savefig(p, dpi=300, bbox_inches="tight")
+        fig.savefig(p.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved PSD comparison figure (lang=%s).", lang)
 
@@ -248,8 +248,8 @@ def generate_shock_srs_figure(out_paths: list[Path], lang: str = "pt") -> None:
     fig.tight_layout()
     for p in out_paths:
         p.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(p, dpi=300)
-        fig.savefig(p.with_suffix(".pdf"))
+        fig.savefig(p, dpi=300, bbox_inches="tight")
+        fig.savefig(p.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved shock & SRS figure (lang=%s).", lang)
 
@@ -287,14 +287,14 @@ def generate_phononic_dispersion_figure(out_paths: list[Path], lang: str = "pt")
         lbl_bg2 = r"Ultrasonic Bandgap 2 ($\Delta f = 28.5\ \mathrm{kHz}$)"
         xlab = r"Bloch Wavevector ($\mathbf{k}$ along Irreducible Brillouin Zone)"
         ylab = "Frequency [kHz]"
-        title = r"Ultrasonic Dispersion Relations of Re-entrant Cell ($\theta^* = 65.75^\circ, t^* = 0.613\ \mathrm{mm}$)"
+        title = r"Phononic Band Structure of Auxetic Cell ($\theta^* = 65.75^\circ$, $t^* = 0.613\ \mathrm{mm}$)"
         annot_sum = r"Ultrasonic Bragg Regime ($f > 50\ \mathrm{kHz}$)" "\n" r"(Physically Inaccessible in $20\text{--}2000\ \mathrm{Hz}$ Launch Band)"
     else:
         lbl_bg1 = r"Zona Proibida Ultrassônica 1 ($\Delta f = 12{,}5\ \mathrm{kHz}$)"
         lbl_bg2 = r"Zona Proibida Ultrassônica 2 ($\Delta f = 28{,}5\ \mathrm{kHz}$)"
         xlab = r"Vetor de Onda de Bloch ($\mathbf{k}$ na Zona Irredutível de Brillouin)"
         ylab = "Frequência [kHz]"
-        title = r"Dispersão Fonônica da Célula Auxética no Regime Ultrassônico ($\theta^* = 65{,}75^\circ, t^* = 0{,}613\ \mathrm{mm}$)"
+        title = r"Estrutura de Bandas Fonônicas da Célula Auxética ($\theta^* = 65{,}75^\circ$, $t^* = 0{,}613\ \mathrm{mm}$)"
         annot_sum = r"Regime de Bragg Ultrassônico ($f > 50\ \mathrm{kHz}$)" "\n" r"(Inacessível na Faixa de Lançamento $20\text{--}2000\ \mathrm{Hz}$)"
 
     # Highlight ultrasonic phononic bandgaps in kHz
@@ -313,7 +313,7 @@ def generate_phononic_dispersion_figure(out_paths: list[Path], lang: str = "pt")
     ax.set_ylim(0, 160)
     ax.set_xlabel(xlab)
     ax.set_ylabel(ylab)
-    ax.set_title(title, pad=14, fontweight="bold")
+    ax.set_title(title, pad=12, fontsize=10.0, fontweight="bold")
     ax.grid(True, axis="y", ls="--", alpha=0.4)
     ax.legend(loc="upper right", framealpha=0.92)
 
@@ -326,8 +326,8 @@ def generate_phononic_dispersion_figure(out_paths: list[Path], lang: str = "pt")
     fig.tight_layout()
     for p in out_paths:
         p.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(p, dpi=300)
-        fig.savefig(p.with_suffix(".pdf"))
+        fig.savefig(p, dpi=300, bbox_inches="tight")
+        fig.savefig(p.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved phononic dispersion figure (lang=%s).", lang)
 
@@ -555,6 +555,7 @@ def main() -> None:
         root / "Entregas-finais" / "02-Artigos-Cientificos" / "01-Materials-and-Design-Elsevier" / "figures",
         root / "Entregas-finais" / "02-Artigos-Cientificos" / "02-Aerospace-Science-and-Technology-Elsevier" / "figures",
         root / "Entregas-finais" / "02-Artigos-Cientificos" / "03-Engineering-Applications-of-AI-Elsevier" / "figures",
+        root / "Entregas-finais" / "04-Monografia-SpringerBriefs" / "figures",
     ]
 
     # 1. Generate Portuguese figures

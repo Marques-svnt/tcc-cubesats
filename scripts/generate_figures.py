@@ -302,11 +302,12 @@ def update_all_figures() -> None:
         root_dir / "Entregas-finais" / "03-TCC-Graduacao-UESC" / "figuras",
     ]
 
-    # English destination directories (Elsevier scientific articles)
+    # English destination directories (Elsevier scientific articles & SpringerBriefs monograph)
     en_dirs = [
         root_dir / "Entregas-finais" / "02-Artigos-Cientificos" / "01-Materials-and-Design-Elsevier" / "figures",
         root_dir / "Entregas-finais" / "02-Artigos-Cientificos" / "02-Aerospace-Science-and-Technology-Elsevier" / "figures",
         root_dir / "Entregas-finais" / "02-Artigos-Cientificos" / "03-Engineering-Applications-of-AI-Elsevier" / "figures",
+        root_dir / "Entregas-finais" / "04-Monografia-SpringerBriefs" / "figures",
     ]
 
     logger.info("Generating Portuguese figures in %d directories...", len(pt_dirs))
