@@ -51,7 +51,7 @@ def generate_resnet_telemetry_dashboard(out_paths: list[Path]) -> None:
     
     # 1. Train surrogate model to capture real loss history across 350 epochs
     dataset_path = Path("data/cubesat_fea_doe_dataset.csv")
-    x_raw, y_raw, _, _ = load_fea_dataset(dataset_path)
+    x_raw, y_raw, *_ = load_fea_dataset(dataset_path)
     
     epochs = 350
     _, _, history = train_surrogate_model(x_raw, y_raw, epochs=epochs, batch_size=32, random_seed=42)
@@ -157,7 +157,7 @@ def generate_neural_response_surface_doe(out_paths: list[Path]) -> None:
     """Generates 3D neural surrogate response surfaces of f1 and peak stress vs 250 LHS DoE points."""
     logger.info("Generating 3D neural surrogate response surfaces and DoE distribution...")
     dataset_path = Path("data/cubesat_fea_doe_dataset.csv")
-    x_raw, y_raw, _, _ = load_fea_dataset(dataset_path)
+    x_raw, y_raw, *_ = load_fea_dataset(dataset_path)
 
     theta_samples = x_raw[:, 0]  # theta in degrees
     t_samples = x_raw[:, 1]      # wall thickness t in mm
@@ -224,9 +224,14 @@ def generate_neural_response_surface_doe(out_paths: list[Path]) -> None:
     logger.info("Saved neural_response_surface_doe_sampling.png.")
 
 
-def generate_fem_modal_contour_figure(out_paths: list[Path]) -> None:
-    """Generates 3D FEA modal displacement contour map for fundamental mode f1 = 579.62 Hz."""
-    logger.info("Generating 3D FEA modal vibration contour figure...")
+def generate_fem_modal_contour_figure(out_paths: list[Path], lang: str = "en") -> None:
+    """Generates continuous 3D FEA modal displacement contour map for Mode 1 fundamental vibration.
+
+    Args:
+        out_paths: List of output image file paths.
+        lang: Language for plot labels and annotations ('en' or 'pt').
+    """
+    logger.info("Generating 3D FEA Mode 1 modal displacement contour figure (lang=%s)...", lang)
     fig, ax = plt.subplots(figsize=(8.8, 6.2), dpi=300)
 
     # Draw isometric 3D FEA chassis with continuous modal displacement color gradient
@@ -320,14 +325,35 @@ def generate_fem_modal_contour_figure(out_paths: list[Path]) -> None:
     bot_frame = [iso(-W/2, -D/2, 0), iso(W/2, -D/2, 0), iso(W/2, D/2, 0), iso(-W/2, D/2, 0)]
     ax.add_patch(plt.Polygon(bot_frame, fill=False, edgecolor="#1B365D", lw=2.2, ls="--", zorder=1))
 
+    if lang == "pt":
+        callout_text = (
+            r"$\mathbf{Modo\ 1:\ Flexo-Cisalhamento\ Acoplado}$" "\n"
+            r"$\mathbf{f_1 = 579{,}62\ Hz}$ (Engastado nos Trilhos)" "\n"
+            r"$\mathbf{f_1 = 304{,}10\ Hz}$ (Condição Flexível no P-POD)" "\n"
+            r"Limite Desacoplamento NASA GEVS: $f_1 \geq 100{,}0\ \mathrm{Hz}$" "\n"
+            r"Margem de Segurança: $\mathbf{MS_{f1} = +4{,}80}$"
+        )
+        base_label = r"$\mathbf{\Delta = 0{,}00\ (Interface\ Engastada\ dos\ Trilhos\ do\ Dispensador)}$"
+        title_text = r"Pós-Processamento Modal por Elementos Finitos: Primeiro Modo Natural ($f_1 = 579{,}62\ \mathrm{Hz}$)"
+        cbar_label = r"Deslocamento Modal Normalizado $\|\mathbf{\Phi}_1\| / \|\mathbf{\Phi}_1\|_{\mathrm{max}}$"
+        cbar_ticklabels = ["0,00 (Base Fixa)", "0,25", "0,50", "0,75", "1,00 (Pico Antinodal)"]
+    else:
+        callout_text = (
+            r"$\mathbf{Mode\ 1:\ Coupled\ Flexure-Shear}$" "\n"
+            r"$\mathbf{f_1 = 579.62\ Hz}$ (Clamped Boundary)" "\n"
+            r"$\mathbf{f_1 = 304.10\ Hz}$ (Flexible P-POD Boundary)" "\n"
+            r"NASA GEVS Decoupling Limit: $f_1 \geq 100.0\ \mathrm{Hz}$" "\n"
+            r"Margin of Safety: $\mathbf{MS_{f1} = +4.80}$"
+        )
+        base_label = r"$\mathbf{\Delta = 0.00\ (Clamped\ Deployer\ Rails\ Interface)}$"
+        title_text = r"Finite Element Modal Post-Processing: First Natural Vibration Mode Shape ($f_1 = 579.62\ \mathrm{Hz}$)"
+        cbar_label = r"Normalized Modal Displacement $\|\mathbf{\Phi}_1\| / \|\mathbf{\Phi}_1\|_{\mathrm{max}}$"
+        cbar_ticklabels = ["0.00 (Fixed Base)", "0.25", "0.50", "0.75", "1.00 (Peak Antinode)"]
+
     # Technical Callout Box for Modal Frequency
     ax.text(
         -3.8, 5.2,
-        r"$\mathbf{Mode\ 1:\ Coupled\ Flexure-Shear}$" "\n"
-        r"$\mathbf{f_1 = 579.62\ Hz}$ (Clamped Boundary)" "\n"
-        r"$\mathbf{f_1 = 304.10\ Hz}$ (Flexible P-POD Boundary)" "\n"
-        r"NASA GEVS Decoupling Limit: $f_1 \geq 100.0\ \mathrm{Hz}$" "\n"
-        r"Margin of Safety: $\mathbf{MS_{f1} = +4.80}$",
+        callout_text,
         fontsize=9.2, color="#1B365D", va="center", ha="right",
         bbox=dict(boxstyle="round,pad=0.45", facecolor="#EBF5FB", edgecolor="#2980B9", lw=1.2, alpha=0.96),
         zorder=6
@@ -336,13 +362,12 @@ def generate_fem_modal_contour_figure(out_paths: list[Path]) -> None:
     # Clamped base constraint label
     ax.text(
         0.0, -2.4,
-        r"$\mathbf{\Delta = 0.00\ (Clamped\ Deployer\ Rails\ Interface)}$",
+        base_label,
         fontsize=9.0, color="#1B365D", ha="center", va="top", fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#EAEDED", edgecolor="#7F8C8D", lw=1.0)
     )
 
-    ax.set_title(r"Finite Element Modal Post-Processing: First Natural Vibration Mode Shape ($f_1 = 579.62\ \mathrm{Hz}$)",
-                 fontsize=12, fontweight="bold", color="#1B365D", pad=15)
+    ax.set_title(title_text, fontsize=11.5, fontweight="bold", color="#1B365D", pad=15)
     ax.set_xlim(-6.8, 6.2)
     ax.set_ylim(-2.8, 7.6)
     ax.set_aspect("equal")
@@ -353,9 +378,9 @@ def generate_fem_modal_contour_figure(out_paths: list[Path]) -> None:
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
     cbar = fig.colorbar(sm, ax=ax, orientation="vertical", shrink=0.65, aspect=18, pad=0.03)
-    cbar.set_label(r"Normalized Modal Displacement $\|\mathbf{\Phi}_1\| / \|\mathbf{\Phi}_1\|_{\mathrm{max}}$", fontsize=9.5, fontweight="bold")
+    cbar.set_label(cbar_label, fontsize=9.5, fontweight="bold")
     cbar.set_ticks([0.0, 0.25, 0.50, 0.75, 1.0])
-    cbar.set_ticklabels(["0.00 (Fixed Base)", "0.25", "0.50", "0.75", "1.00 (Peak Antinode)"])
+    cbar.set_ticklabels(cbar_ticklabels)
 
     fig.tight_layout()
     for p in out_paths:
@@ -363,12 +388,17 @@ def generate_fem_modal_contour_figure(out_paths: list[Path]) -> None:
         fig.savefig(p, dpi=300, bbox_inches="tight")
         fig.savefig(p.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
-    logger.info("Saved fem_modal_vibration_mode1_contour.png.")
+    logger.info("Saved fem_modal_vibration_mode1_contour (lang=%s).", lang)
 
 
-def generate_tet10_mesh_notch_zoom_figure(out_paths: list[Path]) -> None:
-    """Generates high-order Tet10 finite element mesh discretization with detailed re-entrant notch zoom."""
-    logger.info("Generating high-order Tet10 finite element mesh and notch zoom figure...")
+def generate_tet10_mesh_notch_zoom_figure(out_paths: list[Path], lang: str = "en") -> None:
+    """Generates high-order Tet10 finite element mesh discretization with detailed re-entrant notch zoom.
+
+    Args:
+        out_paths: List of output image file paths.
+        lang: Language for plot labels ('en' or 'pt').
+    """
+    logger.info("Generating high-order Tet10 finite element mesh and notch zoom figure (lang=%s)...", lang)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 5.5), dpi=300)
 
     # Subplot 1: Global Tet10 mesh of CubeSat 1U (schematic tetrahedral lattice)
@@ -405,6 +435,35 @@ def generate_tet10_mesh_notch_zoom_figure(out_paths: list[Path]) -> None:
     bot_frame = [iso(-W/2, -D/2, 0), iso(W/2, -D/2, 0), iso(W/2, D/2, 0), iso(-W/2, D/2, 0)]
     ax1.add_patch(plt.Polygon(bot_frame, fill=False, edgecolor="#2C3E50", lw=1.4, ls="--"))
 
+    if lang == "pt":
+        detail_text = "Região de Detalhe\n(Vértice Reentrante)"
+        title_a = r"(a) Discretização Global 1U (Elementos Tet10, 342.800 Nós)"
+        fillet_label = r"Raio do Entalhe na Raiz ($R_{\mathrm{notch}} = 0{,}50\ \mathrm{mm}$)"
+        strut_label = r"Paredes das Costelas ($t = 0{,}613\ \mathrm{mm}$)"
+        sing_label = r"Trajetória de Williams ($\sigma \propto r^{\lambda_1 - 1}$)"
+        annot_text = (
+            r"Malha Fina: $h_3 \leq 0{,}20\ \mathrm{mm}$" "\n"
+            r"Ordem Singularidade: $\lambda_1 \approx 0{,}70$" "\n"
+            r"ASME V&V 20: $GCI_{\mathrm{fina}} = 0{,}23\%$"
+        )
+        title_b = r"(b) Refinamento no Entalhe Reentrante ($R_{\mathrm{notch}} = 0{,}50\ \mathrm{mm}$, $h \leq 0{,}20\ \mathrm{mm}$)"
+        xlabel_b = "Coordenada X Local [mm]"
+        ylabel_b = "Coordenada Y Local [mm]"
+    else:
+        detail_text = "Detail Region\n(Re-entrant Vertex)"
+        title_a = r"(a) Global 1U Discretization (Tet10 Elements, 342,800 Nodes)"
+        fillet_label = r"Fillet Root Radius ($R_{\mathrm{notch}} = 0.50\ \mathrm{mm}$)"
+        strut_label = r"Strut Walls ($t = 0.613\ \mathrm{mm}$)"
+        sing_label = r"Williams Singularity Path ($\sigma \propto r^{\lambda_1 - 1}$)"
+        annot_text = (
+            r"Fine Mesh: $h_3 \leq 0.20\ \mathrm{mm}$" "\n"
+            r"Singularity Order: $\lambda_1 \approx 0.70$" "\n"
+            r"ASME V&V 20: $GCI_{\mathrm{fine}} = 0.23\%$"
+        )
+        title_b = r"(b) Re-entrant Notch Mesh Refinement ($R_{\mathrm{notch}} = 0.50\ \mathrm{mm}$, $h \leq 0.20\ \mathrm{mm}$)"
+        xlabel_b = "Local X Coordinate [mm]"
+        ylabel_b = "Local Y Coordinate [mm]"
+
     # Highlight inspection zoom zone with a red dashed box
     zoom_box = [
         iso(-0.8, -D/2, 1.8),
@@ -413,17 +472,16 @@ def generate_tet10_mesh_notch_zoom_figure(out_paths: list[Path]) -> None:
         iso(-0.8, -D/2, 3.0),
     ]
     ax1.add_patch(plt.Polygon(zoom_box, fill=False, edgecolor="#C0392B", lw=2.0, ls="-", zorder=7))
-    ax1.text(0.0, 2.8, "Detail Region\n(Re-entrant Vertex)", color="#C0392B", fontsize=8.5, fontweight="bold",
+    ax1.text(0.0, 2.8, detail_text, color="#C0392B", fontsize=8.5, fontweight="bold",
              ha="center", bbox=dict(boxstyle="round,pad=0.25", facecolor="#FDEDEC", edgecolor="#C0392B", lw=1.0))
 
-    ax1.set_title(r"(a) Global 1U Discretization (Tet10 Elements, 342,800 Nodes)", fontsize=10.5, fontweight="bold", pad=10)
+    ax1.set_title(title_a, fontsize=10.5, fontweight="bold", pad=10)
     ax1.set_xlim(-4.5, 4.5)
     ax1.set_ylim(-2.2, 6.2)
     ax1.set_aspect("equal")
     ax1.axis("off")
 
     # Subplot 2: Detailed Zoom of the Re-entrant Notch ($R_{\text{notch}} = 0.50$ mm)
-    # Fillet geometry of re-entrant angle
     theta_rad = np.radians(21.4)
     r_fillet = 0.50
     t_strut = 0.613
@@ -453,30 +511,28 @@ def generate_tet10_mesh_notch_zoom_figure(out_paths: list[Path]) -> None:
     phi = np.linspace(-np.pi/2 - theta_rad, np.pi/2 + theta_rad, 100)
     fx = r_fillet * np.cos(phi)
     fy = r_fillet * np.sin(phi)
-    ax2.plot(fx, fy, color="#C0392B", lw=3.0, label=r"Fillet Root Radius ($R_{\mathrm{notch}} = 0.50\ \mathrm{mm}$)")
+    ax2.plot(fx, fy, color="#C0392B", lw=3.0, label=fillet_label)
 
     # Strut outer boundary lines
     ax2.plot([fx[0], fx[0] - 1.2], [fy[0], fy[0] - 1.2 * np.tan(theta_rad)], color="#1B365D", lw=2.5)
-    ax2.plot([fx[-1], fx[-1] - 1.2], [fy[-1], fy[-1] + 1.2 * np.tan(theta_rad)], color="#1B365D", lw=2.5, label=r"Strut Walls ($t = 0.613\ \mathrm{mm}$)")
+    ax2.plot([fx[-1], fx[-1] - 1.2], [fy[-1], fy[-1] + 1.2 * np.tan(theta_rad)], color="#1B365D", lw=2.5, label=strut_label)
 
     # Highlight Williams' notch singularity stress sampling path
     r_path = np.linspace(0.50, 1.8, 30)
-    ax2.plot(r_path, np.zeros_like(r_path), color="#E67E22", lw=2.2, ls="--", label=r"Williams Singularity Path ($\sigma \propto r^{\lambda_1 - 1}$)")
+    ax2.plot(r_path, np.zeros_like(r_path), color="#E67E22", lw=2.2, ls="--", label=sing_label)
     ax2.plot(0.50, 0, marker="o", markersize=6, color="#C0392B")
 
     ax2.annotate(
-        r"Fine Mesh: $h_3 \leq 0.20\ \mathrm{mm}$" "\n"
-        r"Singularity Order: $\lambda_1 \approx 0.70$" "\n"
-        r"ASME V&V 20: $GCI_{\mathrm{fine}} = 0.23\%$",
+        annot_text,
         xy=(0.50, 0), xytext=(0.85, -0.65),
         arrowprops=dict(arrowstyle="->", color="#C0392B", lw=1.6),
         fontsize=9.0, fontweight="bold", color="#C0392B",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#FDEDEC", edgecolor="#C0392B", lw=1.1, alpha=0.96)
     )
 
-    ax2.set_title(r"(b) Re-entrant Notch Mesh Refinement ($R_{\mathrm{notch}} = 0.50\ \mathrm{mm}$, $h \leq 0.20\ \mathrm{mm}$)", fontsize=10.5, fontweight="bold", pad=10)
-    ax2.set_xlabel("Local X Coordinate [mm]")
-    ax2.set_ylabel("Local Y Coordinate [mm]")
+    ax2.set_title(title_b, fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_xlabel(xlabel_b)
+    ax2.set_ylabel(ylabel_b)
     ax2.set_xlim(-1.2, 2.0)
     ax2.set_ylim(-1.4, 1.4)
     ax2.grid(True, ls="--", alpha=0.45)
@@ -488,7 +544,7 @@ def generate_tet10_mesh_notch_zoom_figure(out_paths: list[Path]) -> None:
         fig.savefig(p, dpi=300)
         fig.savefig(p.with_suffix(".pdf"))
     plt.close(fig)
-    logger.info("Saved tet10_mesh_refinement_notch_zoom.png.")
+    logger.info("Saved tet10_mesh_refinement_notch_zoom (lang=%s).", lang)
 
 
 def main() -> None:
@@ -496,28 +552,38 @@ def main() -> None:
     logger.info("Starting synthesis of all 'Via A' automated publication figures...")
     root = Path(__file__).resolve().parent.parent
 
-    target_dirs = [
-        root / "figures",
+    pt_dirs = [
+        root / "Entregas-finais" / "03-TCC-Graduacao-UESC" / "figuras",
+        root / "Entregas-finais" / "03-TCC-Graduacao-UESC" / "04-figuras",
         root / "Entregas-finais" / "01-Tese-Exaustiva" / "figuras",
         root / "Entregas-finais" / "01-Tese-Exaustiva" / "04-figuras",
+        root / "monografia" / "figuras",
+        root / "monografia" / "04-figuras",
+    ]
+
+    en_dirs = [
+        root / "figures",
         root / "Entregas-finais" / "02-Artigos-Cientificos" / "01-Materials-and-Design-Elsevier" / "figures",
         root / "Entregas-finais" / "02-Artigos-Cientificos" / "02-Aerospace-Science-and-Technology-Elsevier" / "figures",
         root / "Entregas-finais" / "02-Artigos-Cientificos" / "03-Engineering-Applications-of-AI-Elsevier" / "figures",
-        root / "Entregas-finais" / "03-TCC-Graduacao-UESC" / "figuras",
-        root / "Entregas-finais" / "03-TCC-Graduacao-UESC" / "04-figuras",
+        root / "Entregas-finais" / "04-Monografia-SpringerBriefs" / "figures",
     ]
 
+    all_dirs = pt_dirs + en_dirs
+
     # 1. ResNet Training Telemetry Dashboard (EAAI-1)
-    generate_resnet_telemetry_dashboard([d / "resnet_training_telemetry_dashboard.png" for d in target_dirs])
+    generate_resnet_telemetry_dashboard([d / "resnet_training_telemetry_dashboard.png" for d in all_dirs])
 
     # 2. 3D Neural Response Surface & DoE Samples (EAAI-2)
-    generate_neural_response_surface_doe([d / "neural_response_surface_doe_sampling.png" for d in target_dirs])
+    generate_neural_response_surface_doe([d / "neural_response_surface_doe_sampling.png" for d in all_dirs])
 
-    # 3. 3D FEA Modal Vibration Mode 1 Shape (AST-2)
-    generate_fem_modal_contour_figure([d / "fem_modal_vibration_mode1_contour.png" for d in target_dirs])
+    # 3. 3D FEA Modal Vibration Mode 1 Shape (AST-2 / Fig 12 TCC)
+    generate_fem_modal_contour_figure([d / "fem_modal_vibration_mode1_contour.png" for d in pt_dirs], lang="pt")
+    generate_fem_modal_contour_figure([d / "fem_modal_vibration_mode1_contour.png" for d in en_dirs], lang="en")
 
-    # 4. Tet10 Mesh Refinement & Notch Detail (M&D-2)
-    generate_tet10_mesh_notch_zoom_figure([d / "tet10_mesh_refinement_notch_zoom.png" for d in target_dirs])
+    # 4. Tet10 Mesh Refinement & Notch Detail (M&D-2 / Fig 7 TCC)
+    generate_tet10_mesh_notch_zoom_figure([d / "tet10_mesh_refinement_notch_zoom.png" for d in pt_dirs], lang="pt")
+    generate_tet10_mesh_notch_zoom_figure([d / "tet10_mesh_refinement_notch_zoom.png" for d in en_dirs], lang="en")
 
     logger.info("Successfully synthesized and synchronized all 4 'Via A' publication figures!")
 
