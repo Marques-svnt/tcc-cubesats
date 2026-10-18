@@ -197,7 +197,8 @@ class OpenSourceQualificationPipeline:
 
         # 5. Aerospace Qualification Quality Gates
         is_gevs = fea_res.is_gevs_compliant
-        is_fully = is_gevs and disp_res.has_target_bandgap and shock_res.is_shock_qualified
+        # GSFC-STD-7000A has no phononic-bandgap requirement; the Bloch result is reported, not gated
+        is_fully = is_gevs and shock_res.is_shock_qualified
 
         if is_fully:
             notes.append("Candidate FULLY QUALIFIED for flight under NASA GSFC-STD-7000A.")

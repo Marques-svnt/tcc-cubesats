@@ -1,0 +1,26 @@
+{
+  "n_samples": 160,
+  "split_sizes": {
+    "train": 112,
+    "val": 24,
+    "test": 24
+  },
+  "best_epoch": 330,
+  "test_metrics": {
+    "r2_mean": 0.9582557678222656,
+    "nrmse_mean_percent": 6.1479082107543945,
+    "mae_mean": 6.858183860778809,
+    "r2_f1": 0.9754087328910828,
+    "nrmse_f1_percent": 3.795083522796631,
+    "mae_f1": 27.40342903137207,
+    "r2_stress": 0.9572864770889282,
+    "nrmse_stress_percent": 6.94895076751709,
+    "mae_stress": 0.01208600401878357,
+    "r2_grms": 0.9501639604568481,
+    "nrmse_grms_percent": 6.923799991607666,
+    "mae_grms": 0.016078034415841103,
+    "r2_transmissibility": 0.9501639008522034,
+    "nrmse_transmissibility_percent": 6.923798561096191,
+    "mae_transmissibility": 0.0011402914533391595
+  }
+}

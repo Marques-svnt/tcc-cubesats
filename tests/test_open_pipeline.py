@@ -34,7 +34,8 @@ def test_open_pipeline_single_candidate(tmp_path: Path) -> None:
 
     assert res.candidate_id == "Test_Cand_001"
     assert res.is_dfam_valid is True
-    assert res.has_phononic_bandgap is True
+    # Bragg limit f ~ c / (2 a) for a ~ 5-10 mm cells lies at tens of kHz: no gap in 200-1200 Hz
+    assert res.has_phononic_bandgap is False
     assert res.first_natural_freq_hz >= 100.0
     assert res.margin_of_safety_yield > 0.0
     assert res.fatigue_damage_steinberg <= 0.25
@@ -86,7 +87,7 @@ def test_mcp_open_tools_execution(tmp_path: Path) -> None:
 
     # 4. Bloch-Floquet tool
     bloch_res = calculate_bloch_floquet_dispersion(theta_deg=65.75, thickness_t=0.613)
-    assert bloch_res["has_target_bandgap"] is True
+    assert bloch_res["has_target_bandgap"] is False  # Bragg gaps of mm-scale cells lie at tens of kHz
 
     # 5. Separation shock tool
     shock_res = simulate_p_pod_ejection_shock_srs(cubesat_mass_kg=1.330)

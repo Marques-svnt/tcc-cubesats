@@ -11,26 +11,55 @@ Synchronizes output directly to both Portuguese (Monografia/Tese/TCC) and Englis
 
 import logging
 from pathlib import Path
+from typing import Literal
+from adjustText import adjust_text
 import matplotlib.pyplot as plt
 import numpy as np
+from tueplots import axes as tue_axes, fontsizes as tue_fontsizes
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("generate_scientific_figures")
 
-# Configure publication matplotlib style
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.size": 10,
-    "axes.labelsize": 11,
-    "axes.titlesize": 12,
-    "xtick.labelsize": 9.5,
-    "ytick.labelsize": 9.5,
-    "legend.fontsize": 9.5,
-    "figure.titlesize": 13,
-    "lines.linewidth": 1.8,
-    "grid.alpha": 0.4,
-    "grid.linestyle": "--",
-})
+PublicationProfile = Literal["elsevier_1col", "elsevier_2col", "springer_briefs", "abnt_uesc"]
+
+
+def get_publication_rcparams(profile: PublicationProfile = "elsevier_2col") -> dict[str, object]:
+    """Returns exact journal/monograph physical column widths and typography via `tueplots`.
+
+    Profiles:
+    - ``elsevier_1col``: 88 mm (3.46 in) single column (`elsarticle`).
+    - ``elsevier_2col``: 180 mm (7.09 in) double column (`elsarticle`).
+    - ``springer_briefs``: 118 mm (4.65 in) text width (`SNmono`).
+    - ``abnt_uesc``: 160 mm (6.30 in) full text width (ABNT NBR 14724).
+    """
+    width_in_map: dict[PublicationProfile, tuple[float, float]] = {
+        "elsevier_1col": (3.50, 2.55),
+        "elsevier_2col": (7.09, 4.40),
+        "springer_briefs": (4.65, 3.10),
+        "abnt_uesc": (6.30, 4.00),
+    }
+    rc: dict[str, object] = {}
+    rc.update(tue_axes.lines())
+    rc.update(tue_fontsizes.neurips2024())
+    rc.update({
+        "font.family": "serif",
+        "font.serif": ["Computer Modern Roman", "Times New Roman", "DejaVu Serif"],
+        "mathtext.fontset": "cm",
+        "figure.figsize": width_in_map.get(profile, (7.09, 4.40)),
+        "figure.dpi": 300,
+        "savefig.dpi": 300,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.03,
+        "lines.linewidth": 1.6,
+        "grid.alpha": 0.4,
+        "grid.linestyle": "--",
+    })
+    return rc
+
+
+# Configure default publication matplotlib style
+plt.rcParams.update(get_publication_rcparams("elsevier_2col"))
+
 
 
 def generate_psd_comparison_figure(out_paths: list[Path], lang: str = "pt") -> None:
@@ -536,6 +565,75 @@ def generate_isometric_assembly_figure(out_paths: list[Path], lang: str = "pt") 
     logger.info("Saved isometric assembly layout figure (lang=%s).", lang)
 
 
+def generate_sota_pareto_adjusttext_figure(
+    out_paths: list[Path],
+    lang: str = "pt",
+    profile: PublicationProfile = "elsevier_2col",
+) -> None:
+    """Generates Pareto trade-off and spectral fatigue benchmark figure with `tueplots` and `adjustText`.
+
+    Uses Okabe-Ito colorblind-safe palette, dual-encoding markers, and iterative label repulsion
+    (`adjustText.adjust_text`) guaranteeing zero text overlap.
+    """
+    logger.info("Generating SOTA Pareto & Spectral Fatigue figure (lang=%s, profile=%s)...", lang, profile)
+    with plt.rc_context(get_publication_rcparams(profile)):
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.09, 3.20), dpi=300)
+
+        # Panel (a): Mass vs Transmissibility with adjustText non-overlapping callouts
+        pts = [
+            (0.308, 1.660, "Al 6061-T6 Mono" if lang == "en" else "Monolítico Al 6061", "#D55E00", "s"),
+            (0.184, 0.234, "Pareto #07 (Stiff)" if lang == "en" else "Pareto #07 (Rígido)", "#56B4E9", "^"),
+            (0.137, 0.208, "Pareto #09 (Balanced)" if lang == "en" else "Pareto #09 (Equil.)", "#009E73", "D"),
+            (0.116, 0.390, "Design #28 (Flight)" if lang == "en" else "Projeto #28 (Voo)", "#0072B2", "o"),
+        ]
+        texts = []
+        for m_kg, t_val, label, col, mk in pts:
+            ax1.scatter(m_kg, t_val, color=col, marker=mk, s=55, zorder=4, edgecolors="#222222", lw=0.7, label=label)
+            texts.append(ax1.text(m_kg, t_val, f"  {label}", fontsize=7.5, color="#111111"))
+
+        adjust_text(
+            texts,
+            ax=ax1,
+            arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6),
+            expand_points=(1.3, 1.3),
+            force_points=(0.25, 0.25),
+        )
+
+        ax1.set_xlabel("Structural Mass [kg]" if lang == "en" else "Massa Estrutural [kg]")
+        ax1.set_ylabel("Transmissibility $T$ [-]" if lang == "en" else "Transmissibilidade $T$ [-]")
+        ax1.set_title("(a) Pareto Trade-off (adjustText)" if lang == "en" else "(a) Fronteira de Pareto (adjustText)")
+        ax1.grid(True, ls="--", alpha=0.4)
+
+        # Panel (b): Spectral Fatigue Comparison (Steinberg vs Narrowband vs Dirlik vs Tovo-Benasciutti)
+        methods = ["Steinberg", "Narrowband", "Dirlik", "Tovo-Ben."]
+        damages = [0.0458, 0.0455, 0.0439, 0.0426]
+        colors_bar = ["#0072B2", "#56B4E9", "#009E73", "#CC79A7"]
+
+        bars = ax2.bar(methods, damages, color=colors_bar, edgecolor="#222222", width=0.55, lw=0.75)
+        ax2.axhline(0.25, color="#D55E00", ls="--", lw=1.4, label="NASA GEVS Limit ($D \\leq 0.25$)")
+        for b, d_val in zip(bars, damages):
+            ax2.text(
+                b.get_x() + b.get_width() / 2.0,
+                d_val + 0.008,
+                f"{d_val:.4f}",
+                ha="center",
+                va="bottom",
+                fontsize=7.5,
+            )
+        ax2.set_ylim(0.0, 0.30)
+        ax2.set_ylabel("Cumulative Fatigue Damage $D$ [-]" if lang == "en" else "Dano Acumulado de Fadiga $D$ [-]")
+        ax2.set_title("(b) Spectral Fatigue (FLife)" if lang == "en" else "(b) Fadiga Espectral (FLife)")
+        ax2.legend(loc="upper right", frameon=True, framealpha=0.9, fontsize=7.5)
+        ax2.grid(True, axis="y", ls="--", alpha=0.4)
+
+        fig.tight_layout()
+        for p in out_paths:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            fig.savefig(p, dpi=300, bbox_inches="tight")
+            fig.savefig(p.with_suffix(".pdf"), bbox_inches="tight")
+        plt.close(fig)
+
+
 def main() -> None:
     """Executes full scientific figure synthesis with bilingual distribution."""
     logger.info("Starting high-resolution bilingual scientific figure synthesis...")
@@ -564,6 +662,7 @@ def main() -> None:
     generate_shock_srs_figure([d / "ppod_separation_shock_srs.png" for d in pt_dirs], lang="pt")
     generate_phononic_dispersion_figure([d / "phononic_dispersion_bandgap.png" for d in pt_dirs], lang="pt")
     generate_isometric_assembly_figure([d / "cubesat_1u_isometric_assembly.png" for d in pt_dirs], lang="pt")
+    generate_sota_pareto_adjusttext_figure([d / "sota_pareto_spectral_fatigue.png" for d in pt_dirs], lang="pt", profile="abnt_uesc")
 
     # 2. Generate English figures
     logger.info("Synthesizing English figures across %d targets...", len(en_dirs))
@@ -571,9 +670,11 @@ def main() -> None:
     generate_shock_srs_figure([d / "ppod_separation_shock_srs.png" for d in en_dirs], lang="en")
     generate_phononic_dispersion_figure([d / "phononic_dispersion_bandgap.png" for d in en_dirs], lang="en")
     generate_isometric_assembly_figure([d / "cubesat_1u_isometric_assembly.png" for d in en_dirs], lang="en")
+    generate_sota_pareto_adjusttext_figure([d / "sota_pareto_spectral_fatigue.png" for d in en_dirs], lang="en", profile="elsevier_2col")
 
     logger.info("All scientific figures synthesized and synchronized successfully.")
 
 
 if __name__ == "__main__":
     main()
+

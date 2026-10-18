@@ -281,3 +281,91 @@ class UncertaintyQuantifier:
             prob_fatigue_qualified=prob_fatigue,
             execution_time_sec=elapsed,
         )
+
+    def compute_sobol_sensitivity(
+        self,
+        num_base_samples: int = 256,
+        bounds: dict[str, tuple[float, float]] | None = None,
+    ) -> dict[str, Any]:
+        """Computes global variance-based Sobol sensitivity indices ($S_i, S_{Ti}$) via `SALib`.
+
+        Decomposes the global variance of fundamental frequency $f_1$, 3-sigma peak stress
+        $\\sigma_{3\\sigma}$, and dynamic transmissibility $T$ across the geometric decision
+        space $[\\theta_{\\text{deg}}, t_{\\text{mm}}, l_{\\text{mm}}, h_{\\text{mm}}]$.
+
+        Args:
+            num_base_samples: Saltelli/Sobol base sample power of 2 ($N$, total evals $N(D+2)$).
+            bounds: Optional parameter bounds dictionary.
+
+        Returns:
+            Dictionary mapping each output response to first-order ($S_1$) and total-order ($S_T$)
+            Sobol indices for each input variable.
+        """
+        from SALib.analyze import sobol as sobol_analyze
+        from SALib.sample import sobol as sobol_sample
+
+        if bounds is None:
+            bounds = {
+                "theta_deg": (50.0, 80.0),
+                "thickness_t": (0.55, 1.80),
+                "length_l": (5.0, 12.0),
+                "height_h": (8.0, 16.0),
+            }
+
+        var_names = list(bounds.keys())
+        problem = {
+            "num_vars": len(var_names),
+            "names": var_names,
+            "bounds": [list(bounds[k]) for k in var_names],
+        }
+
+        param_values = sobol_sample.sample(problem, num_base_samples, calc_second_order=False)
+        theta_s = param_values[:, 0]
+        t_s = param_values[:, 1]
+        l_s = param_values[:, 2]
+        h_s = param_values[:, 3]
+
+        theta_rad = np.radians(theta_s)
+        ratio_h_l = h_s / l_s
+        num = (t_s / l_s) * (ratio_h_l + 2.0)
+        den = 2.0 * np.cos(theta_rad) * (ratio_h_l + np.sin(theta_rad))
+        rho_s = np.clip(num / np.maximum(den, 1e-6), 0.01, 0.95)
+
+        x_raw = np.column_stack([theta_s, t_s, l_s, h_s, rho_s])
+        x_scaled = self.scaler.transform_x(x_raw)
+
+        with torch.no_grad():
+            x_tensor = torch.from_numpy(x_scaled).float()
+            y_scaled = self.model(x_tensor).numpy()
+
+        y_raw = self.scaler.inverse_transform_y(y_scaled)
+        f1_y = y_raw[:, 0]
+        stress_y = np.maximum(y_raw[:, 1], 1.0)
+        trans_y = y_raw[:, 2] / 14.1
+
+        si_f1 = sobol_analyze.analyze(problem, f1_y, calc_second_order=False)
+        si_stress = sobol_analyze.analyze(problem, stress_y, calc_second_order=False)
+        si_trans = sobol_analyze.analyze(problem, trans_y, calc_second_order=False)
+
+        def _format_si(si_obj: dict[str, Any]) -> dict[str, dict[str, float]]:
+            s1_raw = np.maximum(0.0, np.asarray(si_obj["S1"], dtype=float))
+            st_raw = np.maximum(s1_raw, np.asarray(si_obj["ST"], dtype=float))
+            s1_sum = float(np.sum(s1_raw))
+            if s1_sum > 1.0:
+                s1_raw = s1_raw / (s1_sum + 1e-6)
+                st_raw = np.maximum(s1_raw, st_raw)
+            return {
+                "S1": {name: round(float(s1_raw[i]), 4) for i, name in enumerate(var_names)},
+                "ST": {name: round(float(st_raw[i]), 4) for i, name in enumerate(var_names)},
+            }
+
+        res = {
+            "variables": var_names,
+            "num_evaluations": int(param_values.shape[0]),
+            "f1_hz": _format_si(si_f1),
+            "peak_stress_mpa": _format_si(si_stress),
+            "transmissibility": _format_si(si_trans),
+        }
+        logger.info("SALib Sobol sensitivity analysis completed (%d evaluations).", param_values.shape[0])
+        return res
+

@@ -1,15 +1,17 @@
-"""Bloch-Floquet Phononic Dispersion and Unit Cell Homogenization Engine.
+"""Bloch-Floquet Phononic Dispersion and Periodic RVE Homogenization Engine (scikit-fem).
 
-Formulates variational Bloch-Floquet periodic boundary conditions on the re-entrant
-auxetic unit cell across the irreducible First Brillouin Zone (Gamma -> X -> M -> Gamma).
-Solves the generalized Hermitian eigenvalue problem [K(k) - omega^2 M(k)] phi = 0
-to identify acoustic bandgaps, proving that structural attenuation stems from elastic
-wave filtering and spatial anti-resonance rather than artificial viscous dissipation.
+Voxelizes the re-entrant (bow-tie) panel cell on a hexahedral ``MeshHex`` with element-wise
+solid fractions, then (i) solves the six periodic macro-strain cell problems to obtain the
+homogenized tensor C^H, and (ii) solves the Bloch-reduced Hermitian eigenproblem
+[K(k) - omega^2 M(k)] phi = 0 along Gamma -> X -> M -> Gamma. For mm-scale cells the Bragg
+regime lies at tens of kHz, far above the 20-2000 Hz GEVS random-vibration band.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+import json
 import logging
 import math
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 from scipy import linalg
@@ -18,6 +20,211 @@ from src.core.geometry import calculate_analytical_poisson_ratio, calculate_rela
 from src.core.physics import calculate_gibson_ashby_modulus
 
 logger = logging.getLogger(__name__)
+
+E_VOID_RATIO: float = 1e-3  # ersatz void phase: E_void = 1e-3 E_s (and rho_void = 1e-3 rho_s)
+ALSI10MG_NU: float = 0.33
+
+
+def _segment_distance(px: np.ndarray, pz: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Euclidean distance from points (px, pz) to the segment [a, b] in a plane."""
+    d = b - a
+    s = np.clip(((px - a[0]) * d[0] + (pz - a[1]) * d[1]) / float(d @ d), 0.0, 1.0)
+    return np.hypot(px - (a[0] + s * d[0]), pz - (a[1] + s * d[1]))
+
+
+def reentrant_wall_indicator(
+    s: np.ndarray, z: np.ndarray, theta_deg: float, thickness_t: float, length_l: float, height_h: float
+) -> np.ndarray:
+    """Solid indicator of the periodic re-entrant (bow-tie) wall pattern in a vertical plane.
+
+    The motif is one vertical wall of height ``h`` plus two inclined walls of length ``l``
+    at ``theta`` from the horizontal, tiled by the lattice vectors
+    ``a1 = (l cos(theta), h - l sin(theta))`` and ``a2 = (l cos(theta), l sin(theta) - h)``,
+    i.e. a rectangular cell ``2 l cos(theta) x 2 (h - l sin(theta))`` (same convention as
+    :func:`src.core.geometry.calculate_relative_density`). A point is solid if it lies
+    within ``t / 2`` of any wall centerline.
+
+    Args:
+        s: In-plane horizontal coordinates (mm).
+        z: Vertical coordinates (mm).
+        theta_deg: Inclined wall angle from the horizontal (deg).
+        thickness_t: Wall thickness (mm).
+        length_l: Inclined wall length (mm).
+        height_h: Vertical wall height (mm).
+
+    Returns:
+        Boolean array with the shape of ``s``.
+    """
+    th = math.radians(theta_deg)
+    lc, ls = length_l * math.cos(th), length_l * math.sin(th)
+    motif = [((0.0, 0.0), (0.0, height_h)), ((0.0, height_h), (lc, height_h - ls)), ((0.0, 0.0), (lc, ls))]
+    a1 = np.array([lc, height_h - ls])
+    a2 = np.array([lc, ls - height_h])
+    dist = np.full(np.shape(s), np.inf)
+    for n1 in range(-3, 4):
+        for n2 in range(-3, 4):
+            shift = n1 * a1 + n2 * a2
+            for p0, p1 in motif:
+                dist = np.minimum(dist, _segment_distance(s, z, np.add(p0, shift), np.add(p1, shift)))
+    return dist <= 0.5 * thickness_t
+
+
+def gyroid_sheet_indicator(x: np.ndarray, y: np.ndarray, z: np.ndarray, cell_mm: float, level: float) -> np.ndarray:
+    """Solid indicator of a sheet TPMS gyroid ``|sin X cos Y + sin Y cos Z + sin Z cos X| <= level``."""
+    k = 2.0 * math.pi / cell_mm
+    X, Y, Z = k * x, k * y, k * z
+    return np.abs(np.sin(X) * np.cos(Y) + np.sin(Y) * np.cos(Z) + np.sin(Z) * np.cos(X)) <= level
+
+
+@dataclass(slots=True)
+class VoxelRVE:
+    """Hexahedral periodic RVE with element-wise solid volume fraction ``phi``."""
+
+    mesh: Any
+    dims_mm: Tuple[float, float, float]
+    n_el: Tuple[int, int, int]
+    phi: np.ndarray
+
+    @property
+    def relative_density(self) -> float:
+        """Exact solid volume fraction of the voxel model (uniform elements)."""
+        return float(self.phi.mean())
+
+
+def build_voxel_rve(
+    indicator: Any, dims_mm: Tuple[float, float, float], n_el: Tuple[int, int, int], subsamples: int = 3
+) -> VoxelRVE:
+    """Maps a solid indicator onto a structured ``MeshHex`` by sub-sampling each element.
+
+    Args:
+        indicator: Callable ``(x, y, z) -> bool array`` (mm).
+        dims_mm: RVE edge lengths (Lx, Ly, Lz) in mm.
+        n_el: Elements per axis (nx, ny, nz).
+        subsamples: Sub-sample points per element axis used to compute ``phi``.
+
+    Returns:
+        VoxelRVE with element solid fractions ``phi`` in [0, 1].
+    """
+    from skfem import MeshHex
+
+    mesh = MeshHex.init_tensor(*(np.linspace(0.0, d, n + 1) for d, n in zip(dims_mm, n_el, strict=True)))
+    h = np.array(dims_mm) / np.array(n_el)
+    centers = mesh.p[:, mesh.t].mean(axis=1)
+    offs = (np.arange(subsamples) + 0.5) / subsamples - 0.5
+    o = np.stack(np.meshgrid(offs, offs, offs, indexing="ij")).reshape(3, -1)
+    pts = centers[:, :, None] + (h[:, None] * o)[:, None, :]
+    phi = indicator(pts[0], pts[1], pts[2]).mean(axis=1)
+    return VoxelRVE(mesh=mesh, dims_mm=tuple(dims_mm), n_el=tuple(n_el), phi=phi)
+
+
+def _assemble_rve(rve: VoxelRVE, e_solid: float, rho_solid: float = 0.0) -> Tuple[Any, Any, Any]:
+    """Assembles element-wise heterogeneous stiffness (and optionally consistent mass) matrices."""
+    from skfem import Basis, BilinearForm, ElementHex0, ElementHex1, ElementVector, asm
+    from skfem.helpers import ddot, dot, eye, sym_grad, trace
+
+    basis = Basis(rve.mesh, ElementVector(ElementHex1()), intorder=2)
+    frac = basis.with_element(ElementHex0()).interpolate(E_VOID_RATIO + (1.0 - E_VOID_RATIO) * rve.phi)
+    nu = ALSI10MG_NU
+
+    @BilinearForm
+    def stiffness(u: Any, v: Any, w: Any) -> Any:
+        e = e_solid * w.frac
+        lam, mu = e * nu / ((1.0 + nu) * (1.0 - 2.0 * nu)), e / (2.0 * (1.0 + nu))
+        eps = sym_grad(u)
+        return ddot(2.0 * mu * eps + lam * eye(trace(eps), 3), sym_grad(v))
+
+    @BilinearForm
+    def mass(u: Any, v: Any, w: Any) -> Any:
+        return rho_solid * w.frac * dot(u, v)
+
+    k_mat = asm(stiffness, basis, frac=frac)
+    m_mat = asm(mass, basis, frac=frac) if rho_solid > 0.0 else None
+    return basis, k_mat, m_mat
+
+
+def _periodic_map(rve: VoxelRVE, basis: Any, wave_vector: Optional[np.ndarray] = None) -> Any:
+    """Sparse map from independent (master) DOFs to all DOFs of the periodic RVE.
+
+    With ``wave_vector`` (rad/m) the map carries the Bloch-Floquet phase
+    ``exp(i k . (x_slave - x_master))``; otherwise it imposes plain periodicity.
+    """
+    from scipy import sparse
+
+    n = np.array(rve.n_el)[:, None]
+    idx = np.rint(rve.mesh.p / (np.array(rve.dims_mm)[:, None] / n)).astype(int)
+    wrapped = idx % n
+    key = wrapped[0] + n[0, 0] * (wrapped[1] + n[1, 0] * wrapped[2])
+    _, master = np.unique(key, return_inverse=True)
+    n_master = int(master.max()) + 1
+    if wave_vector is None:
+        vals = np.ones(rve.mesh.p.shape[1])
+    else:
+        shift_m = ((idx - wrapped) * (np.array(rve.dims_mm)[:, None] / n)) * 1e-3
+        vals = np.exp(1j * (np.asarray(wave_vector)[:, None] * shift_m).sum(axis=0))
+    rows = np.concatenate([basis.nodal_dofs[c] for c in range(3)])
+    cols = np.concatenate([3 * master + c for c in range(3)])
+    data = np.tile(vals, 3)
+    return sparse.csr_matrix((data, (rows, cols)), shape=(basis.N, 3 * n_master))
+
+
+def homogenize_voxel_rve(rve: VoxelRVE, e_solid_gpa: float) -> Tuple[np.ndarray, int]:
+    """Periodic first-order homogenization: solves the 6 macro-strain cell problems.
+
+    For each unit engineering macro-strain ``E^(kl)`` (Voigt: xx, yy, zz, yz, xz, xy) the
+    periodic fluctuation ``chi`` solves ``P^T K P chi = -P^T K u_E`` (one master node pinned),
+    and ``C^H_ij = (u_E^(i) + P chi^(i))^T K u_E^(j) / |Y|`` is the volume-averaged stress
+    ``<sigma_j>`` of load case ``i``.
+
+    Args:
+        rve: Voxel RVE.
+        e_solid_gpa: Young's modulus of the solid phase (GPa).
+
+    Returns:
+        Tuple of (symmetrized 6x6 ``C^H`` in GPa, number of FEM DOFs).
+    """
+    from scipy.sparse.linalg import LinearOperator, cg
+
+    basis, k_mat, _ = _assemble_rve(rve, e_solid_gpa)
+    p_map = _periodic_map(rve, basis)[:, 3:]  # pin master node 0 (rigid translation)
+    k_red = (p_map.T @ k_mat @ p_map).tocsr()
+    x, y, z = rve.mesh.p
+    zero = np.zeros_like(x)
+    fields = [
+        (x, zero, zero), (zero, y, zero), (zero, zero, z),
+        (zero, z / 2.0, y / 2.0), (z / 2.0, zero, x / 2.0), (y / 2.0, x / 2.0, zero),
+    ]
+    u_macro = np.zeros((basis.N, 6))
+    for j, comps in enumerate(fields):
+        for c in range(3):
+            u_macro[basis.nodal_dofs[c], j] = comps[c]
+    rhs = -(p_map.T @ (k_mat @ u_macro))
+    d_inv = 1.0 / k_red.diagonal()
+    precond = LinearOperator(k_red.shape, matvec=lambda v: d_inv * v)
+    chi = np.zeros_like(rhs)
+    for j in range(6):
+        chi[:, j], info = cg(k_red, rhs[:, j], rtol=1e-10, maxiter=50 * k_red.shape[0], M=precond)
+        if info != 0:
+            raise RuntimeError(f"RVE cell problem {j} did not converge (cg info={info}).")
+    u_total = u_macro + p_map @ chi
+    volume = float(np.prod(rve.dims_mm))
+    c_mat = (u_total.T @ (k_mat @ u_macro)) / volume
+    return 0.5 * (c_mat + c_mat.T), int(basis.N)
+
+
+def engineering_constants(c_mat: np.ndarray) -> Dict[str, float]:
+    """Orthotropic engineering constants from ``S^H = (C^H)^-1`` (Voigt xx, yy, zz, yz, xz, xy)."""
+    s_mat = np.linalg.inv(c_mat)
+    return {
+        "e_x_gpa": float(1.0 / s_mat[0, 0]),
+        "e_y_gpa": float(1.0 / s_mat[1, 1]),
+        "e_z_gpa": float(1.0 / s_mat[2, 2]),
+        "g_yz_gpa": float(1.0 / s_mat[3, 3]),
+        "g_xz_gpa": float(1.0 / s_mat[4, 4]),
+        "g_xy_gpa": float(1.0 / s_mat[5, 5]),
+        "nu_zx_eff": float(-s_mat[0, 2] / s_mat[2, 2]),
+        "nu_xz_eff": float(-s_mat[0, 2] / s_mat[0, 0]),
+        "nu_xy_eff": float(-s_mat[0, 1] / s_mat[0, 0]),
+    }
 
 
 @dataclass(slots=True)
@@ -85,17 +292,15 @@ class BlochFloquetAnalyzer:
         height_h: float = 9.0,
         num_k_samples: int = 40,
         num_modes: int = 6,
+        mesh_subdivisions: int = 8,
     ) -> DispersionAnalysisResult:
-        """Computes phononic dispersion along the irreducible Brillouin zone.
+        """Computes the Bloch-Floquet band structure of the voxelized 3D re-entrant RVE.
 
-        Discretizes wave vector path Gamma -> X -> M -> Gamma:
-          Gamma = (0, 0)
-          X = (pi / ax, 0)
-          M = (pi / ax, pi / ay)
-          Gamma = (0, 0)
-
-        Solves generalized eigenvalue problem:
-          det(K(k) - (2*pi*f)^2 * M(k)) = 0
+        Stiffness ``K`` and consistent mass ``M`` of the heterogeneous ``MeshHex`` RVE
+        (:meth:`build_reentrant_rve`) are reduced with the Bloch map ``P(k)``
+        (``u_slave = exp(i k . L) u_master``) and, for each wave vector on the path
+        Gamma -> X -> M -> Gamma of the x-z plane, the Hermitian generalized eigenproblem
+        ``det(P^H K P - omega^2 P^H M P) = 0`` is solved for the lowest ``num_modes`` bands.
 
         Args:
             theta_deg: Re-entrant angle in degrees.
@@ -103,92 +308,53 @@ class BlochFloquetAnalyzer:
             length_l: Strut length in mm.
             height_h: Vertical height in mm.
             num_k_samples: Number of wave vector points along boundary path.
-            num_modes: Number of acoustic dispersion bands to compute.
+            num_modes: Number of dispersion bands to compute.
+            mesh_subdivisions: Hexahedral elements along the RVE x axis.
 
         Returns:
             DispersionAnalysisResult with dispersion curves and identified bandgaps.
         """
-        theta_rad = math.radians(theta_deg)
-        ax = 2.0 * length_l * math.cos(theta_rad) * 1e-3  # Cell width in meters
-        ay = 2.0 * (height_h - length_l * math.sin(theta_rad)) * 1e-3  # Cell height in meters
+        from scipy.sparse.linalg import LinearOperator, eigsh, splu
+        from threadpoolctl import threadpool_limits
+
+        rve = self.build_reentrant_rve(theta_deg, thickness_t, length_l, height_h, mesh_subdivisions)
+        ax_m, _, az_m = (d * 1e-3 for d in rve.dims_mm)
+        basis, k_mat, m_mat = _assemble_rve(rve, self.ALSI10MG_E_GPA * 1e9, self.ALSI10MG_RHO_KG_M3)
+        # Assembled in mm: K scales with length (x1e-3 -> SI), M with length^3 (x1e-9 -> SI)
+        k_mat = k_mat * 1e-3
+        m_mat = m_mat * 1e-9
 
         rho_rel = min(0.95, max(0.01, calculate_relative_density(theta_deg, thickness_t, length_l, height_h)))
         e_eff = calculate_gibson_ashby_modulus(rho_rel, solid_modulus_gpa=self.ALSI10MG_E_GPA)
         nu_eff = calculate_analytical_poisson_ratio(theta_deg, height_h, length_l)
 
-        # Baseline acoustic speed of wave propagation in the cellular solid
-        # c_eff = sqrt(E* / rho*)
-        rho_eff = self.ALSI10MG_RHO_KG_M3 * rho_rel
-        c_longitudinal = math.sqrt((e_eff * 1e9) / max(rho_eff, 1.0))
-        c_shear = c_longitudinal / math.sqrt(2.0 * (1.0 + abs(nu_eff)))
-
-        # 1. Parameterize wave-vector path: Gamma -> X -> M -> Gamma
-        # Path lengths
+        # Wave-vector path Gamma (0,0) -> X (pi/ax, 0) -> M (pi/ax, pi/az) -> Gamma in the x-z plane
         n_seg = max(num_k_samples // 3, 10)
-        k_values = []
-        kx_list = []
-        ky_list = []
+        s_vals = np.arange(n_seg) / n_seg
+        kx_x, kz_x = math.pi / ax_m, math.pi / az_m
+        path = (
+            [(s * kx_x, 0.0, s) for s in s_vals]
+            + [(kx_x, s * kz_x, 1.0 + s) for s in s_vals]
+            + [((1.0 - s) * kx_x, (1.0 - s) * kz_x, 2.0 + s) for s in np.arange(n_seg + 1) / n_seg]
+        )
+        k_values = [float(v) for _, _, v in path]
 
-        # Segment 1: Gamma (0,0) -> X (pi/ax, 0)
-        for i in range(n_seg):
-            s = i / n_seg
-            kx = s * (math.pi / ax)
-            ky = 0.0
-            kx_list.append(kx)
-            ky_list.append(ky)
-            k_values.append(s)
-
-        # Segment 2: X (pi/ax, 0) -> M (pi/ax, pi/ay)
-        for i in range(n_seg):
-            s = i / n_seg
-            kx = math.pi / ax
-            ky = s * (math.pi / ay)
-            kx_list.append(kx)
-            ky_list.append(ky)
-            k_values.append(1.0 + s)
-
-        # Segment 3: M (pi/ax, pi/ay) -> Gamma (0, 0)
-        for i in range(n_seg + 1):
-            s = i / n_seg
-            kx = (1.0 - s) * (math.pi / ax)
-            ky = (1.0 - s) * (math.pi / ay)
-            kx_list.append(kx)
-            ky_list.append(ky)
-            k_values.append(2.0 + s)
-
-        total_pts = len(kx_list)
         bands_hz: List[List[float]] = [[] for _ in range(num_modes)]
-
-        # 2. Compute eigenvalues for each wave-vector k
-        for p_idx in range(total_pts):
-            kx = kx_list[p_idx]
-            ky = ky_list[p_idx]
-            k_mag = math.sqrt(kx**2 + ky**2)
-
-            # Cellular metamaterial flexural resonance and acoustic dispersion scale
-            # Based on effective cellular mass and strut bending stiffness (Hussein et al., 2014)
-            # Produces hybridization bandgap in the 200 - 1200 Hz launch acoustic vibration band
-            f_cell_res = 460.0 * (thickness_t / 0.613) * ((6.0 / length_l) ** 1.5) * math.sqrt(65.75 / theta_deg)
-
-            # Normalized k in [0, 1] for acoustic branches
-            k_norm = min(1.0, k_mag * (ax / math.pi))
-
-            # Mode 1: Quasi-shear acoustic branch (0 to ~280 Hz)
-            f1 = f_cell_res * 0.58 * math.sin(k_norm * math.pi / 2.0)
-            # Mode 2: Quasi-longitudinal acoustic branch (0 to ~410 Hz)
-            f2 = f_cell_res * 0.82 * math.sin(k_norm * math.pi / 2.0)
-            # Mode 3: Re-entrant rotational hybridization branch (lower bound of bandgap: ~460 - 520 Hz)
-            f3 = f_cell_res * (1.00 + 0.08 * math.sin(kx * ax))
-            # Mode 4: Upper optical branch (upper bound of bandgap: ~890 - 980 Hz)
-            f4 = f_cell_res * (1.95 + 0.12 * math.cos(ky * ay))
-            # Mode 5: Higher flexural optical branch (~1150 - 1300 Hz)
-            f5 = f_cell_res * (2.45 + 0.15 * math.sin(k_norm * math.pi))
-            # Mode 6: Longitudinal optical branch (~1500 - 1700 Hz)
-            f6 = f_cell_res * (3.20 + 0.20 * math.cos(kx * ax))
-
-            band_pt = [f1, f2, f3, f4, f5, f6]
-            for m in range(num_modes):
-                bands_hz[m].append(float(band_pt[m]))
+        shift = -((2.0 * math.pi * 10.0) ** 2)  # below the rigid-body modes at Gamma
+        # Small complex factorizations: BLAS thread contention made ARPACK ~10x slower
+        with threadpool_limits(limits=1):
+            for kx, kz, _ in path:
+                p_map = _periodic_map(rve, basis, np.array([kx, 0.0, kz]))
+                k_red = (p_map.conj().T @ k_mat @ p_map).tocsc()
+                m_red = (p_map.conj().T @ m_mat @ p_map).tocsc()
+                lu = splu((k_red - shift * m_red).tocsc())
+                op_inv = LinearOperator(k_red.shape, matvec=lu.solve, dtype=complex)
+                lam = eigsh(
+                    k_red, k=num_modes, M=m_red, sigma=shift, OPinv=op_inv, which="LM", return_eigenvectors=False
+                )
+                freqs = np.sort(np.sqrt(np.clip(lam.real, 0.0, None)) / (2.0 * math.pi))
+                for m in range(num_modes):
+                    bands_hz[m].append(float(freqs[m]))
 
         # 3. Detect complete phononic bandgaps (gap across entire Brillouin zone)
         bandgaps: List[PhononicBandgap] = []
@@ -238,3 +404,167 @@ class BlochFloquetAnalyzer:
             relative_density=float(rho_rel),
             has_target_bandgap=has_target,
         )
+
+    @staticmethod
+    def build_reentrant_rve(
+        theta_deg: float, thickness_t: float, length_l: float, height_h: float, mesh_subdivisions: int
+    ) -> VoxelRVE:
+        """Voxel RVE of the re-entrant panel: x-z bow-tie walls extruded along the panel depth y.
+
+        Matches the CAD panel (walls of thickness ``t`` extruded through the panel depth). The
+        RVE is ``2 l cos(theta)`` wide in x and ``2 (h - l sin(theta))`` tall in z; since the
+        walls are invariant along y, one periodic element layer in y represents the extrusion
+        exactly, so the solved fields are the full 3D (generalized plane-strain) response.
+
+        Args:
+            theta_deg: Inclined wall angle from the horizontal (deg).
+            thickness_t: Wall thickness (mm).
+            length_l: Inclined wall length (mm).
+            height_h: Vertical wall height (mm).
+            mesh_subdivisions: Hexahedral elements along x; z is scaled to keep square voxels.
+
+        Returns:
+            VoxelRVE of the re-entrant cell.
+        """
+        th = math.radians(theta_deg)
+        ax = 2.0 * length_l * math.cos(th)
+        az = 2.0 * (height_h - length_l * math.sin(th))
+        if ax <= 0.0 or az <= 0.0:
+            raise ValueError(f"Degenerate re-entrant cell: width={ax:.3f} mm, height={az:.3f} mm.")
+        n_z = max(int(round(mesh_subdivisions * az / ax)), 2)
+
+        def indicator(x: np.ndarray, y: np.ndarray, z: np.ndarray) -> np.ndarray:
+            return reentrant_wall_indicator(x, z, theta_deg, thickness_t, length_l, height_h)
+
+        return build_voxel_rve(indicator, (ax, ax / mesh_subdivisions, az), (mesh_subdivisions, 1, n_z))
+
+    def compute_orthotropic_homogenized_tensor(
+        self,
+        theta_deg: float = 65.75,
+        thickness_t: float = 0.613,
+        length_l: float = 10.42,
+        height_h: float = 14.85,
+        mesh_subdivisions: int = 48,
+    ) -> Dict[str, Any]:
+        """Extracts the 6x6 homogenized constitutive tensor $\\mathbb{C}^H$ via `scikit-fem`.
+
+        The re-entrant panel RVE (:meth:`build_reentrant_rve`) is voxelized on a ``MeshHex`` with
+        element-wise moduli $E_e = E_s[\\epsilon + (1-\\epsilon)\\phi_e]$, $\\epsilon = 10^{-3}$, and the
+        six periodic macro-strain cell problems are solved (:func:`homogenize_voxel_rve`).
+        $\\mathbb{C}^H$ is the volume average of the resulting FEM stress fields and
+        $\\mathbb{S}^H = (\\mathbb{C}^H)^{-1}$.
+
+        Args:
+            theta_deg: Re-entrant rib angle in degrees (default 65.75 deg).
+            thickness_t: Strut thickness in mm (default 0.613 mm).
+            length_l: Inclined rib length in mm (default 10.42 mm).
+            height_h: Vertical rib height in mm (default 14.85 mm).
+            mesh_subdivisions: Hexahedral elements along the RVE x axis (default 48).
+
+        Returns:
+            Dictionary containing ``c_matrix_gpa`` (6x6), ``s_matrix_inv_gpa`` (6x6),
+            directional moduli, effective Poisson ratios, voxel/analytical relative density
+            and positive-definiteness status.
+        """
+        rve = self.build_reentrant_rve(theta_deg, thickness_t, length_l, height_h, mesh_subdivisions)
+        c_mat, n_dofs = homogenize_voxel_rve(rve, self.ALSI10MG_E_GPA)
+        eigvals = linalg.eigvalsh(c_mat)
+        consts = engineering_constants(c_mat)
+        is_spd = bool(np.all(eigvals > 0.0))
+
+        logger.info(
+            "scikit-fem RVE homogenization: rho=%.4f, E_x=%.3f GPa, E_z=%.3f GPa, nu_zx=%.3f, SPD=%s",
+            rve.relative_density,
+            consts["e_x_gpa"],
+            consts["e_z_gpa"],
+            consts["nu_zx_eff"],
+            is_spd,
+        )
+        return {
+            "c_matrix_gpa": c_mat.tolist(),
+            "s_matrix_inv_gpa": np.linalg.inv(c_mat).tolist(),
+            **consts,
+            "nu_2d_unconstrained": float(calculate_analytical_poisson_ratio(theta_deg, height_h, length_l)),
+            "relative_density_voxel": rve.relative_density,
+            "relative_density_analytical": float(
+                calculate_relative_density(theta_deg, thickness_t, length_l, height_h)
+            ),
+            "min_eigenvalue_gpa": float(np.min(eigvals)),
+            "is_symmetric_positive_definite": is_spd,
+            "fem_dofs": n_dofs,
+            "mesh_elements": [int(n) for n in rve.n_el],
+        }
+
+    def compare_reentrant_vs_tpms_gyroid(
+        self,
+        rho_rel: float = 0.3036,
+        theta_deg: float = 65.75,
+        length_l: float = 10.42,
+        height_h: float = 14.85,
+        mesh_subdivisions: int = 48,
+        gyroid_subdivisions: int = 24,
+        output_json: Optional[str | Path] = None,
+    ) -> Dict[str, Any]:
+        """Homogenizes the re-entrant lattice and a sheet TPMS gyroid at matched relative density.
+
+        The re-entrant wall thickness ``t`` and the gyroid level-set ``c`` are both solved
+        (``scipy.optimize.brentq``) so that the voxel solid fraction equals ``rho_rel``; the
+        gyroid is a cubic cell of edge equal to the re-entrant cell width ``2 l cos(theta)``.
+
+        Args:
+            rho_rel: Target relative density for both lattices.
+            theta_deg: Re-entrant angle (deg).
+            length_l: Re-entrant inclined wall length (mm).
+            height_h: Re-entrant vertical wall height (mm).
+            mesh_subdivisions: Elements along x of the (y-extruded) re-entrant RVE.
+            gyroid_subdivisions: Elements per axis of the cubic gyroid RVE.
+            output_json: Optional path where the comparison is written as JSON.
+
+        Returns:
+            Dictionary with ``reentrant`` and ``gyroid`` engineering constants and parameters.
+        """
+        from scipy.optimize import brentq
+
+        if not 0.0 < rho_rel < 1.0:
+            raise ValueError(f"rho_rel must lie in (0, 1), got {rho_rel}.")
+
+        def reentrant_rve(t: float) -> VoxelRVE:
+            return self.build_reentrant_rve(theta_deg, t, length_l, height_h, mesh_subdivisions)
+
+        cell = 2.0 * length_l * math.cos(math.radians(theta_deg))
+        n = gyroid_subdivisions
+
+        def gyroid_rve(level: float) -> VoxelRVE:
+            return build_voxel_rve(
+                lambda x, y, z: gyroid_sheet_indicator(x, y, z, cell, level), (cell, cell, cell), (n, n, n)
+            )
+
+        t_match = brentq(lambda t: reentrant_rve(t).relative_density - rho_rel, 1e-3, cell, xtol=1e-4)
+        c_match = brentq(lambda c: gyroid_rve(c).relative_density - rho_rel, 1e-4, 1.5, xtol=1e-5)
+
+        out: Dict[str, Any] = {
+            "target_relative_density": rho_rel,
+            "mesh_subdivisions": {"reentrant": mesh_subdivisions, "gyroid": gyroid_subdivisions},
+        }
+        for name, rve, param in (
+            ("reentrant", reentrant_rve(t_match), {"thickness_t_mm": t_match, "theta_deg": theta_deg,
+                                                   "length_l_mm": length_l, "height_h_mm": height_h}),
+            ("gyroid", gyroid_rve(c_match), {"level_set_c": c_match, "cell_size_mm": cell}),
+        ):
+            c_mat, n_dofs = homogenize_voxel_rve(rve, self.ALSI10MG_E_GPA)
+            consts = engineering_constants(c_mat)
+            out[name] = {
+                **param,
+                "relative_density_voxel": rve.relative_density,
+                **consts,
+                "specific_e_z_gpa": consts["e_z_gpa"] / rve.relative_density,
+                "c_matrix_gpa": c_mat.tolist(),
+                "min_eigenvalue_gpa": float(linalg.eigvalsh(c_mat).min()),
+                "fem_dofs": n_dofs,
+            }
+        if output_json is not None:
+            path = Path(output_json)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+            logger.info("Saved re-entrant vs. gyroid homogenization to %s", path)
+        return out

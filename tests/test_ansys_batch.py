@@ -43,8 +43,7 @@ def test_generate_apdl_psd_script(tmp_path: Path) -> None:
     content = out_path.read_text(encoding="utf-8")
     assert "ANTYPE,SPECTR" in content
     assert "SPOPT,PSD" in content
-    assert "0.080" in content
-    assert "14.1" in content or "0.013" in content
+    assert "PSDVAL,1,1, 0.026, 0.16, 0.16, 0.026" in content
     assert "DMPRAT, 0.0200" in content
 
 

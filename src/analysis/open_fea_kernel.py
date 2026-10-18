@@ -199,3 +199,32 @@ class OpenElastodynamicsKernel:
             solver_name="OpenElastodynamicsKernel-v1",
             execution_time_sec=0.015,
         )
+
+    def compute_orthotropic_stiffness(
+        self,
+        theta_deg: float = 65.75,
+        thickness_t: float = 0.613,
+        length_l: float = 10.42,
+        height_h: float = 14.85,
+    ) -> dict[str, Any]:
+        """Delegates 3D periodic unit cell orthotropic homogenization (6x6 tensor) to `BlochFloquetAnalyzer`.
+
+        Args:
+            theta_deg: Cell re-entrant angle in degrees.
+            thickness_t: Strut thickness in mm.
+            length_l: Inclined strut length in mm.
+            height_h: Vertical strut height in mm.
+
+        Returns:
+            Dictionary with the 6x6 orthotropic stiffness tensor $\\mathbb{C}^H$ and compliance $\\mathbb{S}^H$.
+        """
+        from src.analysis.bloch_floquet import BlochFloquetAnalyzer
+
+        analyzer = BlochFloquetAnalyzer()
+        return analyzer.compute_orthotropic_homogenized_tensor(
+            theta_deg=theta_deg,
+            thickness_t=thickness_t,
+            length_l=length_l,
+            height_h=height_h,
+        )
+

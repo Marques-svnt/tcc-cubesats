@@ -10,15 +10,15 @@ general:
 
 random_vibration_psd:
   overall_acceleration_grms: 14.1
-  frequency_profile_hz:
+  frequency_profile_hz:   # GSFC-STD-7000A Table 2.4-3, qualification, hardware < 22.7 kg
     - freq: 20.0
-      psd: 0.013    # g^2/Hz (+3 dB/octave ramp up)
+      psd: 0.026    # g^2/Hz (+6 dB/octave ramp up)
     - freq: 50.0
-      psd: 0.080    # plateau start
+      psd: 0.16     # plateau start
     - freq: 800.0
-      psd: 0.080    # plateau end
+      psd: 0.16     # plateau end
     - freq: 2000.0
-      psd: 0.0053   # -6 dB/octave ramp down
+      psd: 0.026    # -6 dB/octave ramp down
 
 stiffness_requirements:
   minimum_fundamental_frequency_hz: 100.0  # Decouple from launch vehicle modes

@@ -194,3 +194,175 @@ def test_property_ultimate_margin_of_safety_monotonicity_and_root(stress: float)
         abs_tol=1e-5,
     )
 
+
+def test_pandera_doe_and_pareto_schema_contracts() -> None:
+    """Verifies strict Pandera DataFrameModel validation on DoE and Pareto CSV datasets."""
+    from pathlib import Path
+    from src.core.schemas import (
+        AuxeticCellParameters,
+        CanonicalFlightParameters,
+        load_validated_doe_dataset,
+        load_validated_pareto_dataset,
+    )
+
+    root = Path(__file__).resolve().parent.parent
+    df_doe = load_validated_doe_dataset(root / "data" / "cubesat_fea_doe_dataset.csv")
+    df_pareto = load_validated_pareto_dataset(root / "data" / "pareto_optimal_designs.csv")
+    assert len(df_doe) == 250
+    assert len(df_pareto) == 100
+
+    canon = CanonicalFlightParameters()
+    assert math.isclose(canon.steinberg_damage, 0.0458, rel_tol=1e-4)
+    cell = AuxeticCellParameters(
+        theta_deg=65.75,
+        thickness_t_mm=0.613,
+        length_l_mm=10.42,
+        height_h_mm=14.85,
+    )
+    assert cell.theta_deg == 65.75
+
+
+@given(
+    stress=st.floats(min_value=40.0, max_value=180.0, allow_nan=False, allow_infinity=False),
+)
+@settings(max_examples=15, deadline=None)
+def test_property_flife_spectral_fatigue_non_negative_and_monotonic(stress: float) -> None:
+    """Invariant: FLife Dirlik and Tovo-Benasciutti spectral damage are positive and strictly monotonic with stress."""
+    from src.analysis.nasa_gevs_utils import compute_spectral_fatigue_comparison
+
+    res1 = compute_spectral_fatigue_comparison(
+        f_natural_hz=579.62,
+        peak_stress_3sigma_mpa=stress,
+        num_freq_points=400,
+    )
+    res2 = compute_spectral_fatigue_comparison(
+        f_natural_hz=579.62,
+        peak_stress_3sigma_mpa=stress * 1.08,
+        num_freq_points=400,
+    )
+    assert float(res1["d_dirlik"]) > 0.0
+    assert float(res1["d_tovo_benasciutti"]) > 0.0
+    assert float(res2["d_dirlik"]) > float(res1["d_dirlik"])
+    assert float(res2["d_tovo_benasciutti"]) > float(res1["d_tovo_benasciutti"])
+    assert 0.0 < float(res1["irregularity_factor_gamma"]) <= 1.0
+
+
+def test_fully_solid_rve_recovers_isotropic_alsi10mg_stiffness() -> None:
+    """Verification: homogenizing a fully solid periodic RVE returns the isotropic AlSi10Mg tensor."""
+    import numpy as np
+    from src.analysis.bloch_floquet import ALSI10MG_NU, build_voxel_rve, homogenize_voxel_rve
+
+    rve = build_voxel_rve(lambda x, y, z: np.ones_like(x, dtype=bool), (3.0, 2.0, 4.0), (3, 2, 4))
+    c_mat, _ = homogenize_voxel_rve(rve, 68.0)
+    lam = 68.0 * ALSI10MG_NU / ((1 + ALSI10MG_NU) * (1 - 2 * ALSI10MG_NU))
+    mu = 68.0 / (2 * (1 + ALSI10MG_NU))
+    c_iso = np.diag([lam + 2 * mu] * 3 + [mu] * 3)
+    c_iso[:3, :3] += lam * (1 - np.eye(3))
+    assert np.allclose(c_mat, c_iso, rtol=0.0, atol=1e-9)
+
+
+@given(
+    theta=st.floats(min_value=55.0, max_value=70.0, allow_nan=False, allow_infinity=False),
+    thickness_t=st.floats(min_value=0.55, max_value=1.00, allow_nan=False, allow_infinity=False),
+)
+@settings(max_examples=6, deadline=None)
+def test_property_scikit_fem_homogenized_tensor_spd_bounded_and_auxetic(
+    theta: float, thickness_t: float
+) -> None:
+    """Invariant: C^H is symmetric positive-definite, below the Voigt bound, and auxetic (nu_zx < 0)
+    for non-self-intersecting re-entrant cells (h > 2 l sin(theta) + t)."""
+    import math
+
+    import numpy as np
+    from src.analysis.bloch_floquet import E_VOID_RATIO, BlochFloquetAnalyzer
+
+    length_l = 10.42
+    height_h = 1.3 * 2.0 * length_l * math.sin(math.radians(theta)) + thickness_t
+    res = BlochFloquetAnalyzer().compute_orthotropic_homogenized_tensor(
+        theta_deg=theta, thickness_t=thickness_t, length_l=length_l, height_h=height_h, mesh_subdivisions=24
+    )
+    c_mat = np.asarray(res["c_matrix_gpa"], dtype=float)
+    assert c_mat.shape == (6, 6)
+    assert np.allclose(c_mat, c_mat.T, atol=1e-10)
+    assert res["is_symmetric_positive_definite"] is True
+    voigt_e = 68.0 * (E_VOID_RATIO + (1.0 - E_VOID_RATIO) * res["relative_density_voxel"])
+    assert max(res["e_x_gpa"], res["e_z_gpa"]) < voigt_e
+    # Walls are extruded along y with equal phase Poisson ratios: rule of mixtures is exact
+    assert math.isclose(res["e_y_gpa"], voigt_e, rel_tol=1e-9)
+    assert float(res["nu_zx_eff"]) < 0.0
+
+
+def test_canonical_design_struts_cross_and_are_not_auxetic() -> None:
+    """Regression: at the canonical design h/l = 1.425 < 2 sin(theta) = 1.82, the inclined walls
+    cross (X-bracing), so the homogenized panel is NOT auxetic (nu_zx > 0)."""
+    import math
+
+    from src.analysis.bloch_floquet import BlochFloquetAnalyzer
+
+    assert 14.85 < 2.0 * 10.42 * math.sin(math.radians(65.75))
+    res = BlochFloquetAnalyzer().compute_orthotropic_homogenized_tensor(mesh_subdivisions=24)
+    assert res["is_symmetric_positive_definite"] is True
+    assert float(res["nu_zx_eff"]) > 0.0
+
+
+def test_reentrant_vs_gyroid_matched_density(tmp_path) -> None:
+    """Invariant: both RVEs are SPD at the matched relative density; the gyroid is near-cubic."""
+    import json
+
+    from src.analysis.bloch_floquet import BlochFloquetAnalyzer
+
+    out = tmp_path / "cmp.json"
+    res = BlochFloquetAnalyzer().compare_reentrant_vs_tpms_gyroid(
+        rho_rel=0.30, length_l=10.42, height_h=25.0, mesh_subdivisions=24, gyroid_subdivisions=12, output_json=out
+    )
+    for name in ("reentrant", "gyroid"):
+        assert abs(res[name]["relative_density_voxel"] - 0.30) < 0.01
+        assert res[name]["min_eigenvalue_gpa"] > 0.0
+    gyr = res["gyroid"]
+    assert abs(gyr["e_x_gpa"] - gyr["e_z_gpa"]) / gyr["e_z_gpa"] < 0.05
+    assert json.loads(out.read_text())["target_relative_density"] == 0.30
+
+
+@given(
+    delta_f1=st.floats(min_value=10.0, max_value=150.0, allow_nan=False, allow_infinity=False),
+)
+@settings(max_examples=20, deadline=None)
+def test_property_pymoo_hypervolume_pareto_dominance_monotonicity(delta_f1: float) -> None:
+    """Invariant: Dominating a Pareto front strictly increases the pymoo Hypervolume indicator."""
+    import numpy as np
+    from src.optimization.nsga2_optimizer import CandidateIndividual, NSGA2Optimizer
+
+    ind_base = CandidateIndividual(
+        variables=np.array([65.75, 0.613, 10.42, 14.85], dtype=np.float32),
+        objectives=np.array([0.150, 0.350, -550.0], dtype=np.float32),
+    )
+    ind_better = CandidateIndividual(
+        variables=np.array([65.75, 0.613, 10.42, 14.85], dtype=np.float32),
+        objectives=np.array([0.116, 0.250, -(550.0 + delta_f1)], dtype=np.float32),
+    )
+    hv1 = NSGA2Optimizer.compute_hypervolume([ind_base])
+    hv2 = NSGA2Optimizer.compute_hypervolume([ind_better])
+    assert hv1 > 0.0
+    assert hv2 > hv1
+
+
+def test_salib_sobol_sensitivity_and_pylife_neuber_invariants() -> None:
+    """Invariant: SALib Sobol indices satisfy 0 <= S_i <= S_Ti and sum(S_i) <= 1; pylife Neuber satisfies sigma_loc * eps_loc > 0."""
+    from src.analysis.rebuttal_verification_engine import evaluate_neuber_elastoplastic_notch
+    from src.neural.uncertainty_quantifier import UncertaintyQuantifier
+
+    uq = UncertaintyQuantifier()
+    sobol_res = uq.compute_sobol_sensitivity(num_base_samples=64)
+    for metric in ["f1_hz", "peak_stress_mpa", "transmissibility"]:
+        s1_dict = sobol_res[metric]["S1"]
+        st_dict = sobol_res[metric]["ST"]
+        assert sum(s1_dict.values()) <= 1.0001
+        for k in s1_dict:
+            assert 0.0 <= s1_dict[k] <= st_dict[k] + 1e-6
+
+    neuber_res = evaluate_neuber_elastoplastic_notch()
+    assert neuber_res.neuber_local_stress_mpa <= neuber_res.linear_elastic_peak_mpa
+    assert neuber_res.neuber_local_strain > 0.0
+    assert neuber_res.is_fkm_compliant is True
+
+

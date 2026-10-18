@@ -1,0 +1,39 @@
+{
+  "x_star": {
+    "theta_deg": 50.015472412109375,
+    "thickness_t": 0.5334816575050354,
+    "length_l": 9.905543327331543,
+    "height_h": 11.497459411621094
+  },
+  "pareto_size": 40,
+  "surrogate_prediction": {
+    "first_natural_freq_hz": 813.1381225585938,
+    "peak_3sigma_stress_mpa": 1.7276909351348877,
+    "payload_grms": 15.404329299926758
+  },
+  "surrogate_mass_kg": 0.17409610533333328,
+  "scikit_fem_16x32": {
+    "theta_deg": 50.015472412109375,
+    "thickness_t": 0.5334816575050354,
+    "length_l": 9.905543327331543,
+    "height_h": 11.497459411621094,
+    "relative_density": 0.3357610524191991,
+    "relative_density_voxel": 0.26628352490421453,
+    "is_dfam_valid": true,
+    "m_structural_kg": 0.17403746980842902,
+    "first_natural_freq_hz": 840.159542828234,
+    "peak_3sigma_stress_mpa": 1.7384468560789883,
+    "payload_grms": 15.430125535051605,
+    "transmissibility_ratio": 1.0943351443299012,
+    "effective_mass_z_captured": 0.8167522657427999,
+    "execution_mode": "scikit_fem_p2"
+  },
+  "code_aster_f1_hz": 840.16,
+  "code_aster_vs_scikit_fem_f1_rel_diff": 5.441487511724056e-07,
+  "surrogate_relative_error": {
+    "first_natural_freq_hz": 0.03216224882559548,
+    "peak_3sigma_stress_mpa": 0.006187086425155522,
+    "payload_grms": 0.0016718098025999648
+  },
+  "surrogate_error_below_3pct": false
+}

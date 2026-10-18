@@ -232,6 +232,39 @@ def compute_doe_statistics(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
     return stats
 
 
+def generate_sobol_doe_samples(
+    num_base_samples: int = 32,
+    bounds: Optional[Dict[str, Tuple[float, float]]] = None,
+) -> List[Dict[str, float]]:
+    """Generates Saltelli/Sobol quasi-Monte Carlo sequence samples via `SALib.sample.sobol`.
+
+    Args:
+        num_base_samples: Power-of-two base sample count $N$, generating $N(D+2)$ points.
+        bounds: Dictionary mapping variable names to $(v_{\\min}, v_{\\max})$ intervals.
+
+    Returns:
+        List of parameter dictionaries sampled along the low-discrepancy Sobol sequence.
+    """
+    from SALib.sample import sobol as sobol_sample
+
+    if bounds is None:
+        bounds = {
+            "theta_deg": (55.0, 80.0),
+            "thickness_t": (0.50, 1.80),
+            "length_l": (4.0, 10.0),
+            "height_h": (6.0, 15.0),
+        }
+    names = list(bounds.keys())
+    problem = {
+        "num_vars": len(names),
+        "names": names,
+        "bounds": [list(bounds[k]) for k in names],
+    }
+    mat = sobol_sample.sample(problem, num_base_samples, calc_second_order=False)
+    return [{names[j]: float(row[j]) for j in range(len(names))} for row in mat]
+
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
     logger.info("Running Latin Hypercube Sampling DoE generation for Sprint 1...")

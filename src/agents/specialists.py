@@ -45,6 +45,20 @@ def get_surrogate_artifacts() -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetS
         return _SURROGATE_MODEL, _SURROGATE_SCALER
 
     base_dir = Path(__file__).resolve().parent.parent.parent
+    ens_dir = base_dir / "models" / "surrogate_ensemble"
+    if ens_dir.is_dir():  # seed ensemble (TCC-T06) takes precedence over the single model
+        from src.neural.surrogate_model import SurrogateEnsemble
+
+        members = []
+        for pt in sorted(ens_dir.glob("member_*.pt")):
+            m = CubeSatSurrogateResNet(input_dim=5, output_dim=3, hidden_dim=64, num_blocks=2)
+            m.load_state_dict(torch.load(str(pt), weights_only=True, map_location=torch.device("cpu")))
+            members.append((m.eval(), SurrogateDatasetScaler.load_json(str(pt.with_suffix(".json")))))
+        ens = SurrogateEnsemble(members).eval()
+        _SURROGATE_MODEL, _SURROGATE_SCALER = ens, ens.identity_scaler()
+        logger.info("Loaded %d-member surrogate ensemble.", len(members))
+        return _SURROGATE_MODEL, _SURROGATE_SCALER
+
     model_path = base_dir / "models" / "physics_guided_surrogate.pt"
     scaler_path = base_dir / "models" / "surrogate_scaler.json"
 

@@ -184,6 +184,8 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         lambda_phys: float = 0.15,
         lambda_mono: float = 0.10,
         solid_modulus_gpa: float = 68.0,
+        rho_mean: Optional[float] = None,
+        rho_std: Optional[float] = None,
     ) -> None:
         """Initializes the physics-guided loss function.
 
@@ -191,13 +193,34 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
             lambda_phys: Weight for the Gibson-Ashby analytical penalty.
             lambda_mono: Weight for the stiffness-mass monotonicity constraint.
             solid_modulus_gpa: Young's modulus of solid AlSi10Mg base material.
+            rho_mean: Training-set mean of rho_rel (input column 4) used to undo the Z-score.
+            rho_std: Training-set standard deviation of rho_rel (input column 4).
         """
         super().__init__()
+        if (rho_mean is None) != (rho_std is None):
+            raise ValueError("rho_mean and rho_std must be given together.")
+        if rho_std is not None and rho_std <= 0.0:
+            raise ValueError(f"rho_std must be positive, got {rho_std}.")
         self.lambda_phys = lambda_phys
         self.lambda_mono = lambda_mono
         self.solid_modulus_gpa = solid_modulus_gpa
+        self.rho_mean = rho_mean
+        self.rho_std = rho_std
         if TORCH_AVAILABLE:
             self.mse = nn.MSELoss()
+
+    def physical_relative_density(self, x_inputs: "torch.Tensor") -> "torch.Tensor":
+        """Unscales the Z-scored rho_rel column: rho_phys = clamp(z * rho_std + rho_mean, 0.05, 0.95).
+
+        Args:
+            x_inputs: Z-scored inputs (batch_size, 5); column 4 is rho_rel.
+
+        Returns:
+            Physical relative density tensor of shape (batch_size, 1).
+        """
+        if self.rho_mean is None or self.rho_std is None:
+            raise ValueError("rho_mean/rho_std are required to unscale rho_rel.")
+        return torch.clamp(x_inputs[:, 4:5] * self.rho_std + self.rho_mean, min=0.05, max=0.95)
 
     def forward(
         self,
@@ -223,16 +246,10 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         f1_pred = y_pred[:, 0:1]
 
         if target_scaler is not None:
-            # Un-normalize relative density
-            if hasattr(target_scaler, "x_mean") and hasattr(target_scaler, "x_std"):
-                idx_rho = 4 if len(target_scaler.x_mean) >= 5 else 1
-                rho_mean = float(target_scaler.x_mean[idx_rho])
-                rho_std = float(target_scaler.x_std[idx_rho])
-                rho_raw = x_inputs[:, idx_rho : idx_rho + 1]
-                rho_rel_physical = torch.clamp(rho_raw * rho_std + rho_mean, min=0.01, max=0.99)
-            else:
-                rho_raw = x_inputs[:, 4:5] if x_inputs.shape[1] >= 5 else x_inputs[:, 1:2]
-                rho_rel_physical = torch.clamp(rho_raw, min=0.01, max=0.99)
+            # Without explicit statistics, rho_rel (column 4) is unscaled with the training-set scaler
+            rho_mean = self.rho_mean if self.rho_mean is not None else float(target_scaler.x_mean[4])
+            rho_std = self.rho_std if self.rho_std is not None else float(target_scaler.x_std[4])
+            rho_rel_physical = torch.clamp(x_inputs[:, 4:5] * rho_std + rho_mean, min=0.05, max=0.95)
 
             if hasattr(target_scaler, "y_mean") and hasattr(target_scaler, "y_std"):
                 mean_f1 = float(target_scaler.y_mean[0])
@@ -342,6 +359,37 @@ class SurrogateDatasetScaler:
         )
 
 
+class SurrogateEnsemble(nn.Module if TORCH_AVAILABLE else object):  # type: ignore
+    """Seed ensemble of surrogates; each member keeps its own scaler.
+
+    ``forward`` takes raw inputs and returns the mean of the members' predictions in physical
+    units, so callers that scale inputs/outputs use :meth:`identity_scaler`.
+    """
+
+    def __init__(self, members: List[Tuple["CubeSatSurrogateResNet", "SurrogateDatasetScaler"]]) -> None:
+        """Initializes the ensemble from (model, scaler) pairs."""
+        super().__init__()
+        self.models = nn.ModuleList([m for m, _ in members])
+        self.scalers = [sc for _, sc in members]
+
+    def forward(self, x_raw: "torch.Tensor") -> "torch.Tensor":
+        """Mean physical prediction of the members for raw inputs (batch, 5)."""
+        preds = []
+        for model, sc in zip(self.models, self.scalers, strict=True):
+            z = (x_raw - torch.as_tensor(sc.x_mean)) / torch.as_tensor(np.maximum(sc.x_std, 1e-8))
+            preds.append(model(z.float()) * torch.as_tensor(sc.y_std) + torch.as_tensor(sc.y_mean))
+        return torch.stack(preds).mean(dim=0)
+
+    def identity_scaler(self) -> "SurrogateDatasetScaler":
+        """Pass-through scaler (zero mean, unit std) matching the ensemble's raw-unit interface."""
+        ref = self.scalers[0]
+        return SurrogateDatasetScaler(
+            x_mean=np.zeros_like(ref.x_mean), x_std=np.ones_like(ref.x_std),
+            y_mean=np.zeros_like(ref.y_mean), y_std=np.ones_like(ref.y_std),
+            input_names=ref.input_names, target_names=ref.target_names,
+        )
+
+
 def fit_scaler_from_data(
     x_raw: np.ndarray,
     y_raw: np.ndarray,
@@ -434,10 +482,16 @@ def train_surrogate_model(
     epochs: int = 400,
     batch_size: int = 32,
     lr: float = 1e-3,
-    train_ratio: float = 0.80,
+    train_ratio: float = 0.70,
+    val_ratio: float = 0.15,
     random_seed: int = 42,
+    device: Optional[Any] = None,
 ) -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetScaler, Dict[str, Any]]:
-    """Trains the Physics-Guided ResNet surrogate model on FEA dataset.
+    """Trains the Physics-Guided ResNet surrogate with a leak-free Train/Val/Test protocol.
+
+    The scaler is fitted on Train only, the checkpoint is selected on Val loss only, and
+    the held-out Test split (the remaining ``1 - train_ratio - val_ratio``) is evaluated
+    exactly once after training.
 
     Args:
         x_data: Input parameter matrix (N, 5).
@@ -445,39 +499,54 @@ def train_surrogate_model(
         epochs: Number of training epochs (default 400).
         batch_size: Mini-batch size.
         lr: Initial learning rate for AdamW.
-        train_ratio: Proportion of samples used for training.
+        train_ratio: Proportion of samples used for training (default 0.70).
+        val_ratio: Proportion of samples used for checkpoint selection (default 0.15).
         random_seed: Random seed for data split.
+        device: Torch device or string ('cuda', 'cpu'). Defaults to CUDA if available.
 
     Returns:
-        Tuple of (trained_model, scaler, training_history_dict).
+        Tuple of (trained_model, scaler, training_history_dict). The history holds
+        ``split_indices`` (train/val/test), ``best_epoch``, ``final_test_metrics`` and ``device``.
     """
     if not TORCH_AVAILABLE:
         raise RuntimeError("PyTorch is required for training the surrogate ResNet.")
+    if not (0.0 < train_ratio and 0.0 < val_ratio and train_ratio + val_ratio < 1.0):
+        raise ValueError(f"Invalid split ratios: train={train_ratio}, val={val_ratio}.")
+
+    if device is None:
+        target_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    else:
+        target_device = torch.device(device)
 
     torch.manual_seed(random_seed)
     np.random.seed(random_seed)
 
     n_samples = len(x_data)
     n_train = int(n_samples * train_ratio)
+    n_val = int(n_samples * val_ratio)
     indices = np.random.permutation(n_samples)
-    train_idx, test_idx = indices[:n_train], indices[n_train:]
+    train_idx, val_idx, test_idx = np.split(indices, [n_train, n_train + n_val])
 
     x_train_raw, y_train_raw = x_data[train_idx], y_data[train_idx]
+    x_val_raw, y_val_raw = x_data[val_idx], y_data[val_idx]
     x_test_raw, y_test_raw = x_data[test_idx], y_data[test_idx]
 
-    # Fit scaler on training set
+    # Fit scaler on training set only
     scaler = fit_scaler_from_data(x_train_raw, y_train_raw)
     x_train = scaler.transform_x(x_train_raw)
     y_train = scaler.transform_y(y_train_raw)
-    x_test = scaler.transform_x(x_test_raw)
-    y_test = scaler.transform_y(y_test_raw)
 
     train_dataset = TensorDataset(torch.from_numpy(x_train).float(), torch.from_numpy(y_train).float())
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
     out_dim = y_data.shape[1]
-    model = CubeSatSurrogateResNet(input_dim=5, output_dim=out_dim, hidden_dim=64, num_blocks=2)
-    criterion = PhysicsGuidedLoss(lambda_phys=0.15, lambda_mono=0.10)
+    model = CubeSatSurrogateResNet(input_dim=5, output_dim=out_dim, hidden_dim=64, num_blocks=2).to(target_device)
+    criterion = PhysicsGuidedLoss(
+        lambda_phys=0.15,
+        lambda_mono=0.10,
+        rho_mean=float(scaler.x_mean[4]),
+        rho_std=float(scaler.x_std[4]),
+    )
     optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
 
@@ -487,20 +556,37 @@ def train_surrogate_model(
         "mse_loss": [],
         "phys_loss": [],
         "mono_loss": [],
+        "split_indices": {
+            "train": train_idx.tolist(),
+            "val": val_idx.tolist(),
+            "test": test_idx.tolist(),
+        },
+        "checkpoint_selected_on": "val",
+        "device": str(target_device),
     }
-    logger.info("Starting training of Physics-Guided ResNet (%d epochs, %d train, %d test)...", epochs, n_train, n_samples - n_train)
+    logger.info(
+        "Starting training of Physics-Guided ResNet on %s (%d epochs, %d train / %d val / %d test)...",
+        target_device,
+        epochs,
+        len(train_idx),
+        len(val_idx),
+        len(test_idx),
+    )
 
     best_val_loss = float("inf")
-    best_weights = None
+    best_weights: Optional[Dict[str, Any]] = None
+    best_epoch = 0
 
-    x_test_tensor = torch.from_numpy(x_test).float()
-    y_test_tensor = torch.from_numpy(y_test).float()
+    x_val_tensor = torch.from_numpy(scaler.transform_x(x_val_raw)).float().to(target_device)
+    y_val_tensor = torch.from_numpy(scaler.transform_y(y_val_raw)).float().to(target_device)
 
     for epoch in range(1, epochs + 1):
         model.train()
         epoch_losses = []
         epoch_mse, epoch_phys, epoch_mono = [], [], []
         for x_batch, y_batch in train_loader:
+            x_batch = x_batch.to(target_device)
+            y_batch = y_batch.to(target_device)
             optimizer.zero_grad()
             y_pred = model(x_batch)
             loss, b_dict = criterion(y_pred, y_batch, x_batch, scaler)
@@ -514,11 +600,10 @@ def train_surrogate_model(
         scheduler.step()
         train_loss = float(np.mean(epoch_losses))
 
-        # Evaluate on validation/test set
+        # Checkpoint selection monitors the validation split only
         model.eval()
         with torch.no_grad():
-            y_val_pred = model(x_test_tensor)
-            val_loss, _ = criterion(y_val_pred, y_test_tensor, x_test_tensor, scaler)
+            val_loss, _ = criterion(model(x_val_tensor), y_val_tensor, x_val_tensor, scaler)
             val_loss_scalar = float(val_loss.item())
 
         history["train_loss"].append(train_loss)
@@ -529,19 +614,21 @@ def train_surrogate_model(
 
         if val_loss_scalar < best_val_loss:
             best_val_loss = val_loss_scalar
-            best_weights = model.state_dict()
+            best_epoch = epoch
+            best_weights = {key: val.detach().clone() for key, val in model.state_dict().items()}
 
         if epoch % 50 == 0 or epoch == epochs:
             logger.info("Epoch %03d/%03d | Train Loss: %.5f | Val Loss: %.5f", epoch, epochs, train_loss, val_loss_scalar)
 
-    # Restore best checkpoint
     if best_weights is not None:
         model.load_state_dict(best_weights)
+    history["best_epoch"] = best_epoch
 
-    # Compute final metrics on test set
+    # Single post-training evaluation on the held-out test split
     model.eval()
+    x_test_tensor = torch.from_numpy(scaler.transform_x(x_test_raw)).float().to(target_device)
     with torch.no_grad():
-        y_test_pred_norm = model(x_test_tensor).numpy()
+        y_test_pred_norm = model(x_test_tensor).cpu().numpy()
     y_test_pred = scaler.inverse_transform_y(y_test_pred_norm)
 
     if out_dim == 3:
@@ -554,7 +641,7 @@ def train_surrogate_model(
         test_metrics = compute_regression_metrics(y_true=y_test_raw, y_pred=y_test_pred)
 
     history["final_test_metrics"] = test_metrics
-    logger.info("Training complete. Test Metrics: %s", test_metrics)
+    logger.info("Training complete (best Val epoch %d). Test Metrics: %s", best_epoch, test_metrics)
     return model, scaler, history
 
 
@@ -618,7 +705,10 @@ def k_fold_cross_validation(
 
     for fold_idx in range(k):
         test_idx = folds[fold_idx]
-        train_idx = np.setdiff1d(indices, test_idx)
+        # Inner validation split (15% of the training folds) for checkpointing; the test fold stays unseen
+        rest_idx = np.random.permutation(np.setdiff1d(indices, test_idx))
+        n_val = max(int(0.15 * len(rest_idx)), 1)
+        val_idx, train_idx = rest_idx[:n_val], rest_idx[n_val:]
 
         x_train_raw, y_train_raw = x_data[train_idx], y_data[train_idx]
         x_test_raw, y_test_raw = x_data[test_idx], y_data[test_idx]
@@ -627,7 +717,8 @@ def k_fold_cross_validation(
         x_train = scaler.transform_x(x_train_raw)
         y_train = scaler.transform_y(y_train_raw)
         x_test = scaler.transform_x(x_test_raw)
-        y_test = scaler.transform_y(y_test_raw)
+        x_val = scaler.transform_x(x_data[val_idx])
+        y_val = scaler.transform_y(y_data[val_idx])
 
         train_dataset = TensorDataset(torch.from_numpy(x_train).float(), torch.from_numpy(y_train).float())
         train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
@@ -648,7 +739,8 @@ def k_fold_cross_validation(
         best_val_loss = float("inf")
         best_weights = None
         x_test_t = torch.from_numpy(x_test).float()
-        y_test_t = torch.from_numpy(y_test).float()
+        x_val_t = torch.from_numpy(x_val).float()
+        y_val_t = torch.from_numpy(y_val).float()
 
         for epoch in range(1, epochs + 1):
             model.train()
@@ -665,12 +757,12 @@ def k_fold_cross_validation(
 
             model.eval()
             with torch.no_grad():
-                y_val_pred = model(x_test_t)
+                y_val_pred = model(x_val_t)
                 if use_physics_loss:
-                    val_loss, _ = criterion(y_val_pred, y_test_t, x_test_t, scaler)
+                    val_loss, _ = criterion(y_val_pred, y_val_t, x_val_t, scaler)
                     val_loss_val = float(val_loss.item())
                 else:
-                    val_loss_val = float(criterion(y_val_pred, y_test_t).item())
+                    val_loss_val = float(criterion(y_val_pred, y_val_t).item())
 
             if val_loss_val < best_val_loss:
                 best_val_loss = val_loss_val

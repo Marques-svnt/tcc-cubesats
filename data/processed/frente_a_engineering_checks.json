@@ -1,0 +1,91 @@
+{
+  "canonical_geometry": {
+    "theta_deg": 65.75,
+    "t_mm": 0.613,
+    "l_mm": 10.42,
+    "h_mm": 14.85
+  },
+  "h_over_l": 1.4251439539347408,
+  "two_sin_theta": 1.8235240871541771,
+  "depowdering_gap_mm": 7.333380888464865,
+  "noncrossing_h25_homogenization": {
+    "e_x_gpa": 0.1749812425664901,
+    "e_y_gpa": 13.457747126436884,
+    "e_z_gpa": 2.7539122963594913,
+    "g_yz_gpa": 1.181544486883381,
+    "g_xz_gpa": 0.0732679899586811,
+    "g_xy_gpa": 0.5745187303425189,
+    "nu_zx_eff": -1.4803873920665795,
+    "nu_xz_eff": -0.0940625544560774,
+    "nu_xy_eff": 0.004290748629472793,
+    "nu_2d_unconstrained": -17.895781320027986,
+    "relative_density_voxel": 0.19710515112813962,
+    "relative_density_analytical": 0.2118101351664438,
+    "min_eigenvalue_gpa": 0.07326798995867392,
+    "is_symmetric_positive_definite": true,
+    "fem_dofs": 51450,
+    "mesh_elements": [
+      48,
+      1,
+      174
+    ]
+  },
+  "dispersion_canonical": {
+    "band_min_hz": [
+      0.003767697612292881,
+      0.00376769765509472,
+      0.006765530978034781,
+      128441.85333013354,
+      149739.98118220092,
+      167086.9317413361
+    ],
+    "band_max_hz": [
+      139349.76942914134,
+      140790.25508618355,
+      152198.50497768325,
+      162696.63897505193,
+      199767.26184888874,
+      209393.21823798792
+    ],
+    "n_complete_gaps": 0
+  },
+  "quasi_static_15g": {
+    "K_1.0": {
+      "axial_force_n": 235.64266750000002,
+      "rail_stress_mpa": 0.8153725519031142,
+      "rail_yield_safety_factor": 282.07964502014477,
+      "rail_buckling_safety_factor": 96.17395177026526,
+      "panel_axial_strain": 1.199077282210462e-05,
+      "strut_axial_force_n": 0.6648130901645065,
+      "strut_critical_load_n": 189.8424719984905,
+      "strut_buckling_safety_factor": 285.55766245745014,
+      "strut_slenderness": 58.88407639434813,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 193.55880097725378
+    },
+    "K_0.5": {
+      "axial_force_n": 235.64266750000002,
+      "rail_stress_mpa": 0.8153725519031142,
+      "rail_yield_safety_factor": 282.07964502014477,
+      "rail_buckling_safety_factor": 96.17395177026526,
+      "panel_axial_strain": 1.199077282210462e-05,
+      "strut_axial_force_n": 0.6648130901645065,
+      "strut_critical_load_n": 759.369887993962,
+      "strut_buckling_safety_factor": 1142.2306498298005,
+      "strut_slenderness": 29.442038197174064,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 774.2352039090151
+    }
+  },
+  "steinberg_reference_case": {
+    "f_hz": 579.62,
+    "sigma_3sigma_mpa": 166.91,
+    "damage_total": 0.045768666553825985,
+    "sigma_1_mpa": 55.63666666666666,
+    "sigma_2_mpa": 111.27333333333333,
+    "sigma_3_mpa": 166.91,
+    "damage_band_1": 0.00029242840984797935,
+    "damage_band_2": 0.012929213898118741,
+    "damage_band_3": 0.032547024245859264
+  }
+}

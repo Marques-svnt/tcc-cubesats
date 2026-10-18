@@ -26,8 +26,6 @@ def test_bounds_and_individual_initialization() -> None:
     assert len(lb) == 4
     assert len(ub) == 4
     assert np.all(lb < ub)
-    assert lb[0] == pytest.approx(45.0)  # Self-supporting overhang minimum
-    assert lb[1] == pytest.approx(0.60)  # Minimum strut thickness
 
     vars_sample = np.array([60.0, 1.0, 6.0, 10.0], dtype=np.float32)
     ind = CandidateIndividual(variables=vars_sample)
@@ -39,7 +37,7 @@ def test_genetic_operators_preserve_bounds() -> None:
     """Verifies that SBX crossover and polynomial mutation strictly respect bounds."""
     optimizer = NSGA2Optimizer(population_size=10, num_generations=2, random_seed=42)
     p1 = np.array([50.0, 0.8, 5.0, 9.0], dtype=np.float32)
-    p2 = np.array([70.0, 1.5, 7.5, 12.0], dtype=np.float32)
+    p2 = np.array([70.0, 1.1, 7.5, 12.0], dtype=np.float32)
 
     # Test SBX
     c1, c2 = optimizer.simulated_binary_crossover(p1, p2)
@@ -158,3 +156,53 @@ def test_short_evolutionary_optimization_run(tmp_path: Path) -> None:
     export_pareto_designs_csv(pareto_front, csv_out)
     assert csv_out.exists()
     assert csv_out.stat().st_size > 0
+
+
+def test_multi_seed_moo_benchmark_hv_igdplus_wilcoxon(tmp_path: Path) -> None:
+    """Invariant: 4-algorithm multi-seed benchmark yields HV >= 0, IGD+ >= 0, p in [0, 1], CSV exported."""
+    import pandas as pd
+
+    from src.optimization.nsga2_optimizer import NSGA2Optimizer
+
+    csv_path = tmp_path / "moo_benchmark.csv"
+    res = NSGA2Optimizer(population_size=10, num_generations=2).run_pymoo_and_botorch_benchmark(
+        pop_size=12,
+        n_gen=3,
+        n_runs=3,
+        bo_initial_samples=6,
+        bo_iterations=1,
+        output_csv=csv_path,
+    )
+
+    algos = ["NSGA-II", "NSGA-III", "MOEA/D", "qNEHVI"]
+    assert list(res["per_run"]) == algos
+    for algo in algos:
+        hv = np.asarray(res["per_run"][algo]["hv"])
+        igd = np.asarray(res["per_run"][algo]["igd_plus"])
+        assert hv.shape == (3,) and np.all(hv >= 0.0)
+        assert np.all(igd[np.isfinite(igd)] >= 0.0)
+
+    df = pd.read_csv(csv_path)
+    assert list(df["algorithm"]) == algos
+    assert (df["n_runs"] == 3).all()
+    p_cols = df.loc[df["algorithm"] != "NSGA-II", ["wilcoxon_p_hv", "wilcoxon_p_igd_plus"]].to_numpy()
+    assert np.all((p_cols >= 0.0) & (p_cols <= 1.0))
+
+
+def test_search_bounds_match_real_fea_doe_envelope() -> None:
+    """The optimizer must search inside the domain the surrogate was trained on."""
+    b = DesignVariableBounds()
+    assert np.allclose(b.lower_bounds(), [45.0, 0.4, 4.0, 8.0])  # 45 deg = L-PBF self-supporting limit
+    assert np.allclose(b.upper_bounds(), [80.0, 1.2, 10.0, 20.0])
+
+
+def test_undefined_cell_is_infeasible_and_mass_is_physical() -> None:
+    """h <= l sin(theta) + t is infeasible; structural mass grows with wall thickness."""
+    from src.optimization.nsga2_optimizer import CandidateIndividual, NSGA2Optimizer
+
+    opt = NSGA2Optimizer(population_size=4, num_generations=1)
+    bad = CandidateIndividual(variables=np.array([80.0, 0.8, 10.0, 8.0], dtype=np.float32))
+    thin, thick = (CandidateIndividual(variables=np.array([62.0, t, 7.0, 16.0], dtype=np.float32)) for t in (0.5, 1.1))
+    opt.evaluate_population([bad, thin, thick])
+    assert bad.is_feasible is False and bad.constraint_violation > 0.0
+    assert 0.1 < thin.total_mass_kg < thick.total_mass_kg < 0.4

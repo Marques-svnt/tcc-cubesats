@@ -5,6 +5,7 @@ stress under NASA GEVS, and phononic bandgap detection across Brillouin zone.
 """
 
 from pathlib import Path
+import numpy as np
 import pytest
 
 from src.analysis.bloch_floquet import BlochFloquetAnalyzer
@@ -79,21 +80,27 @@ def test_open_fea_kernel_evaluations() -> None:
 
 
 def test_bloch_floquet_dispersion_and_bandgaps() -> None:
-    """Verifies Bloch-Floquet dispersion computation and acoustic bandgap detection."""
+    """Verifies Bloch-FEM bands: sorted, non-negative, acoustic at Gamma, and long-wave speeds
+    equal to sqrt(C^H / rho_eff) from the independent homogenization solve."""
+    import math
+
+    from src.analysis.bloch_floquet import E_VOID_RATIO, homogenize_voxel_rve
+
     analyzer = BlochFloquetAnalyzer()
+    geom = {"theta_deg": 65.75, "thickness_t": 0.613, "length_l": 6.0, "height_h": 9.0}
+    disp_res = analyzer.compute_dispersion_relation(**geom, num_k_samples=30, num_modes=6, mesh_subdivisions=8)
 
-    disp_res = analyzer.compute_dispersion_relation(
-        theta_deg=65.75,
-        thickness_t=0.613,
-        length_l=6.0,
-        height_h=9.0,
-        num_k_samples=30,
-        num_modes=6,
-    )
+    bands = np.asarray(disp_res.dispersion_bands_hz)
+    assert bands.shape == (6, len(disp_res.wave_vectors_k)) and bands.shape[1] > 20
+    assert np.all(bands >= 0.0)
+    assert np.all(np.diff(bands, axis=0) >= -1e-6)
+    assert np.all(bands[:3, 0] < 1e-3 * bands.max())  # three acoustic branches start at Gamma
+    assert disp_res.has_target_bandgap == any(g.is_in_target_launch_spectrum for g in disp_res.bandgaps)
+    assert all(g.f_upper_hz > g.f_lower_hz for g in disp_res.bandgaps)
 
-    assert len(disp_res.dispersion_bands_hz) == 6
-    assert len(disp_res.wave_vectors_k) > 20
-    assert disp_res.relative_density > 0.0
-    assert disp_res.effective_poisson_ratio < 0.0  # Auxetic Poisson ratio
-    assert len(disp_res.bandgaps) >= 1
-    assert disp_res.has_target_bandgap is True
+    rve = analyzer.build_reentrant_rve(**geom, mesh_subdivisions=8)
+    c_mat, _ = homogenize_voxel_rve(rve, analyzer.ALSI10MG_E_GPA * 1e9)
+    rho_eff = analyzer.ALSI10MG_RHO_KG_M3 * np.mean(E_VOID_RATIO + (1 - E_VOID_RATIO) * rve.phi)
+    k = disp_res.wave_vectors_k[1] * math.pi / (rve.dims_mm[0] * 1e-3)
+    f_long_wave = np.sort([math.sqrt(c_mat[i, i] / rho_eff) * k / (2 * math.pi) for i in (0, 4, 5)])
+    assert np.allclose(bands[:3, 1], f_long_wave, rtol=0.01)

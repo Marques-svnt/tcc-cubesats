@@ -26,6 +26,27 @@ from src.neural.surrogate_model import (
 logger = logging.getLogger(__name__)
 
 
+REAL_FEA_FEATURES = ["theta_deg", "thickness_t", "length_l", "height_h", "relative_density"]
+REAL_FEA_TARGETS = ["first_natural_freq_hz", "peak_3sigma_stress_mpa", "payload_grms"]
+
+
+def load_real_fea_dataset(csv_path: str | Path) -> Tuple[np.ndarray, np.ndarray]:
+    """Loads the real-FEA DoE (validated by ``CubeSatFeaDatasetSchema``).
+
+    Args:
+        csv_path: Path to ``real_fea_chassis_doe.csv``.
+
+    Returns:
+        Tuple ``(x, y)`` with x = [theta, t, l, h, rho_rel] (N, 5) and y = [f1, sigma_3sigma, G_rms] (N, 3).
+    """
+    import pandas as pd
+
+    from src.core.schemas import CubeSatFeaDatasetSchema
+
+    df = CubeSatFeaDatasetSchema.validate(pd.read_csv(csv_path))
+    return df[REAL_FEA_FEATURES].to_numpy(np.float32), df[REAL_FEA_TARGETS].to_numpy(np.float32)
+
+
 def load_fea_dataset(
     dataset_path: str | Path,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, List[str], List[str]]:
@@ -207,14 +228,13 @@ def run_pipeline() -> Dict[str, Any]:
         random_seed=42,
     )
 
-    logger.info("3. Training Final Production PG-ResNet (80/20 train/test)...")
+    logger.info("3. Training Final Production PG-ResNet (70/15/15 train/val/test)...")
     model, scaler, history = train_surrogate_model(
         x_data=x_raw,
         y_data=y_3d_raw,
         epochs=350,
         batch_size=32,
         lr=2e-3,
-        train_ratio=0.80,
         random_seed=42,
     )
 
@@ -225,10 +245,7 @@ def run_pipeline() -> Dict[str, Any]:
     scaler.save_json(scaler_path)
 
     # Generate Parity Plots on Test Partition (4 panels with analytical T = Grms / 14.1)
-    n_samples = len(x_raw)
-    n_train = int(n_samples * 0.8)
-    np.random.seed(42)
-    test_indices = np.random.permutation(n_samples)[n_train:]
+    test_indices = np.asarray(history["split_indices"]["test"], dtype=int)
     x_test_raw = x_raw[test_indices]
     y_test_4d_true = y_4d_raw[test_indices]
 

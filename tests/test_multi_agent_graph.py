@@ -69,7 +69,9 @@ def test_neural_surrogate_agent_prediction() -> None:
     assert "transmissibility" in preds
     assert preds["f1_hz"] > 100.0
     assert preds["max_stress_mpa"] > 0.0
-    assert 0.0 < preds["transmissibility"] < 1.0
+    # real-FEA surrogate: the stiff chassis follows the base (T ~ 1.09), so only positivity and T = Grms / 14.1 hold
+    assert preds["transmissibility"] > 0.0
+    assert abs(preds["transmissibility"] - preds["grms_payload"] / 14.1) < 1e-3
     assert len(res["audit_trail"]) == 1
 
 

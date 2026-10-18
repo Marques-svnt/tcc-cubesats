@@ -30,14 +30,15 @@ logger = logging.getLogger(__name__)
 class DesignVariableBounds:
     """Continuous decision variable bounds for the re-entrant unit cell."""
 
-    theta_min_deg: float = 45.0
-    theta_max_deg: float = 75.0
-    t_min_mm: float = 0.60
-    t_max_mm: float = 1.80
+    # Same envelope as the real-FEA DoE (scripts/regenerate_real_fea_dataset.py)
+    theta_min_deg: float = 45.0  # L-PBF self-supporting limit
+    theta_max_deg: float = 80.0
+    t_min_mm: float = 0.40
+    t_max_mm: float = 1.20
     l_min_mm: float = 4.00
-    l_max_mm: float = 8.50
+    l_max_mm: float = 10.00
     h_min_mm: float = 8.00
-    h_max_mm: float = 14.00
+    h_max_mm: float = 20.00
 
     def lower_bounds(self) -> np.ndarray:
         """Returns lower bound array [theta, t, l, h]."""
@@ -122,6 +123,16 @@ class NSGA2Optimizer:
         self.lower_b = self.bounds.lower_bounds()
         self.upper_b = self.bounds.upper_bounds()
 
+        # Structural mass = rails + frames (solid) + panels (solid volume x voxel relative density)
+        from src.analysis.chassis_fea_interface import ChassisModelConfig, build_chassis_mesh
+        from src.core.settings import get_settings
+
+        cm = build_chassis_mesh(ChassisModelConfig(n_div_xy=1, n_div_z=1))
+        rho_s = get_settings().alsi10mg.material.density_kg_m3 * 1e-9  # kg/mm^3
+        vol = {k: float(cm.element_volumes[v].sum()) for k, v in cm.regions.items()}
+        self.mass_fixed_kg = rho_s * (vol["rail"] + vol["frame"])
+        self.mass_panel_solid_kg = rho_s * (vol["panel_x"] + vol["panel_y"])
+
         # Load trained neural surrogate model and scaler
         self.surrogate_model, self.surrogate_scaler = get_surrogate_artifacts()
         logger.info(
@@ -165,8 +176,13 @@ class NSGA2Optimizer:
             ind.relative_density = float(rho_rel)
             ind.poisson_ratio = float(nu_eff)
 
-            # Mass formulation: monolithic rails (0.088 kg) + auxetic panels (0.220 * rho_rel kg)
-            ind.total_mass_kg = float(0.088 + 0.220 * rho_rel)
+            if h > l * math.sin(math.radians(theta)) + t:
+                from src.analysis.bloch_floquet import BlochFloquetAnalyzer
+
+                rho_panel = BlochFloquetAnalyzer.build_reentrant_rve(theta, t, l, h, 32).relative_density
+            else:  # undefined cell: infeasible below, mass only needs to be finite
+                rho_panel = 1.0
+            ind.total_mass_kg = float(self.mass_fixed_kg + self.mass_panel_solid_kg * rho_panel)
 
             x_surrogate_raw[i, :] = [theta, t, l, h, rho_rel]
 
@@ -234,6 +250,10 @@ class NSGA2Optimizer:
             powder_gap = 2.0 * l * math.cos(theta_rad) - 2.0 * t
 
             cv = 0.0
+            # g0: re-entrant cell must be defined with a free core (h > l sin(theta) + t)
+            cell_gap = h - (l * math.sin(theta_rad) + t)
+            if cell_gap <= 0.0:
+                cv += 1.0 - cell_gap / h
             # g1: Overhang angle >= 45 deg
             if theta < 45.0:
                 cv += (45.0 - theta) / 45.0
@@ -510,21 +530,23 @@ class NSGA2Optimizer:
 
             population = new_population
 
-            # Track generation metrics
+            # Track generation metrics including pymoo Hypervolume (HV)
             pareto_front = [ind for ind in fronts[0] if ind.is_feasible]
             n_feasible = sum(1 for ind in population if ind.is_feasible)
             min_mass = min(ind.total_mass_kg for ind in population)
             min_t = min(ind.transmissibility for ind in population)
             max_f1 = max(ind.f1_hz for ind in population)
+            hv_val = self.compute_hypervolume(pareto_front)
 
             if gen % 20 == 0 or gen == self.num_generations:
                 logger.info(
-                    "Gen %03d/%03d | Feasible: %d/%d | Pareto Size: %d | Mass_min: %.3f kg | T_min: %.3f | f1_max: %.1f Hz",
+                    "Gen %03d/%03d | Feasible: %d/%d | Pareto Size: %d | HV: %.2f | Mass_min: %.3f kg | T_min: %.3f | f1_max: %.1f Hz",
                     gen,
                     self.num_generations,
                     n_feasible,
                     self.pop_size,
                     len(pareto_front),
+                    hv_val,
                     min_mass,
                     min_t,
                     max_f1,
@@ -535,6 +557,7 @@ class NSGA2Optimizer:
                     "generation": gen,
                     "num_feasible": n_feasible,
                     "pareto_size": len(pareto_front),
+                    "hypervolume": float(hv_val),
                     "min_mass_kg": float(min_mass),
                     "min_transmissibility": float(min_t),
                     "max_f1_hz": float(max_f1),
@@ -549,6 +572,259 @@ class NSGA2Optimizer:
             len(pareto_optimal),
         )
         return pareto_optimal, history
+
+    @staticmethod
+    def compute_hypervolume(
+        pareto_front: List[CandidateIndividual],
+        ref_point: Tuple[float, float, float] = (0.350, 1.000, -100.0),
+    ) -> float:
+        """Computes the exact 3D Pareto Hypervolume (HV) indicator via `pymoo.indicators.hv.HV`.
+
+        Objectives are minimized in the vector $[m_{\\text{total}}, T, -f_1]$.
+        Default nadir reference point corresponds to $[0.350\\text{ kg}, T=1.0, -100.0\\text{ Hz}]$.
+
+        Args:
+            pareto_front: List of feasible Pareto-optimal individuals.
+            ref_point: Nadir reference point $(m_{\\text{ref}}, T_{\\text{ref}}, -f_{1,\\text{ref}})$.
+
+        Returns:
+            Scalar Hypervolume indicator value ($\\ge 0.0$).
+        """
+        if not pareto_front:
+            return 0.0
+
+        from pymoo.indicators.hv import HV
+
+        objs = np.array([ind.objectives for ind in pareto_front], dtype=np.float64)
+        indicator = HV(ref_point=np.array(ref_point, dtype=np.float64))
+        val = indicator(objs)
+        return float(val) if val is not None else 0.0
+
+    def run_pymoo_and_botorch_benchmark(
+        self,
+        pop_size: int = 40,
+        n_gen: int = 25,
+        n_runs: int = 30,
+        bo_initial_samples: int = 20,
+        bo_iterations: int = 20,
+        bo_batch_size: int = 2,
+        output_csv: Optional[str | Path] = None,
+    ) -> Dict[str, Any]:
+        """Multi-seed benchmark of NSGA-II vs. NSGA-III, MOEA/D and BoTorch $q$NEHVI.
+
+        For each seed ``r = 0..n_runs-1`` the four optimizers minimize
+        $[m_{\\text{total}}, T, -f_1]$ subject to the aggregated constraint violation
+        $g(\\mathbf{x}) \\le 0$ evaluated by :meth:`evaluate_population`:
+
+        1. `pymoo` NSGA-II;
+        2. `pymoo` NSGA-III (Das-Dennis reference directions);
+        3. `pymoo` MOEA/D (Tchebycheff decomposition; constraints handled as a static penalty
+           during search, final set re-evaluated on the original constrained problem);
+        4. `botorch` ``SingleTaskGP`` + ``qLogNoisyExpectedHypervolumeImprovement`` with the
+           constraint violation modelled as an extra GP outcome.
+
+        Each run's final feasible non-dominated set is scored with Hypervolume (`pymoo` HV,
+        nadir reference $[0.350, 1.0, -100]$) and IGD+ (`pymoo` IGDPlus) against the
+        non-dominated union of all feasible solutions found by all runs, in objectives
+        normalized by that reference front's ideal/nadir. NSGA-II is compared to each baseline
+        with the paired two-sided Wilcoxon signed-rank test (`scipy.stats.wilcoxon`).
+
+        Args:
+            pop_size: Population size for NSGA-II (NSGA-III/MOEA/D use ``max(pop_size, n_ref_dirs)``).
+            n_gen: Number of generations for the evolutionary algorithms.
+            n_runs: Number of independent seeds.
+            bo_initial_samples: Sobol initial design size for BoTorch.
+            bo_iterations: Number of BoTorch acquisition iterations.
+            bo_batch_size: Candidates per BoTorch iteration ($q$).
+            output_csv: Optional path for the summary table (validated by ``MooBenchmarkSchema``).
+
+        Returns:
+            Dictionary with ``per_run`` HV/IGD+ arrays per algorithm, ``summary`` rows and
+            ``reference_front_size``.
+        """
+        import pandas as pd
+        from pymoo.algorithms.moo.moead import MOEAD
+        from pymoo.algorithms.moo.nsga2 import NSGA2 as PymooNSGA2
+        from pymoo.algorithms.moo.nsga3 import NSGA3 as PymooNSGA3
+        from pymoo.core.problem import Problem
+        from pymoo.indicators.hv import HV
+        from pymoo.indicators.igd_plus import IGDPlus
+        from pymoo.optimize import minimize
+        from pymoo.util.nds.non_dominated_sorting import NonDominatedSorting
+        from pymoo.util.ref_dirs import get_reference_directions
+        from scipy.stats import wilcoxon
+
+        from src.core.schemas import MooBenchmarkSchema
+
+        optimizer_ref = self
+        lb = self.lower_b.astype(np.float64)
+        ub = self.upper_b.astype(np.float64)
+        ref_pt = np.array([0.350, 1.000, -100.0], dtype=np.float64)
+        hv_calc = HV(ref_point=ref_pt)
+
+        def evaluate(x: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+            inds = [CandidateIndividual(variables=row.astype(np.float32)) for row in np.atleast_2d(x)]
+            optimizer_ref.evaluate_population(inds)
+            f = np.array([ind.objectives for ind in inds], dtype=np.float64)
+            cv = np.array([ind.constraint_violation for ind in inds], dtype=np.float64)
+            return f, cv
+
+        class CubeSatPymooProblem(Problem):
+            """Vectorized pymoo Problem wrapper for the 1U CubeSat Auxetic Chassis."""
+
+            def __init__(self) -> None:
+                super().__init__(n_var=4, n_obj=3, n_ieq_constr=1, xl=lb, xu=ub)
+
+            def _evaluate(self, x: np.ndarray, out: Dict[str, Any], *args: Any, **kwargs: Any) -> None:
+                f, cv = evaluate(x)
+                out["F"] = f
+                out["G"] = cv[:, None] - 1e-5
+
+        class PenalizedCubeSatProblem(Problem):
+            """Unconstrained static-penalty variant for MOEA/D, which has no native constraint handling."""
+
+            def __init__(self) -> None:
+                super().__init__(n_var=4, n_obj=3, xl=lb, xu=ub)
+
+            def _evaluate(self, x: np.ndarray, out: Dict[str, Any], *args: Any, **kwargs: Any) -> None:
+                f, cv = evaluate(x)
+                out["F"] = f + 1e3 * np.abs(f).max(axis=0, keepdims=True) * cv[:, None]
+
+        def feasible_front(x: np.ndarray) -> np.ndarray:
+            f, cv = evaluate(x)
+            f = f[cv < 1e-5]
+            if len(f) == 0:
+                return np.empty((0, 3))
+            return f[NonDominatedSorting().do(f, only_non_dominated_front=True)]
+
+        problem = CubeSatPymooProblem()
+        ref_dirs = get_reference_directions("das-dennis", 3, n_partitions=6)
+
+        def run_pymoo(name: str, seed: int) -> np.ndarray:
+            if name == "NSGA-II":
+                res = minimize(problem, PymooNSGA2(pop_size=pop_size), ("n_gen", n_gen), seed=seed, verbose=False)
+            elif name == "NSGA-III":
+                algo = PymooNSGA3(ref_dirs=ref_dirs, pop_size=max(pop_size, len(ref_dirs)))
+                res = minimize(problem, algo, ("n_gen", n_gen), seed=seed, verbose=False)
+            else:
+                res = minimize(
+                    PenalizedCubeSatProblem(),
+                    MOEAD(ref_dirs=ref_dirs, n_neighbors=10),
+                    ("n_gen", n_gen),
+                    seed=seed,
+                    verbose=False,
+                )
+            return feasible_front(res.pop.get("X"))
+
+        def run_qnehvi(seed: int) -> np.ndarray:
+            from botorch.acquisition.multi_objective.logei import (
+                qLogNoisyExpectedHypervolumeImprovement,
+            )
+            from botorch.acquisition.multi_objective.objective import IdentityMCMultiOutputObjective
+            from botorch.fit import fit_gpytorch_mll
+            from botorch.models import SingleTaskGP
+            from botorch.models.transforms.outcome import Standardize
+            from botorch.optim import optimize_acqf
+            from botorch.sampling import SobolQMCNormalSampler
+            from gpytorch.mlls import ExactMarginalLogLikelihood
+
+            torch.manual_seed(seed)
+            unit = torch.stack([torch.zeros(4), torch.ones(4)]).double()
+            x_unit = torch.quasirandom.SobolEngine(4, scramble=True, seed=seed).draw(bo_initial_samples).double()
+
+            def outcomes(xu: torch.Tensor) -> torch.Tensor:
+                f, cv = evaluate(lb + xu.numpy() * (ub - lb))
+                # BoTorch maximizes: [-mass, -T, +f1]; outcome 3 is the constraint (feasible if <= 0)
+                return torch.from_numpy(np.column_stack([-f, cv])).double()
+
+            y = outcomes(x_unit)
+            for _ in range(bo_iterations):
+                model = SingleTaskGP(x_unit, y, outcome_transform=Standardize(m=4))
+                fit_gpytorch_mll(ExactMarginalLogLikelihood(model.likelihood, model))
+                acq = qLogNoisyExpectedHypervolumeImprovement(
+                    model=model,
+                    ref_point=(-ref_pt).tolist(),
+                    X_baseline=x_unit,
+                    objective=IdentityMCMultiOutputObjective(outcomes=[0, 1, 2]),
+                    constraints=[lambda z: z[..., 3]],
+                    sampler=SobolQMCNormalSampler(sample_shape=torch.Size([64]), seed=seed),
+                    prune_baseline=True,
+                )
+                cand, _ = optimize_acqf(acq, bounds=unit, q=bo_batch_size, num_restarts=4, raw_samples=128)
+                x_unit = torch.cat([x_unit, cand.detach()])
+                y = torch.cat([y, outcomes(cand.detach())])
+            return feasible_front(lb + x_unit.numpy() * (ub - lb))
+
+        algos = ["NSGA-II", "NSGA-III", "MOEA/D", "qNEHVI"]
+        fronts: Dict[str, List[np.ndarray]] = {a: [] for a in algos}
+        n_threads = torch.get_num_threads()
+        torch.set_num_threads(1)  # tiny GP/surrogate tensors: thread contention made BoTorch ~5x slower
+        try:
+            for r in range(n_runs):
+                seed = self.random_seed + r
+                for name in algos[:3]:
+                    fronts[name].append(run_pymoo(name, seed))
+                fronts["qNEHVI"].append(run_qnehvi(seed))
+                logger.info("Benchmark seed %d/%d complete.", r + 1, n_runs)
+        finally:
+            torch.set_num_threads(n_threads)
+
+        union = np.vstack([f for a in algos for f in fronts[a] if len(f)])
+        ref_front = union[NonDominatedSorting().do(union, only_non_dominated_front=True)]
+        ideal, nadir = ref_front.min(axis=0), ref_front.max(axis=0)
+        scale = np.where(nadir - ideal > 1e-12, nadir - ideal, 1.0)
+        igd_calc = IGDPlus((ref_front - ideal) / scale)
+
+        per_run: Dict[str, Dict[str, List[float]]] = {}
+        for a in algos:
+            hv = [float(hv_calc(f)) if len(f) else 0.0 for f in fronts[a]]
+            igd = [float(igd_calc((f - ideal) / scale)) if len(f) else float("nan") for f in fronts[a]]
+            per_run[a] = {"hv": hv, "igd_plus": igd}
+
+        def paired_p(x: List[float], y: List[float]) -> float:
+            d = np.asarray(x) - np.asarray(y)
+            d = d[np.isfinite(d)]
+            if len(d) == 0 or np.allclose(d, 0.0):
+                return 1.0  # identical paired samples: no evidence of difference
+            return float(wilcoxon(d, alternative="two-sided").pvalue)
+
+        evals = {
+            "NSGA-II": pop_size * n_gen,
+            "NSGA-III": max(pop_size, len(ref_dirs)) * n_gen,
+            "MOEA/D": len(ref_dirs) * n_gen,
+            "qNEHVI": bo_initial_samples + bo_iterations * bo_batch_size,
+        }
+        rows = []
+        for a in algos:
+            hv, igd = np.asarray(per_run[a]["hv"]), np.asarray(per_run[a]["igd_plus"])
+            is_base = a == "NSGA-II"
+            rows.append(
+                {
+                    "algorithm": a,
+                    "n_runs": n_runs,
+                    "n_evaluations": evals[a],
+                    "hv_mean": float(np.mean(hv)),
+                    "hv_std": float(np.std(hv, ddof=1)) if n_runs > 1 else 0.0,
+                    "igd_plus_mean": float(np.nanmean(igd)),
+                    "igd_plus_std": float(np.nanstd(igd, ddof=1)) if n_runs > 1 else 0.0,
+                    "wilcoxon_p_hv": float("nan") if is_base else paired_p(per_run["NSGA-II"]["hv"], per_run[a]["hv"]),
+                    "wilcoxon_p_igd_plus": float("nan")
+                    if is_base
+                    else paired_p(per_run["NSGA-II"]["igd_plus"], per_run[a]["igd_plus"]),
+                }
+            )
+        summary = MooBenchmarkSchema.validate(pd.DataFrame(rows))
+        if output_csv is not None:
+            out_path = Path(output_csv)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            summary.to_csv(out_path, index=False, float_format="%.6g")
+            logger.info("Exported %d-run MOO benchmark to %s", n_runs, out_path)
+
+        return {
+            "per_run": per_run,
+            "summary": summary.to_dict(orient="records"),
+            "reference_front_size": int(len(ref_front)),
+        }
 
 
 def select_best_flight_design_topsis(

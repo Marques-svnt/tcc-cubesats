@@ -204,10 +204,10 @@ ANTYPE,SPECTR
 SPOPT,PSD,,1
 
 ! NASA GSFC-STD-7000A Specification Table
-! 20 Hz: 0.013 g^2/Hz (+3 dB/oct) | 50-800 Hz: 0.080 g^2/Hz | 2000 Hz: 0.0053 g^2/Hz (-6 dB/oct)
+! 20 Hz: 0.026 g^2/Hz (+6 dB/oct) | 50-800 Hz: 0.16 g^2/Hz | 2000 Hz: 0.026 g^2/Hz (-6 dB/oct), 14.1 Grms
 PSDUNIT,1,ACCG,9.80665
 PSDFRQ,1,1, 20.0, 50.0, 800.0, 2000.0
-PSDVAL,1,1, 0.013, 0.080, 0.080, 0.0053
+PSDVAL,1,1, 0.026, 0.16, 0.16, 0.026
 
 ! Excitation direction: Global Z (Launch axial thrust) and transverse
 DMPRAT, {damping_ratio:.4f}   ! Structural damping zeta = {damping_ratio * 100:.1f}%
@@ -345,13 +345,9 @@ class AnsysBatchRunner:
         # 4. Random Vibration (PSD) Spectral Response
         # Amplification factor Q = 1 / (2 * zeta); Q = 25 for zeta = 0.02
         q_factor = 1.0 / (2.0 * self.damping_ratio)
-        # NASA GEVS PSD at fundamental frequency f1 (between 50 and 800 Hz, PSD = 0.080 g^2/Hz)
-        if f1 < 50.0:
-            psd_f1 = 0.013 + (0.080 - 0.013) * ((f1 - 20.0) / 30.0)
-        elif f1 <= 800.0:
-            psd_f1 = 0.080
-        else:
-            psd_f1 = 0.080 * ((800.0 / f1) ** 2.0)
+        from src.analysis.nasa_gevs_utils import evaluate_nasa_gevs_psd
+
+        psd_f1 = float(evaluate_nasa_gevs_psd(f1))
 
         # Acceleration response at payload interface via Miles Equation with auxetic core isolation:
         # Negative Poisson ratio causes auxetic panels to laterally contract under longitudinal

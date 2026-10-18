@@ -1,0 +1,60 @@
+{
+  "x_star": {
+    "theta_deg": 50.30964660644531,
+    "thickness_t": 0.552460789680481,
+    "length_l": 9.328766822814941,
+    "height_h": 11.896744728088379
+  },
+  "pareto_size": 40,
+  "surrogate_prediction": {
+    "first_natural_freq_hz": 819.6151123046875,
+    "peak_3sigma_stress_mpa": 1.7157597541809082,
+    "payload_grms": 15.394393920898438
+  },
+  "surrogate_mass_kg": 0.17010009431111106,
+  "scikit_fem_16x32": {
+    "theta_deg": 50.30964660644531,
+    "thickness_t": 0.552460789680481,
+    "length_l": 9.328766822814941,
+    "height_h": 11.896744728088379,
+    "relative_density": 0.3002539029866252,
+    "relative_density_voxel": 0.24074074074074073,
+    "is_dfam_valid": true,
+    "m_structural_kg": 0.17012843481481477,
+    "first_natural_freq_hz": 854.4251786764512,
+    "peak_3sigma_stress_mpa": 1.7360258387285308,
+    "payload_grms": 15.42880576872487,
+    "transmissibility_ratio": 1.0942415438811963,
+    "effective_mass_z_captured": 0.8139583939320774,
+    "execution_mode": "scikit_fem_p2"
+  },
+  "code_aster_f1_hz": 854.425,
+  "code_aster_vs_scikit_fem_f1_rel_diff": 2.0911889736030304e-07,
+  "surrogate_relative_error": {
+    "first_natural_freq_hz": 0.040740918269387014,
+    "peak_3sigma_stress_mpa": 0.011673838082079183,
+    "payload_grms": 0.0022303636679506726
+  },
+  "surrogate_error_below_3pct": false,
+  "scikit_fem_doe_fidelity_12x24": {
+    "theta_deg": 50.30964660644531,
+    "thickness_t": 0.552460789680481,
+    "length_l": 9.328766822814941,
+    "height_h": 11.896744728088379,
+    "relative_density": 0.3002539029866252,
+    "relative_density_voxel": 0.24055555555555552,
+    "is_dfam_valid": true,
+    "m_structural_kg": 0.170100094311111,
+    "first_natural_freq_hz": 896.2625102467078,
+    "peak_3sigma_stress_mpa": 1.7242428151309284,
+    "payload_grms": 15.41386379463166,
+    "transmissibility_ratio": 1.0931818294065008,
+    "effective_mass_z_captured": 0.8150977982875148,
+    "execution_mode": "scikit_fem_p2"
+  },
+  "surrogate_relative_error_vs_doe_fidelity": {
+    "first_natural_freq_hz": 0.08551891556963837,
+    "peak_3sigma_stress_mpa": 0.004919876061293612,
+    "payload_grms": 0.001263140377560797
+  }
+}

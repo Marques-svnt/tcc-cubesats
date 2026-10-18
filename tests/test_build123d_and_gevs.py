@@ -196,19 +196,17 @@ def test_nasa_gevs_spectral_psd_and_miles() -> None:
     """Verifies continuous NASA GEVS PSD evaluation and Miles equation acceleration."""
     from src.analysis.nasa_gevs_utils import evaluate_nasa_gevs_psd, compute_miles_acceleration_grms
 
-    # Points on the NASA GEVS curve
-    psd_20 = evaluate_nasa_gevs_psd(20.0)
-    assert psd_20 == pytest.approx(0.013, rel=1e-2)
+    # GSFC-STD-7000A Table 2.4-3 qualification breakpoints (hardware < 22.7 kg)
+    assert evaluate_nasa_gevs_psd(20.0) == pytest.approx(0.026, rel=1e-2)
+    assert evaluate_nasa_gevs_psd(100.0) == pytest.approx(0.16, rel=1e-2)
+    assert evaluate_nasa_gevs_psd(800.0) == pytest.approx(0.16, rel=1e-2)
+    assert evaluate_nasa_gevs_psd(2000.0) == pytest.approx(0.026, rel=1e-2)
 
-    psd_100 = evaluate_nasa_gevs_psd(100.0)
-    assert psd_100 == pytest.approx(0.080, rel=1e-2)
+    # The envelope integrates to the 14.1 Grms qualification level
+    import numpy as np
 
-    psd_800 = evaluate_nasa_gevs_psd(800.0)
-    assert psd_800 == pytest.approx(0.080, rel=1e-2)
-
-    psd_2000 = evaluate_nasa_gevs_psd(2000.0)
-    # 0.080 * (2000 / 800) ^ -2 = 0.080 * 0.0625 = 0.0050 ~ 0.0053
-    assert 0.0045 <= psd_2000 <= 0.0060
+    f = np.geomspace(20.0, 2000.0, 20000)
+    assert np.sqrt(np.trapezoid(evaluate_nasa_gevs_psd(f), f)) == pytest.approx(14.1, rel=5e-3)
 
     # Outside bounds
     assert evaluate_nasa_gevs_psd(10.0) == 0.0

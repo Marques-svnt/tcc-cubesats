@@ -198,30 +198,32 @@ Pusher_Plate_Impact_Acc
         auxetic_shock_isolation_factor = 0.25
         payload_peak_g = peak_acc_g * auxetic_shock_isolation_factor
 
-        # 2. Compute Shock Response Spectrum (SRS) per NASA GSFC-STD-7000A
-        # Bank of natural frequencies from 20 Hz to 2000 Hz (1/6 octave resolution)
-        freqs_hz = np.logspace(np.log10(20.0), np.log10(2000.0), num=45).tolist()
-        srs_acc_g: List[float] = []
+        # 2. Compute Shock Response Spectrum (SRS) per NASA GSFC-STD-7000A via pyyeti.srs.srs
+        # Uses Smallwood Ramp-Invariant digital filter at Q = 10 (zeta = 5%)
+        import pyyeti.srs as ysrs
 
+        freqs_arr = np.logspace(np.log10(20.0), np.log10(2000.0), num=45)
+        freqs_hz = freqs_arr.tolist()
         q_factor = 10.0  # Quality factor Q = 10 -> damping ratio zeta = 0.05
-        zeta = 1.0 / (2.0 * q_factor)
 
-        # Analytical SRS for half-sine shock pulse of duration tau
-        for fn in freqs_hz:
-            beta = fn * tau_impact_s
-            # Dynamic amplification factor for half-sine pulse
-            if beta < 0.2:
-                # Low frequency asymptote: SRS ~ 2 * pi * beta * A_peak
-                amplification = 2.0 * math.pi * beta
-            elif 0.2 <= beta <= 1.0:
-                # Resonance plateau: amplification up to Q / 2 or pulse max
-                amplification = min(1.75, (2.0 * math.cos(math.pi * beta / 2.0)) / (1.0 - beta**2) if beta != 1.0 else 1.57)
-            else:
-                # High frequency plateau: SRS approaches peak acceleration
-                amplification = 1.0 + 0.25 * math.exp(-zeta * beta)
-
-            srs_val = float(round(payload_peak_g * amplification, 2))
-            srs_acc_g.append(srs_val)
+        # Synthesize transient half-sine + structural ringdown acceleration time history at 100 kHz
+        sr_hz = 100_000.0
+        t_vec = np.arange(0.0, max(0.050, 8.0 * tau_impact_s), 1.0 / sr_hz)
+        pulse_g = np.where(
+            t_vec <= tau_impact_s,
+            payload_peak_g * np.sin(math.pi * t_vec / tau_impact_s),
+            0.0,
+        )
+        sh_arr = ysrs.srs(
+            sig=pulse_g,
+            sr=sr_hz,
+            freq=freqs_arr,
+            Q=q_factor,
+            stype="absacce",
+            peak="abs",
+            parallel="no",
+        ).ravel()
+        srs_acc_g = [float(round(val, 2)) for val in sh_arr]
 
         max_srs = max(srs_acc_g)
         is_qualified = max_srs <= srs_limit_g

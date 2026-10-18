@@ -216,3 +216,68 @@ class TpmsLatticeGenerator:
         c_z = isovalue_base + (isovalue_top - isovalue_base) * ((z_clipped - z_min) / span)
         return raw_field - c_z
 
+    def generate_microgen_periodic_cell(
+        self,
+        lattice_type: TpmsType = "gyroid",
+        target_density: float = 0.25,
+        resolution: int = 12,
+        export_vtk_path: str | None = None,
+    ) -> Dict[str, float | int | str]:
+        """Generates a 3D periodic minimal surface unit cell mesh via `3MAH/microgen`.
+
+        Uses ``microgen.Tpms`` with exact level-set density inversion (`offset_from_density`)
+        to synthesize a 3D sheet/skeletal RVE compatible with VTK/OpenCASCADE/Gmsh.
+
+        Args:
+            lattice_type: TPMS surface morphology ("gyroid", "schwarz_p", "diamond").
+            target_density: Target relative solid volume fraction in (0.05, 0.90).
+            resolution: Voxel/mesh discretization per unit cell axis (default 12).
+            export_vtk_path: Optional file path (.vtk or .vtu) to export the 3D RVE mesh.
+
+        Returns:
+            Dictionary containing n_points, n_cells, computed_offset, and unit_cell_size_mm.
+        """
+        import microgen
+
+        if not (0.05 <= target_density <= 0.90):
+            raise ValueError(f"target_density must be in [0.05, 0.90], got {target_density}")
+
+        sf = microgen.surface_functions
+        fn_map = {
+            "gyroid": sf.gyroid,
+            "schwarz_p": sf.schwarzP,
+            "diamond": sf.schwarzD,
+        }
+        if lattice_type not in fn_map:
+            raise ValueError(f"Unsupported TPMS type for microgen: {lattice_type}")
+
+        tpms_obj = microgen.Tpms(
+            surface_function=fn_map[lattice_type],
+            density=target_density,
+            cell_size=self.unit_cell_size_mm,
+            resolution=resolution,
+        )
+        grid_mesh = tpms_obj.grid_sheet
+
+        if export_vtk_path is not None:
+            grid_mesh.save(export_vtk_path)
+
+        offset_val = float(tpms_obj.offset) if tpms_obj.offset is not None else 0.0
+        logger.info(
+            "Generated microgen.Tpms (%s, rho=%.2f): %d points, %d cells, offset=%.4f",
+            lattice_type,
+            target_density,
+            int(grid_mesh.n_points),
+            int(grid_mesh.n_cells),
+            offset_val,
+        )
+        return {
+            "lattice_type": lattice_type,
+            "target_density": float(target_density),
+            "computed_offset": round(offset_val, 5),
+            "n_points": int(grid_mesh.n_points),
+            "n_cells": int(grid_mesh.n_cells),
+            "unit_cell_size_mm": float(self.unit_cell_size_mm),
+        }
+
+

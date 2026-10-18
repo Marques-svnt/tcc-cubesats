@@ -17,8 +17,10 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 from src.analysis.nasa_gevs_utils import (
+    compute_craig_bampton_ppod_coupling,
     compute_gevs_margin_of_safety,
     compute_miles_acceleration_grms,
+    compute_spectral_fatigue_comparison,
     compute_steinberg_fatigue_damage,
     evaluate_nasa_gevs_psd,
     verify_fundamental_frequency,
@@ -76,6 +78,21 @@ class MurakamiFractureResult:
     is_dormant: bool
     threshold_defect_size_um: float
     margin_to_threshold: float
+
+
+@dataclass(frozen=True)
+class NeuberNotchResult:
+    """Elastoplastic notch stress-strain correction via Extended Neuber and Ramberg-Osgood (`pylife`)."""
+
+    nominal_stress_mpa: float
+    elastic_notch_kt: float
+    linear_elastic_peak_mpa: float
+    neuber_local_stress_mpa: float
+    neuber_local_strain: float
+    plastic_strain_component: float
+    woehler_allowable_cycles: float
+    fkm_utilization_ratio: float
+    is_fkm_compliant: bool
 
 
 def evaluate_damping_sensitivity(
@@ -264,16 +281,100 @@ def evaluate_murakami_fracture_mechanics(
     return results
 
 
+def evaluate_neuber_elastoplastic_notch(
+    nominal_stress_mpa: float = 132.47,
+    elastic_notch_kt: float = 1.26,
+    e_modulus_mpa: float = 68000.0,
+    ramberg_osgood_k_mpa: float = 450.0,
+    ramberg_osgood_n: float = 0.11,
+    shape_factor_kp: float = 1.50,
+    allowable_stress_mpa: float = 184.0,
+    basquin_m: float = 6.8,
+    basquin_c: float = 1.2e20,
+) -> NeuberNotchResult:
+    """Computes elastoplastic local stress-strain state at the re-entrant notch via `boschresearch/pylife`.
+
+    Applies the FKM nonlinear Extended Neuber rule coupled with Ramberg-Osgood cyclic plasticity
+    for AlSi10Mg L-PBF ($E = 68\\text{ GPa}$, $K' = 450\\text{ MPa}$, $n' = 0.11$) and evaluates
+    the local Wöhler curve endurance via `pylife.materiallaws.WoehlerCurve`.
+
+    Args:
+        nominal_stress_mpa: Nominal cross-sectional 3-sigma stress (132.47 MPa at root section).
+        elastic_notch_kt: Elastic stress concentration factor $K_t$ (default 1.26 -> 166.91 MPa).
+        e_modulus_mpa: Young's modulus in MPa (default 68000.0 MPa).
+        ramberg_osgood_k_mpa: Cyclic strength coefficient $K'$ in MPa (default 450.0 MPa).
+        ramberg_osgood_n: Cyclic strain hardening exponent $n'$ (default 0.11).
+        shape_factor_kp: Plastic notch shape factor $K_p$ (default 1.50 for bending).
+        allowable_stress_mpa: FKM / NASA design allowable stress (184.0 MPa).
+        basquin_m: Basquin S-N exponent (6.8).
+        basquin_c: Basquin S-N constant (1.2e20).
+
+    Returns:
+        NeuberNotchResult with local elastoplastic stress, strain, and FKM utilization.
+    """
+    import pandas as pd
+    from pylife.materiallaws import RambergOsgood, WoehlerCurve
+    from pylife.materiallaws.notch_approximation_law import ExtendedNeuber
+
+    linear_peak_mpa = nominal_stress_mpa * elastic_notch_kt  # 166.91 MPa
+    neuber_law = ExtendedNeuber(
+        E=e_modulus_mpa,
+        K=ramberg_osgood_k_mpa,
+        n=ramberg_osgood_n,
+        K_p=shape_factor_kp,
+    )
+    ro_law = RambergOsgood(E=e_modulus_mpa, K=ramberg_osgood_k_mpa, n=ramberg_osgood_n)
+
+    primary_state = neuber_law.primary(np.array([linear_peak_mpa], dtype=float))
+    sigma_loc = float(primary_state[0, 0])
+    eps_loc = float(primary_state[0, 1])
+    eps_plastic = float(ro_law.plastic_strain(sigma_loc))
+
+    nd_ref = 1.0e7
+    sd_ref = float((basquin_c / nd_ref) ** (1.0 / basquin_m))
+    wc = WoehlerCurve(pd.Series({"k_1": basquin_m, "ND": nd_ref, "SD": sd_ref}))
+    allowable_cycles = float(wc.cycles(sigma_loc))
+
+    utilization = sigma_loc / allowable_stress_mpa
+    is_compliant = utilization <= 1.0
+
+    logger.info(
+        "pylife Neuber notch evaluation: linear=%.2f MPa -> elastoplastic=%.2f MPa (eps=%.5f, FKM util=%.3f)",
+        linear_peak_mpa,
+        sigma_loc,
+        eps_loc,
+        utilization,
+    )
+
+    return NeuberNotchResult(
+        nominal_stress_mpa=round(float(nominal_stress_mpa), 2),
+        elastic_notch_kt=round(float(elastic_notch_kt), 3),
+        linear_elastic_peak_mpa=round(float(linear_peak_mpa), 2),
+        neuber_local_stress_mpa=round(sigma_loc, 2),
+        neuber_local_strain=round(eps_loc, 6),
+        plastic_strain_component=round(eps_plastic, 6),
+        woehler_allowable_cycles=round(allowable_cycles, 1),
+        fkm_utilization_ratio=round(float(utilization), 4),
+        is_fkm_compliant=bool(is_compliant),
+    )
+
+
 def run_full_rebuttal_verification() -> Dict[str, Any]:
-    """Executes all Sprint 2 and Sprint 3 physical, dynamic, and fracture evaluations."""
+    """Executes all physical, dynamic, spectral fatigue, Neuber notch, and fracture evaluations."""
     damping_results = evaluate_damping_sensitivity()
     strut_results = evaluate_strut_size_knockdown()
     fracture_results = evaluate_murakami_fracture_mechanics()
+    neuber_result = evaluate_neuber_elastoplastic_notch()
+    spectral_fatigue = compute_spectral_fatigue_comparison()
+    cb_coupling = compute_craig_bampton_ppod_coupling()
 
     summary: Dict[str, Any] = {
         "damping_sensitivity": [asdict(r) for r in damping_results],
         "strut_size_knockdown": asdict(strut_results),
         "murakami_fracture": [asdict(r) for r in fracture_results],
+        "neuber_elastoplastic_notch": asdict(neuber_result),
+        "spectral_fatigue_flife": spectral_fatigue,
+        "craig_bampton_ppod": cb_coupling,
     }
     return summary
 
@@ -281,8 +382,5 @@ def run_full_rebuttal_verification() -> Dict[str, Any]:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
     out = run_full_rebuttal_verification()
-    print("Verification execution complete:")
-    print("Damping sensitivity attenuation span:", [r["relative_attenuation_db"] for r in out["damping_sensitivity"]])
-    print("Strut-size knockdown f1:", out["strut_size_knockdown"]["f1_knockdown_hz"], "Hz")
-    print("Strut-size knockdown MS_yield:", out["strut_size_knockdown"]["ms_yield_knockdown"])
-    print("Max defect Delta_K at notch:", max(r["delta_k_mpa_sqrt_m"] for r in out["murakami_fracture"]), "MPa*m^0.5 (threshold: 2.50)")
+    logger.info("Verification execution complete: %s", list(out.keys()))
+
