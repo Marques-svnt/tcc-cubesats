@@ -76,3 +76,5 @@ Aplicado (75 MPa mantido; "valor de projeto do arquivo de dados do material, nã
 - Monografia: `chapters/06_flight_qualification.tex` §6.5; `references.bib` (+`strauss2024`); tabela de material, coluna de fonte "literature" → "design value" (`export_springer_brief_artifacts.py`).
 - TCC: `02-elementos-textuais/cap4-metodologia.tex` (citação autor-data, como no resto do TCC) e `referencias.tex`.
 - Artigo 1 original: `main.tex` (§fadiga) e `references.bib`. `submission_ast` já tinha a frase; conferida contra o PDF, está correta.
+
+Decisão do autor (item E): manter o resultado do FEA (0,625 mm engastado, +15,5%; 0,830 mm guiado, +27,2%). O cálculo próprio do autor (0,73 mm / ~0,85 mm) não será comparado; nenhuma alteração de texto.
