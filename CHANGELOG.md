@@ -54,3 +54,25 @@ Removido "institutional support from UESC/DEC" e usada a declaração "This rese
 - `02-…-AST/main.tex` e `03-…-EAAI/main.tex`: seção "Acknowledgments" → "Funding" com a declaração.
 - `02-…-AST/submission_ast/main.tex`: seção "Acknowledgments" removida (a seção "Funding" com a declaração já existia).
 - TCC: sem seção de agradecimentos incluída (`Main.tex:27`); nada a alterar.
+
+## Item E — verificado (não é alucinação; critério e número reproduzidos)
+
+Re-resolvi o chassi completo (mesmo `solve_chassis`, malha 16×32, painel maciço de AlSi10Mg) nas espessuras do autor, sem passar pelo `brentq`:
+
+| Apoio | t (mm) | f1 (Hz) | alvo x* (Hz) | massa (kg) |
+|---|---|---|---|---|
+| engastado | 0,625 | 643,8 | 644,1 | 0,19307 (+15,5% sobre 0,16719) |
+| engastado | 0,73 | 735,1 | 644,1 | 0,20311 |
+| engastado | 0,775 | 771,8 | 644,1 | 0,20741 |
+| guiado | 0,83 | 859,8 | 859,3 | 0,21267 |
+| guiado | 0,85 | 878,9 | 859,3 | 0,21459 |
+
+Os valores 0,73 mm (engastado) e ~0,85 mm (guiado) do autor dão f1 14% e 2% acima do alvo neste modelo; a diferença ficou sem explicação (cálculo do autor não disponível). A massa é linear na espessura (0,0956 kg/mm), coerente com o +15,5%. Teste: `tests/test_f1_calculations.py::test_equivalent_solid_panel_…`. Chave: `truth.json["F1_equivalent_solid_panel"]`. Nenhuma correção de número foi necessária.
+
+## Item C — resolvido com o PDF (Strauß & Löwisch 2024, lido nas pp. 1–8)
+
+Confirmado no texto: AlSi10Mg, PBF-LB/M (SLM 125), construção vertical, corpos usinados, tração-compressão a R = −1, runout 10⁷ ciclos, 35 Hz. Limite a R = −1 (Fig. 3): 115,1 MPa de amplitude nominal; tensão residual de +44 MPa na direção de construção atua como tensão média; limite equivalente sem tensão residual 136,3 MPa (Fig. 5–6, Tab. 3). Tratamento térmico: não consta na Tab. 1 nem nas pp. 1–8 (as pp. 9–10 não foram lidas).
+Aplicado (75 MPa mantido; "valor de projeto do arquivo de dados do material, não medida do projeto, conservador frente a 115 MPa incl. +44 MPa de tensão residual e 136 MPa sem ela"):
+- Monografia: `chapters/06_flight_qualification.tex` §6.5; `references.bib` (+`strauss2024`); tabela de material, coluna de fonte "literature" → "design value" (`export_springer_brief_artifacts.py`).
+- TCC: `02-elementos-textuais/cap4-metodologia.tex` (citação autor-data, como no resto do TCC) e `referencias.tex`.
+- Artigo 1 original: `main.tex` (§fadiga) e `references.bib`. `submission_ast` já tinha a frase; conferida contra o PDF, está correta.
