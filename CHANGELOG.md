@@ -46,3 +46,11 @@ Não coincide com os cálculos do autor (0,73 mm engastado; ~0,85 mm guiado; 0,7
 ## Item G — agradecimentos (PERGUNTA AO AUTOR; nada alterado)
 
 "The authors acknowledge institutional support from … UESC … DEC": `02-…-AST/main.tex:360`, `submission_ast/main.tex:369`, `03-…-EAAI/main.tex:375`; monografia `frontmatter/acknowledgement.tex` ("gratefully acknowledges the institutional support of … UESC … DEC"). `submission_ast/main.tex` já traz a declaração "did not receive any specific grant". O TCC não inclui agradecimentos (`Main.tex:27` comentado).
+
+## Item G — resolvido (autor: remover)
+
+Removido "institutional support from UESC/DEC" e usada a declaração "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.":
+- `04-Monografia-SpringerBriefs/frontmatter/acknowledgement.tex`: frase de apoio institucional trocada pela declaração; agradecimento à orientadora e aos softwares mantido.
+- `02-…-AST/main.tex` e `03-…-EAAI/main.tex`: seção "Acknowledgments" → "Funding" com a declaração.
+- `02-…-AST/submission_ast/main.tex`: seção "Acknowledgments" removida (a seção "Funding" com a declaração já existia).
+- TCC: sem seção de agradecimentos incluída (`Main.tex:27`); nada a alterar.
