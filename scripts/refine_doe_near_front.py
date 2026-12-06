@@ -2,11 +2,10 @@
 
 Adds n_corner LHS samples in theta 50-55 deg, t 0.4-0.8 mm, l 9-10 mm, h 8-14 mm and n_front
 designs from the current surrogate's NSGA-II front (evenly spread in mass), evaluates them with
-the 16x32 / C^H-48 FEA and appends them to data/processed/real_fea_chassis_doe.csv.
+the 16x32 / C^H-96 (jitter 0, epsilon 1e-5) FEA and appends them to data/processed/real_fea_chassis_doe.csv.
 """
 
 import logging
-from pathlib import Path
 import sys
 
 import numpy as np
@@ -38,7 +37,7 @@ def main(n_corner: int = 15, n_front: int = 15, seed: int = 7, workers: int = 6)
 
     x = np.vstack([corner, front])
     with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as pool:
-        rows = list(pool.map(_evaluate, [(xi, (16, 32, 48)) for xi in x]))
+        rows = list(pool.map(_evaluate, [(xi, (16, 32, 96)) for xi in x]))
     new = pd.DataFrame(rows)
     df = CubeSatFeaDatasetSchema.validate(pd.concat([pd.read_csv(OUT), new], ignore_index=True))
     df.to_csv(OUT, index=False)
@@ -66,7 +65,7 @@ def extend_theta(n: int = 40, seed: int = 11, workers: int = 6) -> None:
     todo = [xi for xi in x if tuple(np.round(xi, 6)) not in done_keys]
     logger.info("extend_theta: %d done, %d to run", len(x) - len(todo), len(todo))
     with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as pool:
-        for row in pool.map(_evaluate, [(xi, (16, 32, 48)) for xi in todo]):
+        for row in pool.map(_evaluate, [(xi, (16, 32, 96)) for xi in todo]):
             pd.DataFrame([row]).to_csv(partial, mode="a", header=not partial.exists(), index=False)
     rows = pd.read_csv(partial)
     df = CubeSatFeaDatasetSchema.validate(pd.concat([pd.read_csv(OUT), rows], ignore_index=True))

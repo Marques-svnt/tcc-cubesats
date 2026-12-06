@@ -1,5 +1,6 @@
 """Generates the Portuguese CAE workflow diagram (figuras/fluxograma_cae.pdf) for the UESC thesis."""
 
+import json
 import logging
 import sys
 from pathlib import Path
@@ -9,18 +10,20 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 logger = logging.getLogger(__name__)
 
+N_FEA = json.loads((Path(__file__).resolve().parent.parent / "truth.json").read_text())["surrogate"]["n_samples"]
 STEPS = [
-    ("1. Parametrização\ngeométrica e DfAM", "θ, t, l, h · portões L-PBF\nCAD STEP (build123d)"),
-    ("2. Análise modal e\nespectral NASA GEVS", "f₁ ≥ 100 Hz · PSD 14,1 Grms\nMS, fadiga de Steinberg"),
-    ("3. Metamodelo físico\nPG-ResNet", "DoE LHS (250 amostras)\nTreino/Val/Teste 70/15/15"),
-    ("4. Otimização multiobjetivo\nNSGA-II e TOPSIS", "massa, transmissibilidade, f₁\nprojeto de compromisso"),
+    ("1. Parametrização\ne regras de DfAM", "θ, t, l, h · θ ≥ 45°, t ≥ 0,5 mm\nfolga de pó · construção vertical"),
+    ("2. Homogeneização\nda célula (RVE)", "tensor ℂᴴ · Bloch-Floquet\nconvergência e fase vazia"),
+    ("3. FEA do chassi\n(scikit-fem P2)", "modos · GEVS 14,1 Grms, 3 eixos\ntensões, fadiga · Code_Aster"),
+    ("4. Metamodelo\nPG-ResNet", f"{N_FEA} análises FEA\n10 redes, 70/15/15 cada"),
+    ("5. NSGA-II e TOPSIS", "massa, transmissibilidade, f₁\nx* verificado por FEA"),
 ]
 
 
 def main(out_dir: Path) -> None:
     """Draws the four-stage workflow and saves PDF and PNG."""
-    fig, ax = plt.subplots(figsize=(12.0, 2.8))
-    ax.set_xlim(0, 4)
+    fig, ax = plt.subplots(figsize=(14.0, 2.8))
+    ax.set_xlim(0, len(STEPS))
     ax.set_ylim(0, 1)
     ax.axis("off")
     for i, (title, body) in enumerate(STEPS):

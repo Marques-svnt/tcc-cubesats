@@ -8,6 +8,7 @@ Outputs:
 
 import json
 import logging
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -25,8 +26,8 @@ logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def main(epochs: int = 600, n_seeds: int = 10) -> None:
-    """Trains a seed ensemble, runs NSGA-II/TOPSIS with it and validates x* in scikit-fem and Code_Aster."""
+def train_ensemble(epochs: int = 600, n_seeds: int = 10) -> None:
+    """Trains the production seed ensemble on the current DoE and writes its test metrics."""
     x, y = load_real_fea_dataset(ROOT / "data" / "processed" / "real_fea_chassis_doe.csv")
     ens_dir = ROOT / "models" / "surrogate_ensemble"
     ens_dir.mkdir(parents=True, exist_ok=True)
@@ -50,13 +51,17 @@ def main(epochs: int = 600, n_seeds: int = 10) -> None:
     }
     (ROOT / "reports" / "surrogate_real_fea_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
+
+def main(epochs: int = 600, n_seeds: int = 10) -> None:
+    """Trains a seed ensemble, runs NSGA-II/TOPSIS with it and validates x* in scikit-fem and Code_Aster."""
+    train_ensemble(epochs, n_seeds)
     specialists._SURROGATE_MODEL, specialists._SURROGATE_SCALER = None, None  # reload the retrained model
     opt = NSGA2Optimizer(population_size=40, num_generations=25, random_seed=42)
     pareto, _ = opt.run_optimization()
     best = select_best_flight_design_topsis(pareto)
     theta, t, l, h = (float(v) for v in best.variables)
 
-    fea = evaluate_chassis_design(theta, t, l, h, n_div_xy=16, n_div_z=32, homogenization_mesh=48)
+    fea = evaluate_chassis_design(theta, t, l, h, n_div_xy=16, n_div_z=32, homogenization_mesh=96)
     f_aster = run_chassis_modal_aster(
         ChassisModelConfig(theta_deg=theta, thickness_t_mm=t, length_l_mm=l, height_h_mm=h, n_div_xy=16, n_div_z=32),
         n_modes=4,
@@ -81,4 +86,5 @@ def main(epochs: int = 600, n_seeds: int = 10) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    main()
+    # "train": retrain the ensemble only (F7-T03 keeps the x* geometry of t06_optimization_validation.json)
+    train_ensemble() if sys.argv[1:2] == ["train"] else main()
