@@ -18,11 +18,11 @@ The chassis replaces conventional solid bulkheads with 3D re-entrant auxetic met
 
 | Parameter | Conventional Solid Chassis (Al 6061-T6) | Optimized Auxetic Lattice Chassis (AlSi10Mg) | Performance Delta / Metric | Qualification Status |
 | :--- | :---: | :---: | :---: | :---: |
-| **Structural Mass ($m$)** | $0.308\text{ kg}$ ($308\text{ g}$) | **$0.116\text{ kg}$ ($116\text{ g}$)** | **$-62.49\%$** mass reduction | ✅ Exceeds lightweight goal |
-| **Fundamental Frequency ($f_1$, Free)** | $412.10\text{ Hz}$ | **$579.62\text{ Hz}$** | **$+40.65\%$** dynamic stiffness | ✅ NASA GEVS $\ge 100\text{ Hz}$ |
-| **P-POD Guided Fundamental ($f_{1,\text{ppod}}$)** | $245.30\text{ Hz}$ | **$304.10\text{ Hz}$** | **$+23.97\%$** | ✅ $MS_{f_1} = +2.04$ |
-| **Dynamic Transmissibility ($T$)** | $1.66$ | **$0.39$** | **$-76.50\%$** ($-12.6\text{ dB}$ attenuation) | ✅ Acoustic shock protection |
-| **Payload RMS Acceleration ($G_{\text{rms,pay}}$)** | $23.4\text{ G}_{\text{rms}}$ | **$5.5\text{ G}_{\text{rms}}$** | **$-76.50\%$** ($2.82\text{ G}_{\text{rms}}$ at sensor) | ✅ High attenuation gain |
+| **Structural Mass ($m$)** | $0.308\text{ kg}$ ($308\text{ g}$) | **$0.116\text{ kg}$ ($116\text{ g}$)** | **$`-62.49\%`$** mass reduction | ✅ Exceeds lightweight goal |
+| **Fundamental Frequency ($f_1$, Free)** | $412.10\text{ Hz}$ | **$579.62\text{ Hz}$** | **$`+40.65\%`$** dynamic stiffness | ✅ NASA GEVS $\ge 100\text{ Hz}$ |
+| **P-POD Guided Fundamental ($f_{1,\text{ppod}}$)** | $245.30\text{ Hz}$ | **$304.10\text{ Hz}$** | **$`+23.97\%`$** | ✅ $`MS_{f_1} = +2.04`$ |
+| **Dynamic Transmissibility ($T$)** | $1.66$ | **$0.39$** | **$`-76.50\%`$** ($-12.6\text{ dB}$ attenuation) | ✅ Acoustic shock protection |
+| **Payload RMS Acceleration ($G_{\text{rms,pay}}$)** | $23.4\text{ G}_{\text{rms}}$ | **$5.5\text{ G}_{\text{rms}}$** | **$`-76.50\%`$** ($2.82\text{ G}_{\text{rms}}$ at sensor) | ✅ High attenuation gain |
 | **Peak $3\sigma$ Notch Stress ($\sigma_{3\sigma,\text{notch}}$)** | -- | **$166.91\text{ MPa}$** | Notch concentration $K_t \approx 1.26$ | ✅ Below allowable limit |
 | **Yield Margin of Safety ($MS_{\text{yield}}$)** | $+0.56$ | **$+0.102$ (notch) / $+1.56$ (nominal)** | Allowable: $\sigma_{\text{adm}} = 184.0\text{ MPa}$ | ✅ Positive flight margin |
 | **Steinberg Fatigue Damage ($D$)** | $0.182$ | **$0.0458$** | NASA-HDBK-7005 limit $D \le 0.25$ | ✅ $5.46\times$ safety factor |
@@ -93,9 +93,9 @@ The repository follows deep-module software engineering principles, isolating ge
   - **Code_Aster:** Extracts pre-stressed modal eigenvalues (`CALC_MODES` via Sorensen/Lanczos) and stochastic frequency response spectra (`DYNA_ALEA_MODAL`) under NASA GEVS $14.1\text{ G}_{\text{rms}}$ PSD.
   - **CalculiX:** Provides independent eigenvalue cross-verification (`.inp`).
   - **OpenRadioss:** Simulates explicit non-linear dynamic transient shock from P-POD separation spring ($116\text{ g}$, $5.5\text{ ms}$, Courant time step $\Delta t \approx 10\text{ ns}$, SRS synthesis with $Q = 10$).
-  - **Rebuttal Verification Engine:** Evaluates modal damping sensitivity ($\zeta \in \{1.0\%, 2.0\%, 3.5\%\}$), thin-strut scale knockdowns ($-15\%$ $E$, $-10\%$ $\sigma_y$), and Murakami defect dormancy ($\Delta K < \Delta K_{\text{th}}$).
+  - **Rebuttal Verification Engine:** Evaluates modal damping sensitivity ($`\zeta \in \{1.0\%, 2.0\%, 3.5\%\}`$), thin-strut scale knockdowns ($`-15\%`$ $E$, $`-10\%`$ $\sigma_y$), and Murakami defect dormancy ($\Delta K < \Delta K_{\text{th}}$).
 - **`src.neural` (`surrogate_model.py`, `uncertainty_quantifier.py`):**  
-  Deep Residual Network (`CubeSatSurrogateResNet`) mapping design vector $\mathbf{x} = [h, l, t, \theta, \rho^*]^T \in \mathbb{R}^5$ to structural responses $\hat{\mathbf{y}} = [\hat{f}_1, \hat{\sigma}_{3\sigma}, \hat{G}_{\text{rms,pay}}]^T \in \mathbb{R}^3$, with deterministic transmissibility $T \equiv \hat{G}_{\text{rms,pay}} / 14.1$. Trained with a `PhysicsGuidedLoss` penalizing Gibson-Ashby scaling violations. Evaluated via Stratified 10-Fold Cross-Validation ($R^2 = 0.9972 \pm 0.0016$, $\text{NRMSE} = 1.27 \pm 0.34\%$) and Monte Carlo Dropout uncertainty quantification ($\pm 2.3\text{ Hz}$ epistemic, $\pm 8.4\text{ Hz}$ aleatoric).
+  Deep Residual Network (`CubeSatSurrogateResNet`) mapping design vector $`\mathbf{x} = [h, l, t, \theta, \rho^*]^T \in \mathbb{R}^5`$ to structural responses $`\hat{\mathbf{y}} = [\hat{f}_1, \hat{\sigma}_{3\sigma}, \hat{G}_{\text{rms,pay}}]^T \in \mathbb{R}^3`$, with deterministic transmissibility $`T \equiv \hat{G}_{\text{rms,pay}} / 14.1`$. Trained with a `PhysicsGuidedLoss` penalizing Gibson-Ashby scaling violations. Evaluated via Stratified 10-Fold Cross-Validation ($R^2 = 0.9972 \pm 0.0016$, $`\text{NRMSE} = 1.27 \pm 0.34\%`$) and Monte Carlo Dropout uncertainty quantification ($\pm 2.3\text{ Hz}$ epistemic, $\pm 8.4\text{ Hz}$ aleatoric).
 - **`src.optimization` (`nsga2_optimizer.py`):**  
   Elitist multi-objective evolutionary optimization (NSGA-II) minimizing mass ($m$) and transmissibility ($T$) subject to non-linear flight constraints: $f_1 \ge 100\text{ Hz}$, $MS_{\text{yield}} > 0$, $D_{\text{Miner}} \le 0.25$. TOPSIS multi-criteria decision making selects the balanced flight design from the 100-point Pareto frontier.
 - **`src.agents` (`specialists.py`, `multi_agent_graph.py`):**  
@@ -157,9 +157,9 @@ pytest tests/ --hypothesis-show-details=normal --cov=src --cov-report=term-missi
 
 ### Property-Based Invariant Verification:
 - **`test_property_poisson_ratio_is_strictly_negative`:** Mathematically guarantees negative Poisson's ratio ($\nu_{\text{eff}} < 0$) across the full re-entrant geometric domain ($\theta \in [-35^\circ, -10^\circ]$).
-- **`test_property_gibson_ashby_modulus_is_strictly_monotonic`:** Proves strict monotonicity of effective elastic modulus with respect to relative density ($\partial E^* / \partial \rho^* > 0$).
+- **`test_property_gibson_ashby_modulus_is_strictly_monotonic`:** Proves strict monotonicity of effective elastic modulus with respect to relative density ($`\partial E^* / \partial \rho^* > 0`$).
 - **`test_property_steinberg_damage_is_non_negative_and_monotonic`:** Verifies non-negativity and positive monotonicity of Palmgren-Miner cumulative fatigue damage ($D \ge 0$).
-- **`test_hypothesis_damping_attenuation_invariance`:** Proves $-12.6\text{ dB}$ passive isolation stability across damping variations ($\zeta \in [1.0\%, 3.5\%]$).
+- **`test_hypothesis_damping_attenuation_invariance`:** Proves $-12.6\text{ dB}$ passive isolation stability across damping variations ($`\zeta \in [1.0\%, 3.5\%]`$).
 
 ---
 
@@ -212,22 +212,38 @@ python run_pipeline.py
 
 ### 1. Cellular Scaling Laws (Gibson-Ashby)
 For bending-dominated open-cell cellular solids:
-$$E^* = E_s \cdot C_1 \cdot \left(\frac{\rho^*}{\rho_s}\right)^2, \quad \sigma_y^* = \sigma_{ys} \cdot C_2 \cdot \left(\frac{\rho^*}{\rho_s}\right)^{1.5}$$
+
+$$
+E^* = E_s \cdot C_1 \cdot \left(\frac{\rho^*}{\rho_s}\right)^2, \quad \sigma_y^* = \sigma_{ys} \cdot C_2 \cdot \left(\frac{\rho^*}{\rho_s}\right)^{1.5}
+$$
+
 where $C_1 \approx 1.0$, $C_2 \approx 0.3$, $E_s = 68.0\text{ GPa}$, and $\sigma_{ys} = 230.0\text{ MPa}$.
 
 ### 2. Random Dynamic Launch Qualification (NASA GEVS)
-Input base acceleration spectrum $G_{\text{rms,base}} = 14.1\text{ G}_{\text{rms}}$ applied sequentially along orthogonal axes ($20 - 2000\text{ Hz}$, $120\text{ s}$ per axis). Miles' single-degree-of-freedom equivalent response:
-$$G_{\text{rms}} = \sqrt{\frac{\pi}{2} \cdot f_n \cdot Q \cdot \text{PSD}(f_n)}$$
-where $Q = 1 / (2\zeta) = 25$ for $\zeta = 2.0\%$ nominal modal damping.
+Input base acceleration spectrum $`G_{\text{rms,base}} = 14.1\text{ G}_{\text{rms}}`$ applied sequentially along orthogonal axes ($20 - 2000\text{ Hz}$, $120\text{ s}$ per axis). Miles' single-degree-of-freedom equivalent response:
+
+$$
+G_{\text{rms}} = \sqrt{\frac{\pi}{2} \cdot f_n \cdot Q \cdot \text{PSD}(f_n)}
+$$
+
+where $Q = 1 / (2\zeta) = 25$ for $`\zeta = 2.0\%`$ nominal modal damping.
 
 ### 3. Steinberg 3-Band Cumulative Fatigue Damage
 Under zero-mean Gaussian random excitation, instantaneous stresses follow a Rayleigh distribution partitioned into three standard deviation bands:
-$$D = \sum_{i=1}^{3} \frac{n_i}{N_i} = \frac{0.683 \cdot f_0 \cdot t}{N_{1\sigma}} + \frac{0.271 \cdot f_0 \cdot t}{N_{2\sigma}} + \frac{0.043 \cdot f_0 \cdot t}{N_{3\sigma}} \le 0.25$$
+
+$$
+D = \sum_{i=1}^{3} \frac{n_i}{N_i} = \frac{0.683 \cdot f_0 \cdot t}{N_{1\sigma}} + \frac{0.271 \cdot f_0 \cdot t}{N_{2\sigma}} + \frac{0.043 \cdot f_0 \cdot t}{N_{3\sigma}} \le 0.25
+$$
+
 evaluated conservatively at the critical notch stress concentration ($\sigma_{3\sigma,\text{notch}} = 166.91\text{ MPa}$), ensuring $D = 0.0458 \ll 0.25$.
 
 ### 4. Defect Tolerance & Fracture Mechanics (Murakami Model)
 Using the $\sqrt{\text{area}}$ parameter for sub-surface pores in additive AlSi10Mg:
-$$\Delta K = Y \cdot \Delta \sigma \cdot \sqrt{\pi a} = 0.65 \cdot (166.91\text{ MPa}) \cdot \sqrt{\pi \cdot 25 \times 10^{-6}\text{ m}} = 1.28\text{ MPa}\sqrt{\text{m}} < \Delta K_{\text{th}} = 2.50\text{ MPa}\sqrt{\text{m}}$$
+
+$$
+\Delta K = Y \cdot \Delta \sigma \cdot \sqrt{\pi a} = 0.65 \cdot (166.91\text{ MPa}) \cdot \sqrt{\pi \cdot 25 \times 10^{-6}\text{ m}} = 1.28\text{ MPa}\sqrt{\text{m}} < \Delta K_{\text{th}} = 2.50\text{ MPa}\sqrt{\text{m}}
+$$
+
 guaranteeing complete crack propagation dormancy during dynamic launch environments.
 
 ---
