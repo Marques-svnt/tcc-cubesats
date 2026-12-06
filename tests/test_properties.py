@@ -69,7 +69,8 @@ def test_property_relative_density_is_positive(
 def test_property_poisson_ratio_is_strictly_negative(
     theta: float, length_l: float, height_h: float
 ) -> None:
-    """Invariant: Re-entrant cell in-plane Poisson ratio must be strictly negative (auxetic)."""
+    """Invariant: in its domain of validity (h/l > sin(theta)) the 2D re-entrant Poisson ratio is negative."""
+    assume(height_h / length_l > math.sin(math.radians(theta)) + 1e-3)
     nu_eff = calculate_analytical_poisson_ratio(theta, height_h, length_l)
     assert nu_eff < 0.0
     assert not math.isnan(nu_eff)

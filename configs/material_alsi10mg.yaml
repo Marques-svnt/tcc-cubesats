@@ -1,21 +1,23 @@
 # Material properties for additively manufactured AlSi10Mg (L-PBF)
-# Heat treatment: Stress-relieved / T6 heat treated
-# References: MMPDS-14, Roberts (2018), Zhong et al. (2023)
+# Reference condition: as manufactured (no heat treatment), vertical build, EOS M 290 | 30 um.
+# sigma_y, sigma_u: EOS Aluminium AlSi10Mg Material Data Sheet, status 01/2022 (as manufactured, vertical).
+# E, nu, HV, Basquin and the 75 MPa fatigue limit are assumed values, not taken from that data sheet.
+# The process route still stress-relieves the part before plate removal; its effect on these values was not measured.
 
 material:
   name: "AlSi10Mg"
   process: "Laser Powder Bed Fusion (L-PBF)"
-  condition: "Stress Relieved (300C / 2h)"
+  condition: "As manufactured (no heat treatment), vertical build"
   density_kg_m3: 2680.0             # rho_s
   young_modulus_gpa: 68.0           # E_s
   poisson_ratio: 0.33               # nu_s
   shear_modulus_gpa: 25.5           # G_s
 
 strength_limits:
-  yield_strength_mpa: 230.0         # sigma_y (0.2% offset)
-  ultimate_tensile_strength_mpa: 340.0 # sigma_uts
-  elongation_percent: 5.5
-  vickers_hardness_hv: 115.0        # HV0.3 nominal as-built/stress-relieved (Kempen et al., 2012; Read et al., 2015)
+  yield_strength_mpa: 230.0         # sigma_y (0.2% offset), EOS data sheet, as manufactured, vertical
+  ultimate_tensile_strength_mpa: 460.0 # sigma_uts, EOS data sheet, as manufactured, vertical (was an assumed 340)
+  elongation_percent: 6.3           # A, EOS data sheet, as manufactured, vertical (was 5.5)
+  vickers_hardness_hv: 115.0        # HV0.3 assumed value, not in the EOS data sheet (Kempen et al., 2012; Read et al., 2015 for the range)
   vickers_hardness_bounds_hv: [100.0, 125.0]
 
 safety_factors:

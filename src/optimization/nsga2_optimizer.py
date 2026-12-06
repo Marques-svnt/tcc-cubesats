@@ -179,7 +179,8 @@ class NSGA2Optimizer:
             if h > l * math.sin(math.radians(theta)) + t:
                 from src.analysis.bloch_floquet import BlochFloquetAnalyzer
 
-                rho_panel = BlochFloquetAnalyzer.build_reentrant_rve(theta, t, l, h, 32).relative_density
+                # F7-T01 converged voxel density (RVE 96, jitter seed 0), same base as the FEA DoE
+                rho_panel = BlochFloquetAnalyzer.build_reentrant_rve(theta, t, l, h, 96, jitter_seed=0).relative_density
             else:  # undefined cell: infeasible below, mass only needs to be finite
                 rho_panel = 1.0
             ind.total_mass_kg = float(self.mass_fixed_kg + self.mass_panel_solid_kg * rho_panel)
@@ -827,6 +828,30 @@ class NSGA2Optimizer:
         }
 
 
+def topsis_closeness(
+    criteria: np.ndarray, weights: Tuple[float, ...], benefit: Tuple[bool, ...]
+) -> np.ndarray:
+    """TOPSIS relative closeness (vector normalization, Euclidean distances).
+
+    Args:
+        criteria: (n_alternatives, n_criteria) decision matrix.
+        weights: Criteria weights (normalized to sum 1).
+        benefit: True where larger is better, False where smaller is better.
+
+    Returns:
+        Closeness to the ideal solution in [0, 1] for each alternative.
+    """
+    m_crit = np.asarray(criteria, dtype=np.float64)
+    w = np.asarray(weights, dtype=np.float64)
+    weighted = m_crit / np.maximum(np.sqrt(np.sum(m_crit**2, axis=0)), 1e-8) * (w / np.sum(w))
+    is_benefit = np.asarray(benefit, dtype=bool)
+    a_plus = np.where(is_benefit, weighted.max(axis=0), weighted.min(axis=0))
+    a_minus = np.where(is_benefit, weighted.min(axis=0), weighted.max(axis=0))
+    d_plus = np.sqrt(np.sum((weighted - a_plus) ** 2, axis=1))
+    d_minus = np.sqrt(np.sum((weighted - a_minus) ** 2, axis=1))
+    return d_minus / np.maximum(d_plus + d_minus, 1e-8)
+
+
 def select_best_flight_design_topsis(
     pareto_designs: List[CandidateIndividual],
     weights: Tuple[float, float, float] = (0.35, 0.45, 0.20),
@@ -853,41 +878,7 @@ def select_best_flight_design_topsis(
         [[ind.total_mass_kg, ind.transmissibility, ind.f1_hz] for ind in pareto_designs],
         dtype=np.float64,
     )
-
-    # 1. Vector normalization
-    norm_factors = np.sqrt(np.sum(m_crit**2, axis=0))
-    norm_matrix = m_crit / np.maximum(norm_factors, 1e-8)
-
-    # 2. Weighted normalized matrix
-    w = np.array(weights, dtype=np.float64)
-    w = w / np.sum(w)
-    weighted_matrix = norm_matrix * w
-
-    # 3. Determine ideal positive (A+) and negative (A-) solutions
-    # Mass: min (beneficial is min)
-    # Transmissibility: min (beneficial is min)
-    # f1: max (beneficial is max)
-    a_plus = np.array(
-        [
-            np.min(weighted_matrix[:, 0]),
-            np.min(weighted_matrix[:, 1]),
-            np.max(weighted_matrix[:, 2]),
-        ]
-    )
-    a_minus = np.array(
-        [
-            np.max(weighted_matrix[:, 0]),
-            np.max(weighted_matrix[:, 1]),
-            np.min(weighted_matrix[:, 2]),
-        ]
-    )
-
-    # 4. Euclidean distance to ideal solutions
-    d_plus = np.sqrt(np.sum((weighted_matrix - a_plus) ** 2, axis=1))
-    d_minus = np.sqrt(np.sum((weighted_matrix - a_minus) ** 2, axis=1))
-
-    # 5. Relative closeness to ideal solution
-    closeness = d_minus / np.maximum(d_plus + d_minus, 1e-8)
+    closeness = topsis_closeness(m_crit, weights, benefit=(False, False, True))
     best_idx = int(np.argmax(closeness))
 
     best_candidate = pareto_designs[best_idx]

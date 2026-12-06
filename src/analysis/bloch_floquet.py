@@ -21,7 +21,7 @@ from src.core.physics import calculate_gibson_ashby_modulus
 
 logger = logging.getLogger(__name__)
 
-E_VOID_RATIO: float = 1e-3  # ersatz void phase: E_void = 1e-3 E_s (and rho_void = 1e-3 rho_s)
+E_VOID_RATIO: float = 1e-5  # ersatz void phase: E_void = 1e-5 E_s (and rho_void = 1e-5 rho_s); converged (F1 C02)
 ALSI10MG_NU: float = 0.33
 
 
@@ -55,18 +55,38 @@ def reentrant_wall_indicator(
     Returns:
         Boolean array with the shape of ``s``.
     """
+    return _wall_family_distance(s, z, theta_deg, length_l, height_h).min(axis=0) <= 0.5 * thickness_t
+
+
+def _wall_family_distance(s: np.ndarray, z: np.ndarray, theta_deg: float, length_l: float, height_h: float) -> np.ndarray:
+    """Distance (3, ...) to the centerlines of the vertical, upper-inclined and lower-inclined wall families."""
     th = math.radians(theta_deg)
     lc, ls = length_l * math.cos(th), length_l * math.sin(th)
     motif = [((0.0, 0.0), (0.0, height_h)), ((0.0, height_h), (lc, height_h - ls)), ((0.0, 0.0), (lc, ls))]
     a1 = np.array([lc, height_h - ls])
     a2 = np.array([lc, ls - height_h])
-    dist = np.full(np.shape(s), np.inf)
+    dist = np.full((3, *np.shape(s)), np.inf)
     for n1 in range(-3, 4):
         for n2 in range(-3, 4):
             shift = n1 * a1 + n2 * a2
-            for p0, p1 in motif:
-                dist = np.minimum(dist, _segment_distance(s, z, np.add(p0, shift), np.add(p1, shift)))
-    return dist <= 0.5 * thickness_t
+            for k, (p0, p1) in enumerate(motif):
+                dist[k] = np.minimum(dist[k], _segment_distance(s, z, np.add(p0, shift), np.add(p1, shift)))
+    return dist
+
+
+def reentrant_wall_family(
+    s: np.ndarray, z: np.ndarray, theta_deg: float, length_l: float, height_h: float
+) -> np.ndarray:
+    """Nearest wall family of each point: 0 vertical (axis z), 1 upper inclined (cos, -sin), 2 lower inclined (cos, sin)."""
+    return np.argmin(_wall_family_distance(s, z, theta_deg, length_l, height_h), axis=0)
+
+
+def x_brace_indicator(s: np.ndarray, z: np.ndarray, cell_mm: float, thickness_t: float) -> np.ndarray:
+    """Solid indicator of a square X-brace: walls of thickness t along both diagonals of a cell_mm square cell (45 deg)."""
+    def to_line(u: np.ndarray) -> np.ndarray:  # distance to the nearest line u = n cell_mm, measured normal to the wall
+        return np.abs(u - cell_mm * np.round(u / cell_mm)) / math.sqrt(2.0)
+
+    return np.minimum(to_line(z - s), to_line(z + s)) <= 0.5 * thickness_t
 
 
 def gyroid_sheet_indicator(x: np.ndarray, y: np.ndarray, z: np.ndarray, cell_mm: float, level: float) -> np.ndarray:
@@ -92,7 +112,11 @@ class VoxelRVE:
 
 
 def build_voxel_rve(
-    indicator: Any, dims_mm: Tuple[float, float, float], n_el: Tuple[int, int, int], subsamples: int = 3
+    indicator: Any,
+    dims_mm: Tuple[float, float, float],
+    n_el: Tuple[int, int, int],
+    subsamples: int = 3,
+    jitter_seed: Optional[int] = 0,
 ) -> VoxelRVE:
     """Maps a solid indicator onto a structured ``MeshHex`` by sub-sampling each element.
 
@@ -101,6 +125,9 @@ def build_voxel_rve(
         dims_mm: RVE edge lengths (Lx, Ly, Lz) in mm.
         n_el: Elements per axis (nx, ny, nz).
         subsamples: Sub-sample points per element axis used to compute ``phi``.
+        jitter_seed: An integer (default 0) draws one random point per sub-cell (stratified jitter).
+            None keeps the regular sub-grid of the FUV v2 artifacts, which aliases walls aligned with
+            the mesh coherently along their whole length, so its solid fraction does not converge (F1, C03).
 
     Returns:
         VoxelRVE with element solid fractions ``phi`` in [0, 1].
@@ -111,19 +138,23 @@ def build_voxel_rve(
     h = np.array(dims_mm) / np.array(n_el)
     centers = mesh.p[:, mesh.t].mean(axis=1)
     offs = (np.arange(subsamples) + 0.5) / subsamples - 0.5
-    o = np.stack(np.meshgrid(offs, offs, offs, indexing="ij")).reshape(3, -1)
-    pts = centers[:, :, None] + (h[:, None] * o)[:, None, :]
+    o = np.stack(np.meshgrid(offs, offs, offs, indexing="ij")).reshape(3, 1, -1)
+    if jitter_seed is not None:
+        o = o + (np.random.default_rng(jitter_seed).random((3, centers.shape[1], o.shape[-1])) - 0.5) / subsamples
+    pts = centers[:, :, None] + h[:, None, None] * o
     phi = indicator(pts[0], pts[1], pts[2]).mean(axis=1)
     return VoxelRVE(mesh=mesh, dims_mm=tuple(dims_mm), n_el=tuple(n_el), phi=phi)
 
 
-def _assemble_rve(rve: VoxelRVE, e_solid: float, rho_solid: float = 0.0) -> Tuple[Any, Any, Any]:
+def _assemble_rve(
+    rve: VoxelRVE, e_solid: float, rho_solid: float = 0.0, void_ratio: float = E_VOID_RATIO
+) -> Tuple[Any, Any, Any]:
     """Assembles element-wise heterogeneous stiffness (and optionally consistent mass) matrices."""
     from skfem import Basis, BilinearForm, ElementHex0, ElementHex1, ElementVector, asm
     from skfem.helpers import ddot, dot, eye, sym_grad, trace
 
     basis = Basis(rve.mesh, ElementVector(ElementHex1()), intorder=2)
-    frac = basis.with_element(ElementHex0()).interpolate(E_VOID_RATIO + (1.0 - E_VOID_RATIO) * rve.phi)
+    frac = basis.with_element(ElementHex0()).interpolate(void_ratio + (1.0 - void_ratio) * rve.phi)
     nu = ALSI10MG_NU
 
     @BilinearForm
@@ -167,24 +198,11 @@ def _periodic_map(rve: VoxelRVE, basis: Any, wave_vector: Optional[np.ndarray] =
     return sparse.csr_matrix((data, (rows, cols)), shape=(basis.N, 3 * n_master))
 
 
-def homogenize_voxel_rve(rve: VoxelRVE, e_solid_gpa: float) -> Tuple[np.ndarray, int]:
-    """Periodic first-order homogenization: solves the 6 macro-strain cell problems.
+def _solve_cell_problems(rve: VoxelRVE, e_solid_gpa: float, void_ratio: float) -> Tuple[Any, Any, np.ndarray, np.ndarray]:
+    """Solves the 6 periodic cell problems; returns (basis, K, total and macro displacement fields (N, 6))."""
+    from scipy.sparse.linalg import splu
 
-    For each unit engineering macro-strain ``E^(kl)`` (Voigt: xx, yy, zz, yz, xz, xy) the
-    periodic fluctuation ``chi`` solves ``P^T K P chi = -P^T K u_E`` (one master node pinned),
-    and ``C^H_ij = (u_E^(i) + P chi^(i))^T K u_E^(j) / |Y|`` is the volume-averaged stress
-    ``<sigma_j>`` of load case ``i``.
-
-    Args:
-        rve: Voxel RVE.
-        e_solid_gpa: Young's modulus of the solid phase (GPa).
-
-    Returns:
-        Tuple of (symmetrized 6x6 ``C^H`` in GPa, number of FEM DOFs).
-    """
-    from scipy.sparse.linalg import LinearOperator, cg
-
-    basis, k_mat, _ = _assemble_rve(rve, e_solid_gpa)
+    basis, k_mat, _ = _assemble_rve(rve, e_solid_gpa, void_ratio=void_ratio)
     p_map = _periodic_map(rve, basis)[:, 3:]  # pin master node 0 (rigid translation)
     k_red = (p_map.T @ k_mat @ p_map).tocsr()
     x, y, z = rve.mesh.p
@@ -198,17 +216,47 @@ def homogenize_voxel_rve(rve: VoxelRVE, e_solid_gpa: float) -> Tuple[np.ndarray,
         for c in range(3):
             u_macro[basis.nodal_dofs[c], j] = comps[c]
     rhs = -(p_map.T @ (k_mat @ u_macro))
-    d_inv = 1.0 / k_red.diagonal()
-    precond = LinearOperator(k_red.shape, matvec=lambda v: d_inv * v)
-    chi = np.zeros_like(rhs)
-    for j in range(6):
-        chi[:, j], info = cg(k_red, rhs[:, j], rtol=1e-10, maxiter=50 * k_red.shape[0], M=precond)
-        if info != 0:
-            raise RuntimeError(f"RVE cell problem {j} did not converge (cg info={info}).")
-    u_total = u_macro + p_map @ chi
+    # One direct factorization serves the 6 load cases; Jacobi-CG degrades with the 1/epsilon contrast
+    chi = splu(k_red.tocsc()).solve(rhs)
+    return basis, k_mat, u_macro + p_map @ chi, u_macro
+
+
+def homogenize_voxel_rve(rve: VoxelRVE, e_solid_gpa: float, void_ratio: float = E_VOID_RATIO) -> Tuple[np.ndarray, int]:
+    """Periodic first-order homogenization: solves the 6 macro-strain cell problems.
+
+    For each unit engineering macro-strain ``E^(kl)`` (Voigt: xx, yy, zz, yz, xz, xy) the
+    periodic fluctuation ``chi`` solves ``P^T K P chi = -P^T K u_E`` (one master node pinned),
+    and ``C^H_ij = (u_E^(i) + P chi^(i))^T K u_E^(j) / |Y|`` is the volume-averaged stress
+    ``<sigma_j>`` of load case ``i``.
+
+    Args:
+        rve: Voxel RVE.
+        e_solid_gpa: Young's modulus of the solid phase (GPa).
+        void_ratio: Ersatz void stiffness ratio epsilon (E_void = epsilon E_s).
+
+    Returns:
+        Tuple of (symmetrized 6x6 ``C^H`` in GPa, number of FEM DOFs).
+    """
+    basis, k_mat, u_total, u_macro = _solve_cell_problems(rve, e_solid_gpa, void_ratio)
     volume = float(np.prod(rve.dims_mm))
     c_mat = (u_total.T @ (k_mat @ u_macro)) / volume
     return 0.5 * (c_mat + c_mat.T), int(basis.N)
+
+
+def strain_localization(rve: VoxelRVE, e_solid_gpa: float, void_ratio: float = E_VOID_RATIO) -> np.ndarray:
+    """Element-averaged strain localization ``A_e`` (nel, 6, 6): local Voigt strain = ``A_e E`` for macro strain ``E``.
+
+    Columns are the six unit engineering macro-strain cell problems of :func:`homogenize_voxel_rve`;
+    the local stress in a solid voxel is ``C_s A_e E`` (used for strut-level stresses, F1 C11).
+    """
+    basis, _, u_total, _ = _solve_cell_problems(rve, e_solid_gpa, void_ratio)
+    cols = []
+    for j in range(6):
+        g = basis.interpolate(u_total[:, j]).grad
+        e = 0.5 * (g + np.swapaxes(g, 0, 1))
+        v = np.stack([e[0, 0], e[1, 1], e[2, 2], 2 * e[1, 2], 2 * e[0, 2], 2 * e[0, 1]])
+        cols.append((v * basis.dx[None]).sum(-1) / basis.dx.sum(-1)[None])
+    return np.stack(cols, axis=-1).transpose(1, 0, 2)
 
 
 def engineering_constants(c_mat: np.ndarray) -> Dict[str, float]:
@@ -407,7 +455,12 @@ class BlochFloquetAnalyzer:
 
     @staticmethod
     def build_reentrant_rve(
-        theta_deg: float, thickness_t: float, length_l: float, height_h: float, mesh_subdivisions: int
+        theta_deg: float,
+        thickness_t: float,
+        length_l: float,
+        height_h: float,
+        mesh_subdivisions: int = 96,
+        jitter_seed: Optional[int] = 0,
     ) -> VoxelRVE:
         """Voxel RVE of the re-entrant panel: x-z bow-tie walls extruded along the panel depth y.
 
@@ -422,6 +475,7 @@ class BlochFloquetAnalyzer:
             length_l: Inclined wall length (mm).
             height_h: Vertical wall height (mm).
             mesh_subdivisions: Hexahedral elements along x; z is scaled to keep square voxels.
+            jitter_seed: Voxel sub-sampling mode (see :func:`build_voxel_rve`).
 
         Returns:
             VoxelRVE of the re-entrant cell.
@@ -436,7 +490,9 @@ class BlochFloquetAnalyzer:
         def indicator(x: np.ndarray, y: np.ndarray, z: np.ndarray) -> np.ndarray:
             return reentrant_wall_indicator(x, z, theta_deg, thickness_t, length_l, height_h)
 
-        return build_voxel_rve(indicator, (ax, ax / mesh_subdivisions, az), (mesh_subdivisions, 1, n_z))
+        return build_voxel_rve(
+            indicator, (ax, ax / mesh_subdivisions, az), (mesh_subdivisions, 1, n_z), jitter_seed=jitter_seed
+        )
 
     def compute_orthotropic_homogenized_tensor(
         self,
@@ -444,12 +500,14 @@ class BlochFloquetAnalyzer:
         thickness_t: float = 0.613,
         length_l: float = 10.42,
         height_h: float = 14.85,
-        mesh_subdivisions: int = 48,
+        mesh_subdivisions: int = 96,
+        void_ratio: float = E_VOID_RATIO,
+        jitter_seed: Optional[int] = 0,
     ) -> Dict[str, Any]:
         """Extracts the 6x6 homogenized constitutive tensor $\\mathbb{C}^H$ via `scikit-fem`.
 
         The re-entrant panel RVE (:meth:`build_reentrant_rve`) is voxelized on a ``MeshHex`` with
-        element-wise moduli $E_e = E_s[\\epsilon + (1-\\epsilon)\\phi_e]$, $\\epsilon = 10^{-3}$, and the
+        element-wise moduli $E_e = E_s[\\epsilon + (1-\\epsilon)\\phi_e]$, $\\epsilon = 10^{-5}$, and the
         six periodic macro-strain cell problems are solved (:func:`homogenize_voxel_rve`).
         $\\mathbb{C}^H$ is the volume average of the resulting FEM stress fields and
         $\\mathbb{S}^H = (\\mathbb{C}^H)^{-1}$.
@@ -459,15 +517,17 @@ class BlochFloquetAnalyzer:
             thickness_t: Strut thickness in mm (default 0.613 mm).
             length_l: Inclined rib length in mm (default 10.42 mm).
             height_h: Vertical rib height in mm (default 14.85 mm).
-            mesh_subdivisions: Hexahedral elements along the RVE x axis (default 48).
+            mesh_subdivisions: Hexahedral elements along the RVE x axis (default 96).
+            void_ratio: Ersatz void stiffness ratio epsilon (default 1e-5).
+            jitter_seed: Voxel sub-sampling mode (see :func:`build_voxel_rve`).
 
         Returns:
             Dictionary containing ``c_matrix_gpa`` (6x6), ``s_matrix_inv_gpa`` (6x6),
             directional moduli, effective Poisson ratios, voxel/analytical relative density
             and positive-definiteness status.
         """
-        rve = self.build_reentrant_rve(theta_deg, thickness_t, length_l, height_h, mesh_subdivisions)
-        c_mat, n_dofs = homogenize_voxel_rve(rve, self.ALSI10MG_E_GPA)
+        rve = self.build_reentrant_rve(theta_deg, thickness_t, length_l, height_h, mesh_subdivisions, jitter_seed)
+        c_mat, n_dofs = homogenize_voxel_rve(rve, self.ALSI10MG_E_GPA, void_ratio=void_ratio)
         eigvals = linalg.eigvalsh(c_mat)
         consts = engineering_constants(c_mat)
         is_spd = bool(np.all(eigvals > 0.0))
@@ -493,6 +553,8 @@ class BlochFloquetAnalyzer:
             "is_symmetric_positive_definite": is_spd,
             "fem_dofs": n_dofs,
             "mesh_elements": [int(n) for n in rve.n_el],
+            "void_ratio": void_ratio,
+            "jitter_seed": jitter_seed,
         }
 
     def compare_reentrant_vs_tpms_gyroid(

@@ -1,3 +1,4 @@
+import math
 """Unit tests for the DoE sampler module (src/neural/doe_sampler.py)."""
 
 import csv
@@ -38,7 +39,9 @@ def test_lhs_sampler_sample_count_and_keys() -> None:
         assert 55.0 <= sample["theta_deg"] <= 80.0
         assert 0.50 <= sample["thickness_t"] <= 1.80
         assert sample["relative_density"] > 0.0
-        assert sample["poisson_ratio"] < 0.0  # Must be auxetic
+        # the 2D beam formula is defined only for h/l > sin(theta) (V01)
+        if sample["height_h"] / sample["length_l"] > math.sin(math.radians(sample["theta_deg"])):
+            assert sample["poisson_ratio"] < 0.0
 
 
 def test_lhs_sampler_reproducibility() -> None:

@@ -186,15 +186,17 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         solid_modulus_gpa: float = 68.0,
         rho_mean: Optional[float] = None,
         rho_std: Optional[float] = None,
+        ga_weight: float = 0.05,
     ) -> None:
         """Initializes the physics-guided loss function.
 
         Args:
-            lambda_phys: Weight for the Gibson-Ashby analytical penalty.
+            lambda_phys: Weight of the physical-consistency term (20 Hz floor + ga_weight x Gibson-Ashby).
             lambda_mono: Weight for the stiffness-mass monotonicity constraint.
             solid_modulus_gpa: Young's modulus of solid AlSi10Mg base material.
             rho_mean: Training-set mean of rho_rel (input column 4) used to undo the Z-score.
             rho_std: Training-set standard deviation of rho_rel (input column 4).
+            ga_weight: Gibson-Ashby coefficient inside the physical term; effective lambda_GA = lambda_phys * ga_weight.
         """
         super().__init__()
         if (rho_mean is None) != (rho_std is None):
@@ -206,6 +208,7 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         self.solid_modulus_gpa = solid_modulus_gpa
         self.rho_mean = rho_mean
         self.rho_std = rho_std
+        self.ga_weight = ga_weight
         if TORCH_AVAILABLE:
             self.mse = nn.MSELoss()
 
@@ -267,7 +270,7 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
                 # Gibson-Ashby asymptotic power-law scaling penalty (soft boundary regularization)
                 f1_ga = 1350.0 * torch.sqrt(rho_rel_physical)
                 loss_ga = torch.mean(((f1_physical - f1_ga) / torch.clamp(f1_ga, min=100.0)) ** 2)
-                loss_positivity = loss_bound + 0.05 * loss_ga
+                loss_positivity = loss_bound + self.ga_weight * loss_ga
             else:
                 loss_positivity = torch.mean(torch.relu(-f1_pred) ** 2)
 
@@ -486,6 +489,10 @@ def train_surrogate_model(
     val_ratio: float = 0.15,
     random_seed: int = 42,
     device: Optional[Any] = None,
+    lambda_phys: float = 0.15,
+    ga_weight: float = 0.05,
+    lambda_mono: float = 0.10,
+    architecture: str = "resnet",
 ) -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetScaler, Dict[str, Any]]:
     """Trains the Physics-Guided ResNet surrogate with a leak-free Train/Val/Test protocol.
 
@@ -503,6 +510,11 @@ def train_surrogate_model(
         val_ratio: Proportion of samples used for checkpoint selection (default 0.15).
         random_seed: Random seed for data split.
         device: Torch device or string ('cuda', 'cpu'). Defaults to CUDA if available.
+        lambda_phys: Physical-consistency weight of :class:`PhysicsGuidedLoss`.
+        ga_weight: Gibson-Ashby coefficient (effective lambda_GA = lambda_phys * ga_weight; production 0.0075).
+        lambda_mono: Monotonicity weight.
+        architecture: 'resnet' (production) or 'mlp' (plain dense baseline). Extra input columns after
+            rho_rel (column 4) are allowed; the split depends on ``random_seed`` only.
 
     Returns:
         Tuple of (trained_model, scaler, training_history_dict). The history holds
@@ -540,12 +552,19 @@ def train_surrogate_model(
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
     out_dim = y_data.shape[1]
-    model = CubeSatSurrogateResNet(input_dim=5, output_dim=out_dim, hidden_dim=64, num_blocks=2).to(target_device)
+    in_dim = x_data.shape[1]
+    if architecture == "mlp":
+        model: nn.Module = MLPSurrogate(input_dim=in_dim, output_dim=out_dim, hidden_dim=64, num_layers=3).to(target_device)
+    elif architecture == "resnet":
+        model = CubeSatSurrogateResNet(input_dim=in_dim, output_dim=out_dim, hidden_dim=64, num_blocks=2).to(target_device)
+    else:
+        raise ValueError(f"Unknown architecture {architecture!r}.")
     criterion = PhysicsGuidedLoss(
-        lambda_phys=0.15,
-        lambda_mono=0.10,
+        lambda_phys=lambda_phys,
+        lambda_mono=lambda_mono,
         rho_mean=float(scaler.x_mean[4]),
         rho_std=float(scaler.x_std[4]),
+        ga_weight=ga_weight,
     )
     optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)

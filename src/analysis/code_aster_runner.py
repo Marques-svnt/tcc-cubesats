@@ -202,16 +202,34 @@ FIN()
 RUN_ASTER = os.path.expanduser("~/.local/bin/run_aster")
 
 
-def _orth_constants(c: Any) -> Dict[str, float]:
-    """ELAS_ORTH constants (L, T, N = global X, Y, Z) of an orthotropic 6x6 stiffness in MPa."""
+def orth_constants(c: Any) -> Dict[str, float]:
+    """ELAS_ORTH constants (L, T, N = global X, Y, Z) of an orthotropic 6x6 stiffness in MPa.
+
+    Also returns Lempriere's determinant ``1 - nu_LT nu_TL - nu_TN nu_NT - nu_NL nu_LN - 2 nu_TL nu_NT nu_LN``,
+    which with positive moduli is the positive-definiteness condition of the orthotropic tensor.
+    """
     import numpy as np
 
     s = np.linalg.inv(np.asarray(c, dtype=float))
-    return {
+    o = {
         "E_L": 1 / s[0, 0], "E_T": 1 / s[1, 1], "E_N": 1 / s[2, 2],
         "NU_LT": -s[0, 1] / s[0, 0], "NU_LN": -s[0, 2] / s[0, 0], "NU_TN": -s[1, 2] / s[1, 1],
         "G_LT": 1 / s[5, 5], "G_LN": 1 / s[4, 4], "G_TN": 1 / s[3, 3],
     }
+    nu_tl, nu_nl, nu_nt = -s[0, 1] / s[1, 1], -s[0, 2] / s[2, 2], -s[1, 2] / s[2, 2]
+    o["lempriere_delta"] = float(1 - o["NU_LT"] * nu_tl - o["NU_TN"] * nu_nt - nu_nl * o["NU_LN"] - 2 * nu_tl * nu_nt * o["NU_LN"])
+    return o
+
+
+def orth_stiffness(o: Dict[str, float]) -> Any:
+    """6x6 stiffness (Voigt xx, yy, zz, yz, xz, xy) that Code_Aster builds from the ELAS_ORTH constants."""
+    import numpy as np
+
+    s = np.diag([1 / o["E_L"], 1 / o["E_T"], 1 / o["E_N"], 1 / o["G_TN"], 1 / o["G_LN"], 1 / o["G_LT"]])
+    s[0, 1] = s[1, 0] = -o["NU_LT"] / o["E_L"]
+    s[0, 2] = s[2, 0] = -o["NU_LN"] / o["E_L"]
+    s[1, 2] = s[2, 1] = -o["NU_TN"] / o["E_T"]
+    return np.linalg.inv(s)
 
 
 def write_chassis_aster_mesh(cfg: Any, path: Path) -> Dict[str, Any]:
@@ -274,8 +292,10 @@ def write_chassis_aster_comm(cfg: Any, mat: Any, path: Path, n_modes: int) -> No
         path: Output ``.comm`` file.
         n_modes: Number of modes to extract.
     """
+    if cfg.support != "guided_rails":
+        raise NotImplementedError("The Code_Aster deck models the guided-rail P-POD supports only.")
     e, nu = cfg.solid_young_modulus_mpa, cfg.solid_poisson_ratio
-    ox, oy = _orth_constants(mat.c_panel_x), _orth_constants(mat.c_panel_y)
+    ox, oy = ({k: v for k, v in orth_constants(c).items() if k != "lempriere_delta"} for c in (mat.c_panel_x, mat.c_panel_y))
 
     def orth(o: Dict[str, float], rho: float) -> str:
         return "ELAS_ORTH=_F(" + ", ".join(f"{k}={v:.10g}" for k, v in o.items()) + f", RHO={rho:.10g})"

@@ -121,7 +121,7 @@ class AlSi10MgStrengthConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     yield_strength_mpa: float = Field(default=230.0, gt=0.0)
-    ultimate_tensile_strength_mpa: float = Field(default=340.0, gt=0.0)
+    ultimate_tensile_strength_mpa: float = Field(default=460.0, gt=0.0)
     elongation_percent: float = Field(default=5.5, ge=0.0)
 
 

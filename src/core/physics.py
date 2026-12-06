@@ -164,7 +164,7 @@ def calculate_margin_of_safety(
 
 def calculate_ultimate_margin_of_safety(
     applied_stress_mpa: float,
-    ultimate_strength_mpa: float = 340.0,
+    ultimate_strength_mpa: float = 460.0,
     safety_factor_ultimate: float = 1.40,
 ) -> float:
     """Calculates structural Margin of Safety against tensile ultimate failure (NASA-STD-5020B).
@@ -173,7 +173,7 @@ def calculate_ultimate_margin_of_safety(
 
     Args:
         applied_stress_mpa: Peak stochastic von Mises stress (3-sigma) in MPa.
-        ultimate_strength_mpa: Material tensile ultimate strength (340.0 MPa for AlSi10Mg).
+        ultimate_strength_mpa: Material tensile ultimate strength (460.0 MPa for as-manufactured AlSi10Mg, EOS data sheet).
         safety_factor_ultimate: NASA qualification factor of safety for ultimate (1.40).
 
     Returns:

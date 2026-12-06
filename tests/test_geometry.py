@@ -80,3 +80,16 @@ def test_validate_dfam_powder_clearance() -> None:
     assert is_valid is False
     assert "powder_clearance" in msgs
 
+
+
+def test_reentrant_poisson_matches_gibson_hexagon_with_negative_angle() -> None:
+    """V01: re-entrant nu* = hexagon nu21 = (h/l + sin(phi)) sin(phi) / cos^2(phi) with phi = -theta,
+    i.e. -sin(theta)(h/l - sin(theta)) / cos^2(theta); -2.77 for the reference cell x0."""
+    import math
+
+    th, l, h = 65.75, 10.42, 14.85
+    phi = -math.radians(th)
+    hexagon = (h / l + math.sin(phi)) * math.sin(phi) / math.cos(phi) ** 2
+    nu = calculate_analytical_poisson_ratio(theta_deg=th, height_h=h, length_l=l)
+    assert math.isclose(nu, hexagon, rel_tol=1e-12)
+    assert round(nu, 2) == -2.77

@@ -11,7 +11,7 @@ guides. Both solvers read the same linear tetrahedral mesh; P2 / TETRA10 is buil
 
 from dataclasses import dataclass
 import logging
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 import numpy as np
 from pydantic import BaseModel, Field
@@ -42,9 +42,18 @@ class ChassisModelConfig(BaseModel):
     # C^H in RVE axes (x = panel width, y = panel thickness, z = launch axis), MPa; None = computed
     panel_c_matrix_mpa: Optional[list[list[float]]] = None
     panel_relative_density: Optional[float] = Field(default=None, gt=0.0, le=1.0)
-    homogenization_mesh: int = Field(default=48, ge=8)
+    homogenization_mesh: int = Field(default=96, ge=8)
+    homogenization_void_ratio: float = Field(default=1e-5, gt=0.0, lt=1.0)
+    homogenization_jitter_seed: Optional[int] = 0  # None = regular sub-grid (FUV v2, aliased)
     n_div_xy: int = Field(default=8, ge=1)
     n_div_z: int = Field(default=16, ge=1)
+    n_through_thickness: int = Field(default=1, ge=1)  # P2 layers across the panel wall (and rail band)
+    excitation_axis: Literal["x", "y", "z"] = "z"
+    # guided_rails: DZ on the rail feet + DX/DY on the rail faces in the deployer guides;
+    # elastic_guides: DZ on the rail feet + springs (guide_stiffness_n_per_mm in total per lateral axis) on those faces;
+    # clamped_feet: DX = DY = DZ = 0 on the rail feet only (cantilever, no guides)
+    support: Literal["guided_rails", "elastic_guides", "clamped_feet"] = "guided_rails"
+    guide_stiffness_n_per_mm: float = Field(default=1e4, ge=0.0)
 
 
 @dataclass
@@ -85,10 +94,13 @@ class ChassisFEAResult:
     transmissibility: float = 0.0
     peak_3sigma_von_mises_mpa: float = 0.0
     peak_stress_region: str = ""
+    peak_3sigma_by_region: Optional[dict[str, float]] = None
     stress_psd_freq_hz: Optional[list[float]] = None
     stress_psd_mpa2_hz: Optional[list[float]] = None
     payload_psd_g2_hz: Optional[list[float]] = None
+    max_top_disp_3sigma_mm: float = 0.0  # rail tops, along the excitation axis, relative to the base
     panel_relative_density: float = 0.0
+    fields: Optional[dict[str, Any]] = None  # numpy internals, only with solve_chassis(keep_fields=True)
 
 
 def isotropic_c(e_mpa: float, nu: float) -> np.ndarray:
@@ -122,7 +134,8 @@ def build_chassis_mesh(cfg: ChassisModelConfig) -> ChassisMesh:
     from skfem import MeshTet
 
     w, h, r, tp, fh = cfg.width_mm, cfg.height_mm, cfg.rail_side_mm, cfg.panel_thickness_mm, cfg.frame_height_mm
-    xs = _grid(r, w - r, cfg.n_div_xy, [0.0, tp, w - tp, w])
+    layers = np.linspace(0.0, tp, cfg.n_through_thickness + 1)
+    xs = _grid(r, w - r, cfg.n_div_xy, [*layers, *(w - layers)])
     zs = _grid(fh, h - fh, cfg.n_div_z, [0.0, h])
     full = MeshTet.init_tensor(xs, xs, zs)
     cx, cy, cz = full.p[:, full.t].mean(axis=1)
@@ -182,7 +195,8 @@ def chassis_materials(cfg: ChassisModelConfig, mesh: ChassisMesh) -> ChassisMate
         from src.analysis.bloch_floquet import BlochFloquetAnalyzer
 
         hom = BlochFloquetAnalyzer().compute_orthotropic_homogenized_tensor(
-            cfg.theta_deg, cfg.thickness_t_mm, cfg.length_l_mm, cfg.height_h_mm, cfg.homogenization_mesh
+            cfg.theta_deg, cfg.thickness_t_mm, cfg.length_l_mm, cfg.height_h_mm, cfg.homogenization_mesh,
+            void_ratio=cfg.homogenization_void_ratio, jitter_seed=cfg.homogenization_jitter_seed,
         )
         scale = cfg.solid_young_modulus_mpa / (BlochFloquetAnalyzer.ALSI10MG_E_GPA * 1e3)
         c_panel = c_panel if c_panel is not None else (np.asarray(hom["c_matrix_gpa"]) * 1e3 * scale).tolist()

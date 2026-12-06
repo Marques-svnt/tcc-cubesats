@@ -5,12 +5,15 @@ deployer spring preload, carried in compression by the four square corner rails.
 are bonded to the rails, so strain compatibility gives the panel axial strain
 ``eps = sigma_rail / E_s``; an inclined strut at ``theta`` from the horizontal then sees the
 axial strain ``eps sin^2(theta)`` and force ``E_s t b eps sin^2(theta)``. Its Euler load is
-``P_cr = pi^2 E_s (b t^3 / 12) / (K l)^2`` (in-plane bending about the thin axis).
+``P_cr = pi^2 E_s (b t^3 / 12) / (K l)^2`` (in-plane bending about the thin axis). In a crossing cell the
+free length is the longest segment between crossings (``strut_free_length_mm``). The vertical walls see the
+full axial strain ``eps`` over their height ``h``.
 """
 
 from dataclasses import dataclass
 import logging
 import math
+from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -33,6 +36,8 @@ class QuasiStaticLaunchCase(BaseModel):
     theta_deg: float = Field(default=65.75, gt=0.0, lt=90.0)
     thickness_t_mm: float = Field(default=0.613, gt=0.0)
     length_l_mm: float = Field(default=10.42, gt=0.0)
+    height_h_mm: float = Field(default=14.85, gt=0.0)
+    strut_free_length_mm: Optional[float] = Field(default=None, gt=0.0)  # None = l (non-crossing cell)
     panel_depth_mm: float = Field(default=1.60, gt=0.0)
     strut_effective_length_factor: float = Field(default=1.0, gt=0.0)
     young_modulus_mpa: float = Field(default=_MAT.material.young_modulus_gpa * 1e3, gt=0.0)
@@ -54,6 +59,9 @@ class QuasiStaticLaunchResult:
     strut_slenderness: float
     transition_slenderness: float
     strut_critical_stress_mpa: float
+    vertical_wall_axial_force_n: float
+    vertical_wall_critical_load_n: float
+    vertical_wall_buckling_safety_factor: float
 
 
 def evaluate_quasi_static_launch(case: QuasiStaticLaunchCase) -> QuasiStaticLaunchResult:
@@ -77,9 +85,10 @@ def evaluate_quasi_static_launch(case: QuasiStaticLaunchCase) -> QuasiStaticLaun
     eps = sigma_rail / e_s
     sin2 = math.sin(math.radians(case.theta_deg)) ** 2
     p_strut = e_s * t * b * eps * sin2
-    k_l = case.strut_effective_length_factor * case.length_l_mm
+    k_l = case.strut_effective_length_factor * (case.strut_free_length_mm or case.length_l_mm)
     p_cr_strut = math.pi**2 * e_s * (b * t**3 / 12.0) / k_l**2
 
+    p_cr_wall = math.pi**2 * e_s * (b * t**3 / 12.0) / (case.strut_effective_length_factor * case.height_h_mm) ** 2
     result = QuasiStaticLaunchResult(
         axial_force_n=force,
         rail_stress_mpa=sigma_rail,
@@ -92,6 +101,9 @@ def evaluate_quasi_static_launch(case: QuasiStaticLaunchCase) -> QuasiStaticLaun
         strut_slenderness=k_l / (t / math.sqrt(12.0)),
         transition_slenderness=math.pi * math.sqrt(e_s / case.yield_strength_mpa),
         strut_critical_stress_mpa=p_cr_strut / (t * b),
+        vertical_wall_axial_force_n=e_s * t * b * eps,
+        vertical_wall_critical_load_n=p_cr_wall,
+        vertical_wall_buckling_safety_factor=p_cr_wall / (e_s * t * b * eps),
     )
     logger.info(
         "Quasi-static %.0f g: sigma_rail=%.3f MPa, SF_strut_buckling=%.1f (K=%.2f)",
