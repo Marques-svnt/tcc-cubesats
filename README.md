@@ -213,36 +213,36 @@ python run_pipeline.py
 ### 1. Cellular Scaling Laws (Gibson-Ashby)
 For bending-dominated open-cell cellular solids:
 
-$$
+```math
 E^* = E_s \cdot C_1 \cdot \left(\frac{\rho^*}{\rho_s}\right)^2, \quad \sigma_y^* = \sigma_{ys} \cdot C_2 \cdot \left(\frac{\rho^*}{\rho_s}\right)^{1.5}
-$$
+```
 
 where $C_1 \approx 1.0$, $C_2 \approx 0.3$, $E_s = 68.0\text{ GPa}$, and $\sigma_{ys} = 230.0\text{ MPa}$.
 
 ### 2. Random Dynamic Launch Qualification (NASA GEVS)
 Input base acceleration spectrum $`G_{\text{rms,base}} = 14.1\text{ G}_{\text{rms}}`$ applied sequentially along orthogonal axes ($20 - 2000\text{ Hz}$, $120\text{ s}$ per axis). Miles' single-degree-of-freedom equivalent response:
 
-$$
+```math
 G_{\text{rms}} = \sqrt{\frac{\pi}{2} \cdot f_n \cdot Q \cdot \text{PSD}(f_n)}
-$$
+```
 
 where $Q = 1 / (2\zeta) = 25$ for $`\zeta = 2.0\%`$ nominal modal damping.
 
 ### 3. Steinberg 3-Band Cumulative Fatigue Damage
 Under zero-mean Gaussian random excitation, instantaneous stresses follow a Rayleigh distribution partitioned into three standard deviation bands:
 
-$$
+```math
 D = \sum_{i=1}^{3} \frac{n_i}{N_i} = \frac{0.683 \cdot f_0 \cdot t}{N_{1\sigma}} + \frac{0.271 \cdot f_0 \cdot t}{N_{2\sigma}} + \frac{0.043 \cdot f_0 \cdot t}{N_{3\sigma}} \le 0.25
-$$
+```
 
 evaluated conservatively at the critical notch stress concentration ($\sigma_{3\sigma,\text{notch}} = 166.91\text{ MPa}$), ensuring $D = 0.0458 \ll 0.25$.
 
 ### 4. Defect Tolerance & Fracture Mechanics (Murakami Model)
 Using the $\sqrt{\text{area}}$ parameter for sub-surface pores in additive AlSi10Mg:
 
-$$
+```math
 \Delta K = Y \cdot \Delta \sigma \cdot \sqrt{\pi a} = 0.65 \cdot (166.91\text{ MPa}) \cdot \sqrt{\pi \cdot 25 \times 10^{-6}\text{ m}} = 1.28\text{ MPa}\sqrt{\text{m}} < \Delta K_{\text{th}} = 2.50\text{ MPa}\sqrt{\text{m}}
-$$
+```
 
 guaranteeing complete crack propagation dormancy during dynamic launch environments.
 
