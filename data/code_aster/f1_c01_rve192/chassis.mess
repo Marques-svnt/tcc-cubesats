@@ -1,0 +1,599 @@
+setting '--memory' value to 7372.80 MB (keyword RESERVE_MEMOIRE)
+copying '/data/chassis.mail' to 'fort.20'...
+checking MPI initialization...
+using COMM_WORLD.
+MPI is initialized.
+Ouverture en écriture du fichier ./vola.1
+
+<INFO> Démarrage de l'exécution.
+
+                        -- CODE_ASTER -- VERSION : EXPLOITATION (stable) --                         
+                               Version 17.4.0 modifiée le 02/01/2026                                
+                              révision spack-local - branche 'v17.4.0'                              
+                                   Copyright EDF R&D 1991 - 2026                                    
+                                                                                                    
+                              Exécution du : Sun Oct 18 23:22:14 2026                               
+                                  Nom de la machine : bd455133ece5                                  
+                                        Architecture : 64bit                                        
+                                    Type de processeur : x86_64                                     
+            Système d'exploitation : Linux-7.1.5-76070105-generic-x86_64-with-glibc2.36             
+                                  Langue des messages : en (UTF-8)                                  
+                                    Version de Python : 3.11.14                                     
+                                     Version de NumPy : 1.26.4                                      
+                                      Parallélisme MPI : actif                                      
+                                   Rang du processeur courant : 0                                   
+                               Nombre de processeurs MPI utilisés : 1                               
+                                    Parallélisme OpenMP : actif                                     
+                              Nombre de processus OpenMP utilisés : 1                               
+                               Version de la librairie HDF5 : 1.10.7                                
+                                Version de la librairie MED : 4.2.0                                 
+                               Version de la librairie MFront : 5.0.0                               
+                               Version de la librairie MUMPS : 5.6.2                                
+                              Version de la librairie PETSc : 3.24.0p0                              
+                              Version de la librairie SCOTCH : 7.0.10                               
+
+starting the execution...
+Valeur initiale du temps CPU maximum =   3600 secondes
+  Valeur du temps CPU maximum passé aux commandes =   3240 secondes
+  Réserve CPU prévue = 360 secondes
+
+Ouverture en écriture du fichier ./glob.1
+
+Ouverture en écriture du fichier ./vola.1
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Créée avec la version                   :  17.04.00
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre total d'accès en lecture         :  64
+     Volume des accès en lecture             :         50.00 Mo.
+     Nombre total d'accès en écriture        :  0
+     Volume des accès en écriture            :          0.00 Mo.
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Relecture des catalogues des éléments faite.
+
+Fin de lecture (durée  0.055639  s.) 
+
+                      Mémoire limite pour l'allocation dynamique : 7940.61 Mo                       
+                         ajouté à l'initialisation du processus : 647.37 Mo                         
+                               Limite cible du processus : 8587.98 Mo                               
+                         Taille limite des fichiers d'échange : 2048.00 Go                          
+# Mémoire (Mo) :   647.37 /   639.60 /   207.61 /   183.67 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0001   user+syst:        0.02s (syst:        0.11s, elaps:        0.16s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt14
+# ----------------------------------------------------------------------------------------------
+# Commande #0002 de chassis.comm.changed.py, ligne 14
+mesh0 = LIRE_MAILLAGE(FORMAT='ASTER',
+                      INFO=1,
+                      UNITE=20,
+                      VERI_MAIL=_F(APLAT=0.001,
+                                   VERIF='OUI'))
+
+Vérification du maillage.
+
+
+------------ MAILLAGE 00000001 - IMPRESSIONS NIVEAU  1 ------------
+
+cubesat_1u_chassis                                                              
+
+NOMBRE DE NOEUDS                        5700
+
+NOMBRE DE MAILLES                      18208
+                              TRIA3                1120
+                              TETRA4              17088
+
+NOMBRE DE GROUPES DE MAILLES               7
+
+--------------------------------------------------------------------------------
+
+# Résultat commande #0002 (LIRE_MAILLAGE): mesh0 ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :   647.37 /   642.29 /   207.61 /   183.67 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0002   user+syst:        0.12s (syst:        0.00s, elaps:        0.13s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt15
+# ----------------------------------------------------------------------------------------------
+# Commande #0003 de chassis.comm.changed.py, ligne 15
+mesh = CREA_MAILLAGE(INFO=1,
+                     LINE_QUAD=_F(TOUT='OUI'),
+                     MAILLAGE=mesh0)
+
+
+------------ MAILLAGE 00000002 - IMPRESSIONS NIVEAU  1 ------------
+
+ASTER 17.04.00 CONCEPT 00000002 CALCULE LE 18/10/2026 A 23:22:15 DE TYPE        
+MAILLAGE_SDASTER                                                                
+
+NOMBRE DE NOEUDS                       34056
+
+NOMBRE DE MAILLES                      18208
+                              TRIA6                1120
+                              TETRA10             17088
+
+NOMBRE DE GROUPES DE MAILLES               7
+
+--------------------------------------------------------------------------------
+
+# Résultat commande #0003 (CREA_MAILLAGE): mesh ('<00000002>') de type <Mesh>
+# Mémoire (Mo) :   715.75 /   646.12 /   207.61 /   183.67 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0003   user+syst:        0.13s (syst:        0.04s, elaps:        0.17s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt16
+# ----------------------------------------------------------------------------------------------
+# Commande #0004 de chassis.comm.changed.py, ligne 16
+model = AFFE_MODELE(AFFE=_F(GROUP_MA=('RAIL', 'FRAME', 'PANEL_X', 'PANEL_Y'),
+                            MODELISATION='3D',
+                            PHENOMENE='MECANIQUE'),
+                    DISTRIBUTION=_F(METHODE='SOUS_DOMAINE',
+                                    PARTITIONNEUR='METIS'),
+                    INFO=1,
+                    MAILLAGE=mesh,
+                    VERI_FORMULATION_IFS='OUI',
+                    VERI_JACOBIEN='OUI',
+                    VERI_NORM_IFS='OUI',
+                    VERI_PLAN='OUI')
+
+Sur les 18208 mailles du maillage 00000002, on a demandé l'affectation de 17088, on a pu en affecter
+17088.
+Modélisation     Formulation      Type maille  Élément fini     Nombre
+3D               _                TETRA10      MECA_TETRA10     17088
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.01      0.00      0.01
+# Résultat commande #0004 (AFFE_MODELE): model ('<00000003>') de type <Model>
+# Mémoire (Mo) :   779.34 /   778.33 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0004   user+syst:        0.07s (syst:        0.00s, elaps:        0.08s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt17
+# ----------------------------------------------------------------------------------------------
+# Commande #0005 de chassis.comm.changed.py, ligne 17
+m_rail = DEFI_MATERIAU(ELAS=_F(B_ENDOGE=0.0,
+                               COEF_AMOR=1.0,
+                               E=68000,
+                               K_DESSIC=0.0,
+                               NU=0.33,
+                               RHO=3.316641068e-08),
+                       INFO=1)
+
+# Résultat commande #0005 (DEFI_MATERIAU): m_rail ('<00000004>') de type <Material>
+# Mémoire (Mo) :   779.34 /   779.01 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0005   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt18
+# ----------------------------------------------------------------------------------------------
+# Commande #0006 de chassis.comm.changed.py, ligne 18
+m_frame = DEFI_MATERIAU(ELAS=_F(B_ENDOGE=0.0,
+                                COEF_AMOR=1.0,
+                                E=68000,
+                                K_DESSIC=0.0,
+                                NU=0.33,
+                                RHO=2.68e-09),
+                        INFO=1)
+
+# Résultat commande #0006 (DEFI_MATERIAU): m_frame ('<00000005>') de type <Material>
+# Mémoire (Mo) :   779.34 /   779.01 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0006   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt19
+# ----------------------------------------------------------------------------------------------
+# Commande #0007 de chassis.comm.changed.py, ligne 19
+m_px = DEFI_MATERIAU(ELAS_ORTH=_F(ALPHA_L=0.0,
+                                  ALPHA_N=0.0,
+                                  ALPHA_T=0.0,
+                                  E_L=15109.40937,
+                                  E_N=7783.398014,
+                                  E_T=1655.269574,
+                                  G_LN=4354.623676,
+                                  G_LT=1699.428931,
+                                  G_TN=2549.464273,
+                                  NU_LN=0.33,
+                                  NU_LT=0.33,
+                                  NU_TN=0.2186083757,
+                                  RHO=5.934018888e-10,
+                                  S_LT=1.0,
+                                  XC=1.0,
+                                  XT=1.0,
+                                  YC=1.0,
+                                  YT=1.0),
+                     INFO=1)
+
+# Résultat commande #0007 (DEFI_MATERIAU): m_px ('<00000006>') de type <Material>
+# Mémoire (Mo) :   779.34 /   779.01 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0007   user+syst:        0.05s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt20
+# ----------------------------------------------------------------------------------------------
+# Commande #0008 de chassis.comm.changed.py, ligne 20
+m_py = DEFI_MATERIAU(ELAS_ORTH=_F(ALPHA_L=0.0,
+                                  ALPHA_N=0.0,
+                                  ALPHA_T=0.0,
+                                  E_L=1655.269574,
+                                  E_N=7783.398014,
+                                  E_T=15109.40937,
+                                  G_LN=2549.464273,
+                                  G_LT=1699.428931,
+                                  G_TN=4354.623676,
+                                  NU_LN=0.2186083757,
+                                  NU_LT=0.03615223772,
+                                  NU_TN=0.33,
+                                  RHO=5.934018888e-10,
+                                  S_LT=1.0,
+                                  XC=1.0,
+                                  XT=1.0,
+                                  YC=1.0,
+                                  YT=1.0),
+                     INFO=1)
+
+# Résultat commande #0008 (DEFI_MATERIAU): m_py ('<00000007>') de type <Material>
+# Mémoire (Mo) :   779.34 /   779.01 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0008   user+syst:        0.04s (syst:        0.00s, elaps:        0.05s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt21
+# ----------------------------------------------------------------------------------------------
+# Commande #0009 de chassis.comm.changed.py, ligne 21
+fld = AFFE_MATERIAU(AFFE=(_F(GROUP_MA='RAIL',
+                             MATER=m_rail),
+                          _F(GROUP_MA='FRAME',
+                             MATER=m_frame),
+                          _F(GROUP_MA='PANEL_X',
+                             MATER=m_px),
+                          _F(GROUP_MA='PANEL_Y',
+                             MATER=m_py)),
+                    INFO=1,
+                    MAILLAGE=mesh)
+
+# Résultat commande #0009 (AFFE_MATERIAU): fld ('<00000008>') de type <MaterialField>
+# Mémoire (Mo) :   779.34 /   779.01 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0009   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt23
+# ----------------------------------------------------------------------------------------------
+# Commande #0010 de chassis.comm.changed.py, ligne 23
+cara = AFFE_CARA_ELEM(INFO=1,
+                      MASSIF=_F(ANGL_REP=(0.0, 0.0, 0.0),
+                                GROUP_MA=('PANEL_X', 'PANEL_Y')),
+                      MODELE=model)
+
+
+     LE MODELE 00000003 CONTIENT : 
+                                    17088 ELEMENT(S) MASSIF          
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0010 (AFFE_CARA_ELEM): cara ('<00000009>') de type <ElementaryCharacteristics>
+# Dépend de :
+# - model ('<00000003>') de type <Model>
+# Mémoire (Mo) :   779.43 /   779.01 /   208.19 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0010   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt24
+# ----------------------------------------------------------------------------------------------
+# Commande #0011 de chassis.comm.changed.py, ligne 24
+bc = AFFE_CHAR_MECA(DDL_IMPO=(_F(DZ=0.0,
+                                 GROUP_MA='BASE'),
+                              _F(DX=0.0,
+                                 GROUP_MA='GUIDE_X'),
+                              _F(DY=0.0,
+                                 GROUP_MA='GUIDE_Y')),
+                    DOUBLE_LAGRANGE='OUI',
+                    INFO=1,
+                    MODELE=model,
+                    SYNTAXE='NON',
+                    VERI_AFFE='OUI',
+                    VERI_NORM='OUI')
+
+# Résultat commande #0011 (AFFE_CHAR_MECA): bc ('<0000000a>') de type <MechanicalLoadReal>
+# Mémoire (Mo) :   783.03 /   783.03 /   211.45 /   201.99 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0011   user+syst:        0.02s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt26
+# ----------------------------------------------------------------------------------------------
+# Commande #0012 de chassis.comm.changed.py, ligne 26
+ASSEMBLAGE(CARA_ELEM=cara,
+           CHAM_MATER=fld,
+           CHARGE=bc,
+           INFO=1,
+           INST=0.0,
+           MATR_ASSE=(_F(MATRICE=CO('K'),
+                         MODE_FOURIER=0,
+                         OPTION='RIGI_MECA'),
+                      _F(MATRICE=CO('M'),
+                         OPTION='MASS_MECA')),
+           MODELE=model,
+           NUME_DDL=CO('nddl'))
+
+Le système linéaire à résoudre a 107888 degrés de liberté:
+   - 102168 sont des degrés de liberté physiques
+     (ils sont portés par 34056 noeuds du maillage)
+   - 5720 sont les couples de paramètres de Lagrange associés
+     aux 2860 relations linéaires dualisées.
+La matrice est de taille 107888 équations.
+  Elle contient 3603240 termes non nuls si elle est symétrique et 7098592 termes non nuls si elle
+n'est pas symétrique.
+  Soit un taux de remplissage de   0.061 %.
+# Résultat commande #0012 (ASSEMBLAGE): nddl ('<00000013>') de type <DOFNumbering>
+# Résultat commande #0012 (ASSEMBLAGE): K ('<00000015>') de type <AssemblyMatrixDisplacementReal>
+# Résultat commande #0012 (ASSEMBLAGE): M ('<0000001b>') de type <AssemblyMatrixDisplacementReal>
+# Mémoire (Mo) :  1002.73 /   905.02 /   410.62 /   232.00 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0012   user+syst:        0.78s (syst:        0.08s, elaps:        0.85s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt28
+# ----------------------------------------------------------------------------------------------
+# Commande #0018 de chassis.comm.changed.py, ligne 28
+modes = CALC_MODES(AMELIORATION='NON',
+                   CALC_FREQ=_F(NMAX_FREQ=12,
+                                NMAX_ITER_SHIFT=3,
+                                PREC_SHIFT=0.05,
+                                SEUIL_FREQ=0.01),
+                   INFO=1,
+                   MATR_MASS=M,
+                   MATR_RIGI=K,
+                   OPTION='PLUS_PETITE',
+                   SOLVEUR=_F(ACCELERATION='FR',
+                              ELIM_LAGR='LAGR2',
+                              GESTION_MEMOIRE='AUTO',
+                              LOW_RANK_SEUIL=0.0,
+                              METHODE='MUMPS',
+                              NB_RHS=1,
+                              NPREC=8,
+                              PCENT_PIVOT=35,
+                              POSTTRAITEMENTS='AUTO',
+                              PRETRAITEMENTS='AUTO',
+                              RENUM='AUTO',
+                              RESI_RELA=-1.0,
+                              TYPE_RESOL='AUTO'),
+                   SOLVEUR_MODAL=_F(APPROCHE='REEL',
+                                    COEF_DIM_ESPACE=4,
+                                    METHODE='SORENSEN',
+                                    NMAX_ITER_SOREN=20,
+                                    PARA_ORTHO_SOREN=0.717,
+                                    PREC_SOREN=0.0),
+                   STOP_BANDE_VIDE='OUI',
+                   TYPE_RESU='DYNAMIQUE',
+                   VERI_MODE=_F(PREC_SHIFT=0.005,
+                                SEUIL=1e-06,
+                                STOP_ERREUR='OUI',
+                                STURM='OUI'))
+
+Le nombre total de DDL est       :     107888
+  Le nombre de DDL de Lagrange est :       5720
+  Le nombre de DDL actifs est      :      99308
+
+L'option choisie est : PLUS_PETITE
+
+La valeur de décalage en fréquence est :  0.00000E+00
+
+------------------------------------------------------------------------
+
+Informations sur le calcul demandé:
+
+  Nombre de modes recherchés  : 12
+
+
+La dimension de l'espace réduit est : 0
+
+Elle est inférieure au nombre de modes, on la prend égale à : 48
+
+=============================================
+     =       Méthode de Sorensen (code ARPACK)   =
+     =       Version :  2.4                      =
+     =          Date :  07/31/96                 =
+     =============================================
+
+     Nombre de redémarrages                     =     1
+     Nombre de produits OP*X                    =    49
+     Nombre de produits B*X                     =   141
+     Nombre de réorthogonalisations  (étape 1)  =    44
+     Nombre de réorthogonalisations  (étape 2)  =     0
+     Nombre de redémarrages du a un V0 nul      =     0
+
+
+------------------------------------------------------------------------
+Les fréquences calculées sont comprises entre :
+      Fréquence inférieure :  8.66427E+02
+      Fréquence supérieure :  1.82887E+03
+
+
+------------------------------------------------------------------------
+Calcul modal : Méthode d'itération simultanée
+                    Méthode de Sorensen
+
+numéro    fréquence (HZ)     norme d'erreur
+
+1       8.66427E+02        1.21594E-09
+
+2       8.66460E+02        1.23173E-09
+
+3       8.66541E+02        1.22417E-09
+
+4       8.66567E+02        1.31620E-09
+
+5       1.69267E+03        3.85800E-10
+
+6       1.69270E+03        4.05714E-10
+
+7       1.69270E+03        3.97228E-10
+
+8       1.69271E+03        3.75822E-10
+
+9       1.82778E+03        2.93517E-10
+
+10       1.82823E+03        3.72412E-10
+
+11       1.82857E+03        3.09450E-10
+
+12       1.82887E+03        3.27953E-10
+
+Norme d'erreur moyenne   :  6.54661E-10
+
+------------------------------------------------------------------------
+
+Vérification à posteriori des modes
+
+
+Dans l'intervalle ( 8.64258E+02 , 1.83344E+03 ) il y a bien 12 fréquence(s).
+
+------------------------------------------------------------------------
+
+#1      Resolution des systemes lineaires                 CPU (USER+SYST/SYST/ELAPS):      9.42      0.55      9.34
+#4      Communications MPI                                CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0018 (CALC_MODES): modes ('<0000001c>') de type <ModeResult>
+# Mémoire (Mo) :  1923.75 /   890.45 /   410.62 /   292.23 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0018   user+syst:        9.91s (syst:        0.59s, elaps:       10.50s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt30
+# ----------------------------------------------------------------------------------------------
+# Commande #0020 de chassis.comm.changed.py, ligne 30
+tab = RECU_TABLE(CO=modes,
+                 NOM_PARA=('NUME_MODE', 'FREQ'))
+
+# Résultat commande #0020 (RECU_TABLE): tab ('<0000001d>') de type <Table>
+# Mémoire (Mo) :  1923.75 /   890.45 /   410.62 /   292.23 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0020   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt31
+# ----------------------------------------------------------------------------------------------
+# Commande #0021 de chassis.comm.changed.py, ligne 31
+IMPR_TABLE(COMMENTAIRE='#',
+           COMM_PARA='',
+           DEBUT_LIGNE='',
+           FIN_LIGNE='\n',
+           FIN_TABLE='',
+           FORMAT='TABLEAU',
+           FORMAT_R='E12.5',
+           IMPR_FONCTION='NON',
+           INFO=1,
+           SEPARATEUR=' ',
+           TABLE=tab,
+           UNITE=30)
+
+# Mémoire (Mo) :  1923.75 /   890.45 /   410.62 /   292.23 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0021   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0022 de /opt/spack/opt/spack/linux-zen2/code-aster-17.4
+0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/CodeCommands/fin.py, ligne 76
+FIN(INFO_RESU='NON',
+    RETASSAGE='NON')
+
+No database in results, objects not saved on processor #0
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <I> <CATAMESS_89>                                                                              ║
+ ║                                                                                                ║
+ ║ Liste des alarmes émises lors de l'exécution du calcul.                                        ║
+ ║                                                                                                ║
+ ║     Les alarmes que vous avez choisies d'ignorer sont précédées de (*).                        ║
+ ║     Nombre d'occurrences pour chacune des alarmes :                                            ║
+ ║            aucune alarme                                                                       ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+<I> <FIN> ARRET NORMAL DANS "FIN" PAR APPEL A "JEFINI".
+  
+ <I> <FIN> MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :                     292.23 Mo
+ <I> <FIN> MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :                     410.62 Mo
+ <I> <FIN> MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS LORS DE L'EXECUTION :    1923.75 Mo
+  
+ <I>       FERMETURE DES BASES EFFECTUEE
+  
+   STATISTIQUES CONCERNANT L'ALLOCATION DYNAMIQUE :
+     TAILLE CUMULEE MAXIMUM            :                  411  Mo.
+     TAILLE CUMULEE LIBEREE            :                   98  Mo.
+     NOMBRE TOTAL D'ALLOCATIONS        :               480065
+     NOMBRE TOTAL DE LIBERATIONS       :               479505
+     APPELS AU MECANISME DE LIBERATION :                    0
+     TAILLE MEMOIRE CUMULEE RECUPEREE  :                  120  Mo.
+     VOLUME DES LECTURES               :                    0  Mo.
+     VOLUME DES ECRITURES              :                  100  Mo.
+  
+   MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :     292.23 Mo
+     - IMPOSE DE NOMBREUX ACCES DISQUE
+     - RALENTIT LA VITESSE D'EXECUTION
+   MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :     410.62 Mo
+     - LIMITE LES ACCES DISQUE
+     - AMELIORE LA VITESSE D'EXECUTION
+   MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS     :    1923.75 Mo
+     - COMPREND LA MEMOIRE CONSOMMEE PAR  JEVEUX, 
+       LE SUPERVISEUR PYTHON, LES LIBRAIRIES EXTERNES
+  
+ <I>       FIN D'EXECUTION LE : DI-18-OCTO-2026 23:22:27
+INFO './glob.1' deleted
+Deleting './glob.2': No such file or directory
+INFO './vola.1' deleted
+Deleting './vola.2': No such file or directory
+
+ ********************************************************************************
+ * COMMAND                  :       USER :     SYSTEM :   USER+SYS :    ELAPSED *
+ ********************************************************************************
+ * DEBUT                    :       0.02 :       0.11 :       0.13 :       0.16 *
+ * LIRE_MAILLAGE            :       0.12 :       0.00 :       0.12 :       0.13 *
+ * CREA_MAILLAGE            :       0.13 :       0.04 :       0.17 :       0.17 *
+ * AFFE_MODELE              :       0.07 :       0.00 :       0.07 :       0.08 *
+ * DEFI_MATERIAU            :       0.04 :       0.00 :       0.04 :       0.04 *
+ * DEFI_MATERIAU            :       0.04 :       0.00 :       0.04 :       0.04 *
+ * DEFI_MATERIAU            :       0.05 :       0.00 :       0.05 :       0.04 *
+ * DEFI_MATERIAU            :       0.04 :       0.00 :       0.04 :       0.05 *
+ * AFFE_MATERIAU            :       0.04 :       0.00 :       0.04 :       0.04 *
+ * AFFE_CARA_ELEM           :       0.01 :       0.00 :       0.01 :       0.01 *
+ * AFFE_CHAR_MECA           :       0.02 :       0.00 :       0.02 :       0.02 *
+ * ASSEMBLAGE               :       0.78 :       0.08 :       0.86 :       0.85 *
+ * CALC_MODES               :       9.91 :       0.59 :      10.50 :      10.50 *
+ * RECU_TABLE               :       0.00 :       0.00 :       0.00 :       0.01 *
+ * IMPR_TABLE               :       0.04 :       0.00 :       0.04 :       0.04 *
+ * FIN                      :       0.05 :       0.00 :       0.05 :       0.05 *
+ *  . check syntax          :       0.02 :       0.00 :       0.02 :       0.02 *
+ *  . fortran               :      10.24 :       0.74 :      10.98 :      11.04 *
+ *  . cleanup               :       0.30 :       0.00 :       0.30 :       0.29 *
+ ********************************************************************************
+ * TOTAL_JOB                :      11.43 :       0.82 :      12.25 :      12.30 *
+ ********************************************************************************
+
+# Mémoire (Mo) :  1923.75 /   899.15 /   410.62 /   292.23 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0022   user+syst:        0.05s (syst:        0.00s, elaps:        0.05s)
+# ----------------------------------------------------------------------------------------------
+End of the Code_Aster execution
+Code_Aster MPI exits normally
+Exited
+
+EXECUTION_CODE_ASTER_EXIT_10=0
+
+
+
+------------------------------------------------------------
+--- DIAGNOSTIC JOB : OK
+------------------------------------------------------------
+

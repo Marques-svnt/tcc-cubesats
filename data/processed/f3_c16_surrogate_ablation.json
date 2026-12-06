@@ -1,0 +1,2950 @@
+{
+  "data_base": "DoE (230), external set (40, LHS seed 2026) and x* FUV v3.0: 16x32 chassis, F7-T01 converged C^H (RVE 96, jitter seed 0, eps 1e-5)",
+  "protocol": "seed s = 0..9 fixes the 70/15/15 split (161/34/35) for every variant; NN checkpoint and baseline hyperparameters selected on Validation only; Test once per seed; ensemble = mean of the 10 seeds",
+  "training_recipe_nn": {
+    "epochs": 600,
+    "batch_size": 16,
+    "lr": 0.002
+  },
+  "effective_lambda_ga_note": "effective lambda_GA = lambda_phys (0.15) x ga_weight; production 0.15 x 0.05 = 0.0075",
+  "n_external": 40,
+  "external_domain_sizes": {
+    "external_all": 40,
+    "external_crossing_cells": 20,
+    "external_10_nearest_x_star": 10
+  },
+  "x_star": {
+    "input": [
+      48.556339263916016,
+      0.615922212600708,
+      9.246587753295898,
+      13.83396053314209,
+      0.23565901815891266
+    ],
+    "fea": {
+      "fuv_v30_converged_c_h": {
+        "first_natural_freq_hz": 859.3255012218382,
+        "peak_3sigma_stress_mpa": 1.7232802940710257,
+        "payload_grms": 15.402181271543578
+      },
+      "history_fuv_v21_rve192_eps1e-3": {
+        "first_natural_freq_hz": 866.4261450438548,
+        "peak_3sigma_stress_mpa": 1.722578821240289,
+        "payload_grms": 15.401091616608968
+      },
+      "history_fuv_v2_rve48_regular": {
+        "first_natural_freq_hz": 868.7881570978443,
+        "peak_3sigma_stress_mpa": 1.7176497911640354,
+        "payload_grms": 15.39390473975635
+      }
+    }
+  },
+  "doe_coverage": {
+    "n_theta_45_52": 61,
+    "n_total": 230,
+    "uniform_expected_fraction_theta_45_52": 0.2,
+    "n_regime_margin_abs_lt_0.05": 18,
+    "n_crossing_regime_feature_lt_0": 102,
+    "x_star_regime_feature": -0.0030986281736666843,
+    "rho_star_max": 5.3862762451171875,
+    "n_rho_star_above_1": 39,
+    "fraction_pairs_f1_decreasing_with_rho": 0.2402007270428323,
+    "fraction_sorted_steps_penalized": 0.3076923076923077,
+    "n_sorted_steps": 26,
+    "n_within_5pct_box_of_x_star": 0
+  },
+  "variants": {
+    "resnet_ga0_mono0": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.8987606324363424,
+          "std": 0.05079150789623297
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.745538015828186,
+          "std": 2.578513782114862
+        },
+        "r2_f1": {
+          "mean": 0.9055422335366592,
+          "std": 0.06532988483338177
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.4176056235920855,
+          "std": 3.1147384843456805
+        },
+        "r2_stress": {
+          "mean": 0.9107729806481141,
+          "std": 0.0723671509255969
+        },
+        "nrmse_stress_percent": {
+          "mean": 9.541187097146054,
+          "std": 4.928456889841852
+        },
+        "r2_grms": {
+          "mean": 0.8893636362380175,
+          "std": 0.05260635076043457
+        },
+        "nrmse_grms_percent": {
+          "mean": 7.011681752001965,
+          "std": 2.3023921676947086
+        },
+        "r2_transmissibility": {
+          "mean": 0.8893636793225792,
+          "std": 0.05260654668404075
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 7.011677590572634,
+          "std": 2.302401320304769
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9422742950563732,
+        "nrmse_mean_percent": 6.3408217421093465,
+        "mae_mean": 9.853115740712052,
+        "r2_f1": 0.9451502667860023,
+        "nrmse_f1_percent": 5.9220267530898045,
+        "mae_f1": 39.26976024319363,
+        "r2_stress": 0.9155003168612406,
+        "nrmse_stress_percent": 9.304777650319062,
+        "mae_stress": 0.1190667921152984,
+        "r2_grms": 0.9542232982891252,
+        "nrmse_grms_percent": 5.06824128251425,
+        "mae_grms": 0.02207063432476004,
+        "r2_transmissibility": 0.9542232982891248,
+        "nrmse_transmissibility_percent": 5.0682412825142675,
+        "mae_transmissibility": 0.0015652932145219845
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9194779918950896,
+          "std": 0.02277627322364678
+        },
+        "r2_stress": {
+          "mean": 0.8618015282122814,
+          "std": 0.12523070679661027
+        },
+        "r2_grms": {
+          "mean": 0.9206656312743198,
+          "std": 0.025327635753152482
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.107154794404977,
+          "std": 1.0399580390449235
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.7,
+        "peak_3sigma_stress_mpa": 0.675,
+        "payload_grms": 0.625
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.95,
+        "peak_3sigma_stress_mpa": 0.95,
+        "payload_grms": 0.825
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.9341116776040169,
+        "peak_3sigma_stress_mpa": 0.944327271995601,
+        "payload_grms": 0.9857993087060286
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 848.29658203125,
+        "peak_3sigma_stress_mpa": 1.7258779644966125,
+        "payload_grms": 15.405216121673584
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 25.5652258997691,
+        "peak_3sigma_stress_mpa": 0.05937528273387896,
+        "payload_grms": 0.004013764534906939
+      },
+      "x_star_member_f1_range_hz": [
+        782.097412109375,
+        870.5595703125
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.01283439066443004,
+          "peak_3sigma_stress_mpa": 0.0015073986713154408,
+          "payload_grms": 0.00019704028127587314
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.020924533633143394,
+          "peak_3sigma_stress_mpa": 0.0019152350044266964,
+          "payload_grms": 0.0002678060209815314
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.023586388579519446,
+          "peak_3sigma_stress_mpa": 0.004790367265145923,
+          "payload_grms": 0.0007347961487653709
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.01283439066443004,
+        "external_all": {
+          "n": 40,
+          "mean": 0.015608619918759234,
+          "median": -0.00598206501310472,
+          "mean_abs": 0.058243589184823155
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.030931779916669212,
+          "median": -0.01085303909165164,
+          "mean_abs": 0.03870473482488331
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.03468581301407375,
+          "median": -0.0018002394752430484,
+          "mean_abs": 0.10270948131757969
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.95,
+          "peak_3sigma_stress_mpa": 0.95,
+          "payload_grms": 0.825
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 2.856323935024361,
+            "min": 1.8754460514340463,
+            "max": 4.233513678256267
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 2.090553263281202,
+            "min": 1.5725823933002379,
+            "max": 2.433582799262439
+          },
+          "payload_grms": {
+            "mean": 3.524510320762419,
+            "min": 3.2275259417774076,
+            "max": 4.399387581660754
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9650000000000001,
+            "std": 0.024152294576982397
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9525,
+            "std": 0.029930474993446587
+          },
+          "payload_grms": {
+            "mean": 0.9875,
+            "std": 0.013176156917368259
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.95,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.975
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0_mono0",
+        "x": {
+          "theta_deg": 45.352787017822266,
+          "thickness_t": 0.5410235524177551,
+          "length_l": 9.760568618774414,
+          "height_h": 10.371611595153809
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.17506342183127566,
+        "surrogate": {
+          "first_natural_freq_hz": 924.8328247070312,
+          "peak_3sigma_stress_mpa": 1.7095918655395508,
+          "payload_grms": 15.39801025390625
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 9.550475972226945,
+          "peak_3sigma_stress_mpa": 0.018733453071528024,
+          "payload_grms": 0.010032109621558857
+        },
+        "regime_feature": -0.360291214465283,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 861.4434924600279,
+          "peak_3sigma_stress_mpa": 1.7453802532788714,
+          "payload_grms": 15.437918629652323,
+          "m_structural_kg": 0.17506342183127563,
+          "transmissibility_ratio": 1.094887846074633
+        },
+        "bias": {
+          "first_natural_freq_hz": 0.07358501492185199,
+          "peak_3sigma_stress_mpa": -0.020504636552458155,
+          "payload_grms": -0.0025850878414023226
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 260.3,
+        "std": 160.45078857878994
+      }
+    },
+    "resnet_ga0_mono0.1": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.8896632977062524,
+          "std": 0.05108747673622666
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.842362965756594,
+          "std": 2.3776931251190097
+        },
+        "r2_f1": {
+          "mean": 0.887106119957639,
+          "std": 0.07328589426421706
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.982965612638412,
+          "std": 3.0058316386021433
+        },
+        "r2_stress": {
+          "mean": 0.9196470983563956,
+          "std": 0.08279592769333344
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.70128219530313,
+          "std": 5.394361539426348
+        },
+        "r2_grms": {
+          "mean": 0.8759500057975279,
+          "std": 0.07345837135125426
+        },
+        "nrmse_grms_percent": {
+          "mean": 7.342602438308629,
+          "std": 2.7019832096880836
+        },
+        "r2_transmissibility": {
+          "mean": 0.875949966713447,
+          "std": 0.07345847171328437
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 7.342601616776202,
+          "std": 2.7019897579716927
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9460555798376533,
+        "nrmse_mean_percent": 6.114729056365379,
+        "mae_mean": 12.366033911110685,
+        "r2_f1": 0.9457006943198152,
+        "nrmse_f1_percent": 5.8922374954652685,
+        "mae_f1": 49.329564394400386,
+        "r2_stress": 0.9349678564951491,
+        "nrmse_stress_percent": 8.162862739660428,
+        "mae_stress": 0.10952758349959471,
+        "r2_grms": 0.9517768842678247,
+        "nrmse_grms_percent": 5.201907995167899,
+        "mae_grms": 0.023385145579665378,
+        "r2_transmissibility": 0.9517768842678243,
+        "nrmse_transmissibility_percent": 5.201907995167923,
+        "mae_transmissibility": 0.001658520963096849
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9270312656424924,
+          "std": 0.01866234163527506
+        },
+        "r2_stress": {
+          "mean": 0.906659940971462,
+          "std": 0.03907157123423055
+        },
+        "r2_grms": {
+          "mean": 0.9207419638844769,
+          "std": 0.020604250857020102
+        },
+        "nrmse_f1_percent": {
+          "mean": 6.772415361835435,
+          "std": 0.9368440307202639
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.525,
+        "peak_3sigma_stress_mpa": 0.7,
+        "payload_grms": 0.575
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.8,
+        "peak_3sigma_stress_mpa": 0.975,
+        "payload_grms": 0.9
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.7335314795089879,
+        "peak_3sigma_stress_mpa": 1.0740802126730453,
+        "payload_grms": 0.9282515341491979
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 765.8192565917968,
+        "peak_3sigma_stress_mpa": 1.7632922649383544,
+        "payload_grms": 15.409744834899902
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 38.83059825470238,
+        "peak_3sigma_stress_mpa": 0.10128130237211219,
+        "payload_grms": 0.012910965567958567
+      },
+      "x_star_member_f1_range_hz": [
+        672.0068359375,
+        809.87109375
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.10881353398344262,
+          "peak_3sigma_stress_mpa": 0.023218492664826895,
+          "payload_grms": 0.0004910709219023701
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.11611709668221715,
+          "peak_3sigma_stress_mpa": 0.023635170243618164,
+          "payload_grms": 0.0005618574648047492
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.11852014747762152,
+          "peak_3sigma_stress_mpa": 0.026572630817477405,
+          "payload_grms": 0.0010289848749449604
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.10881353398344262,
+        "external_all": {
+          "n": 40,
+          "mean": 0.02228415067608451,
+          "median": -0.0049664172839379295,
+          "mean_abs": 0.07705313554214342
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.03644871587831951,
+          "median": -0.017136481384477042,
+          "mean_abs": 0.04854631738687952
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.004977592252527652,
+          "median": -0.02184047091191743,
+          "mean_abs": 0.12294496367272804
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.8,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.9
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 4.3203480316059055,
+            "min": 3.006857556465943,
+            "max": 5.029373494189243
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 1.807914160108363,
+            "min": 1.7525096557875193,
+            "max": 1.8420117688423758
+          },
+          "payload_grms": {
+            "mean": 3.8025128193967164,
+            "min": 2.5270127854276105,
+            "max": 4.609689099974889
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9775,
+            "std": 0.021889875894272822
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.975,
+            "std": 0.0
+          },
+          "payload_grms": {
+            "mean": 0.975,
+            "std": 0.026352313834736494
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.95,
+          "peak_3sigma_stress_mpa": 0.95,
+          "payload_grms": 0.9
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0_mono0.1",
+        "x": {
+          "theta_deg": 46.98539352416992,
+          "thickness_t": 0.5109748244285583,
+          "length_l": 9.960206985473633,
+          "height_h": 13.059691429138184
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.1621439875188196,
+        "surrogate": {
+          "first_natural_freq_hz": 773.63525390625,
+          "peak_3sigma_stress_mpa": 1.7527523040771484,
+          "payload_grms": 15.427886009216309
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 25.717829536578147,
+          "peak_3sigma_stress_mpa": 0.05353542304075213,
+          "payload_grms": 0.009119504034002558
+        },
+        "regime_feature": -0.15117288027983689,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 848.3000177623691,
+          "peak_3sigma_stress_mpa": 1.7391326887433758,
+          "payload_grms": 15.43839045783432,
+          "m_structural_kg": 0.16214398751881956,
+          "transmissibility_ratio": 1.094921309066264
+        },
+        "bias": {
+          "first_natural_freq_hz": -0.08801693067632899,
+          "peak_3sigma_stress_mpa": 0.007831268667380265,
+          "payload_grms": -0.0006804108658023944
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 189.3,
+        "std": 93.45712029232087
+      }
+    },
+    "resnet_ga0.0075_mono0": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.8962207700444151,
+          "std": 0.04235475085185296
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.718795352116453,
+          "std": 1.9287830015113352
+        },
+        "r2_f1": {
+          "mean": 0.8781865676270468,
+          "std": 0.07776160171973358
+        },
+        "nrmse_f1_percent": {
+          "mean": 8.326941753013127,
+          "std": 3.1637322222299202
+        },
+        "r2_stress": {
+          "mean": 0.92046690952976,
+          "std": 0.08792180773947465
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.739938324197187,
+          "std": 5.199366270062171
+        },
+        "r2_grms": {
+          "mean": 0.8931147833407576,
+          "std": 0.04550258691290995
+        },
+        "nrmse_grms_percent": {
+          "mean": 6.904151855815871,
+          "std": 1.9079514208103447
+        },
+        "r2_transmissibility": {
+          "mean": 0.8931148196800962,
+          "std": 0.04550266589833702
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 6.904149475439631,
+          "std": 1.9079616390749117
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.942117813526135,
+        "nrmse_mean_percent": 6.347966878941751,
+        "mae_mean": 10.185118710706913,
+        "r2_f1": 0.9423262946220989,
+        "nrmse_f1_percent": 6.072563047668286,
+        "mae_f1": 40.596857001000636,
+        "r2_stress": 0.9179661436328078,
+        "nrmse_stress_percent": 9.168008839289303,
+        "mae_stress": 0.11927493892488228,
+        "r2_grms": 0.954089407924817,
+        "nrmse_grms_percent": 5.0756478144046895,
+        "mae_grms": 0.02273079012715886,
+        "r2_transmissibility": 0.9540894079248162,
+        "nrmse_transmissibility_percent": 5.075647814404726,
+        "mae_transmissibility": 0.0016121127749758157
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.915389255404272,
+          "std": 0.025201742432412758
+        },
+        "r2_stress": {
+          "mean": 0.8739581149583764,
+          "std": 0.08978369608865437
+        },
+        "r2_grms": {
+          "mean": 0.9218098767649426,
+          "std": 0.023601396077585927
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.2790716518935,
+          "std": 1.1127673541299867
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.75,
+        "peak_3sigma_stress_mpa": 0.65,
+        "payload_grms": 0.575
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.95,
+        "peak_3sigma_stress_mpa": 0.975,
+        "payload_grms": 0.85
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.9420181713766487,
+        "peak_3sigma_stress_mpa": 0.9402659719075023,
+        "payload_grms": 0.9480203656732376
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 840.4570007324219,
+        "peak_3sigma_stress_mpa": 1.7635918855667114,
+        "payload_grms": 15.410205078125
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 43.82834758018858,
+        "peak_3sigma_stress_mpa": 0.1191386349842465,
+        "payload_grms": 0.010761158923084643
+      },
+      "x_star_member_f1_range_hz": [
+        727.4131469726562,
+        880.549072265625
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.02195733800822619,
+          "peak_3sigma_stress_mpa": 0.02339235911556492,
+          "payload_grms": 0.0005209526131371156
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.029972715458763677,
+          "peak_3sigma_stress_mpa": 0.023809107496684634,
+          "payload_grms": 0.0005917412702229896
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.032609970720666404,
+          "peak_3sigma_stress_mpa": 0.026747067207187447,
+          "payload_grms": 0.0010588826320687694
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.02195733800822619,
+        "external_all": {
+          "n": 40,
+          "mean": 0.012213062398131034,
+          "median": -0.005435111036920293,
+          "mean_abs": 0.05904818783139576
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.03121017182670418,
+          "median": -0.010143810846642676,
+          "mean_abs": 0.04120330687540341
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.03357824235820069,
+          "median": -0.004498734637459811,
+          "mean_abs": 0.10625463451285122
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.95,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.85
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 2.355506263378666,
+            "min": 1.405978896889377,
+            "max": 3.3555665049593437
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 2.0299523973341684,
+            "min": 1.4160285646670825,
+            "max": 2.364833959858127
+          },
+          "payload_grms": {
+            "mean": 2.3942931574990753,
+            "min": 1.6397673168278943,
+            "max": 2.9445008344183417
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9600000000000002,
+            "std": 0.03763863263545403
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9574999999999999,
+            "std": 0.05533985905294662
+          },
+          "payload_grms": {
+            "mean": 0.8899999999999999,
+            "std": 0.09944289260117531
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.9,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.975
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0.0075_mono0",
+        "x": {
+          "theta_deg": 45.10381317138672,
+          "thickness_t": 0.5282212495803833,
+          "length_l": 9.775411605834961,
+          "height_h": 13.178565979003906
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.1612421667234284,
+        "surrogate": {
+          "first_natural_freq_hz": 868.38037109375,
+          "peak_3sigma_stress_mpa": 1.7462706565856934,
+          "payload_grms": 15.423297882080078
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 28.699501233967958,
+          "peak_3sigma_stress_mpa": 0.06094717796927002,
+          "payload_grms": 0.008064007425498967
+        },
+        "regime_feature": -0.06863950145733466,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 877.2075369591248,
+          "peak_3sigma_stress_mpa": 1.7343688734170573,
+          "payload_grms": 15.425430411331758,
+          "m_structural_kg": 0.1612421667234284,
+          "transmissibility_ratio": 1.0940021568320397
+        },
+        "bias": {
+          "first_natural_freq_hz": -0.01006280212317201,
+          "peak_3sigma_stress_mpa": 0.006862313635269013,
+          "payload_grms": -0.00013824763360337222
+        },
+        "mass_bias": 0.0
+      },
+      "best_epoch": {
+        "mean": 222.5,
+        "std": 118.3941158447778
+      }
+    },
+    "resnet_ga0.0075_mono0.1": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.8862052109501224,
+          "std": 0.054102670289405394
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.965236869309078,
+          "std": 2.312638987858549
+        },
+        "r2_f1": {
+          "mean": 0.8631738163904188,
+          "std": 0.09470286860138558
+        },
+        "nrmse_f1_percent": {
+          "mean": 8.766363022211083,
+          "std": 3.3518199370151422
+        },
+        "r2_stress": {
+          "mean": 0.9332790634043153,
+          "std": 0.054157257873889454
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.24240889749992,
+          "std": 3.951092908435956
+        },
+        "r2_grms": {
+          "mean": 0.8741839090931387,
+          "std": 0.0637102413122745
+        },
+        "nrmse_grms_percent": {
+          "mean": 7.426091535203236,
+          "std": 2.408622808491543
+        },
+        "r2_transmissibility": {
+          "mean": 0.874184054912617,
+          "std": 0.06371033919960467
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 7.426084022322075,
+          "std": 2.4086351724448045
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.948734194837926,
+        "nrmse_mean_percent": 5.951620918055577,
+        "mae_mean": 12.139195591478007,
+        "r2_f1": 0.9476563037425437,
+        "nrmse_f1_percent": 5.785158988871853,
+        "mae_f1": 48.4153668358541,
+        "r2_stress": 0.9418193019034925,
+        "nrmse_stress_percent": 7.720899924550049,
+        "mae_stress": 0.11617565739224525,
+        "r2_grms": 0.9527305868528335,
+        "nrmse_grms_percent": 5.150212379400218,
+        "mae_grms": 0.02356835791960581,
+        "r2_transmissibility": 0.952730586852834,
+        "nrmse_transmissibility_percent": 5.150212379400186,
+        "mae_transmissibility": 0.0016715147460713287
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9221758694443434,
+          "std": 0.02147542305170682
+        },
+        "r2_stress": {
+          "mean": 0.8958376408722316,
+          "std": 0.08622141761490025
+        },
+        "r2_grms": {
+          "mean": 0.915822814893502,
+          "std": 0.02442102479946501
+        },
+        "nrmse_f1_percent": {
+          "mean": 6.993110457125806,
+          "std": 0.9754881727478518
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.475,
+        "peak_3sigma_stress_mpa": 0.775,
+        "payload_grms": 0.6
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.675,
+        "peak_3sigma_stress_mpa": 0.925,
+        "payload_grms": 0.9
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.8023383172012055,
+        "peak_3sigma_stress_mpa": 1.051047394262118,
+        "payload_grms": 1.0227045900912508
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 770.466162109375,
+        "peak_3sigma_stress_mpa": 1.8150065302848817,
+        "payload_grms": 15.40067653656006
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 47.044293120374626,
+        "peak_3sigma_stress_mpa": 0.1815762925209891,
+        "payload_grms": 0.018933823682450376
+      },
+      "x_star_member_f1_range_hz": [
+        697.239501953125,
+        848.7693481445312
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.10340591427359935,
+          "peak_3sigma_stress_mpa": 0.0532276940260048,
+          "payload_grms": -9.769622607269657e-05
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.11075379417321574,
+          "peak_3sigma_stress_mpa": 0.053656592026391614,
+          "payload_grms": -2.69513395051435e-05
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.11317142641183142,
+          "peak_3sigma_stress_mpa": 0.05668020315996336,
+          "payload_grms": 0.0004399011763547289
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.10340591427359935,
+        "external_all": {
+          "n": 40,
+          "mean": 0.016930405432055682,
+          "median": -0.002174079790233985,
+          "mean_abs": 0.0730348375449845
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.04466638791681615,
+          "median": -0.02343187603552821,
+          "mean_abs": 0.053444280977629946
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": -0.008421839130374021,
+          "median": -0.02425937417446755,
+          "mean_abs": 0.1171578520705668
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.675,
+          "peak_3sigma_stress_mpa": 0.925,
+          "payload_grms": 0.9
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 5.256533577593044,
+            "min": 3.6295306929631392,
+            "max": 9.001543133111717
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 1.672404097775966,
+            "min": 1.5032529076071972,
+            "max": 2.2383608912501622
+          },
+          "payload_grms": {
+            "mean": 2.4202084370990877,
+            "min": 1.855023236788474,
+            "max": 2.860484849406872
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.8800000000000001,
+            "std": 0.03496029493900506
+          },
+          "payload_grms": {
+            "mean": 0.95,
+            "std": 0.06454972243679027
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.975,
+          "peak_3sigma_stress_mpa": 0.925,
+          "payload_grms": 0.875
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0.0075_mono0.1",
+        "x": {
+          "theta_deg": 45.303531646728516,
+          "thickness_t": 0.5017643570899963,
+          "length_l": 8.856128692626953,
+          "height_h": 11.99220085144043
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.16256358682098762,
+        "surrogate": {
+          "first_natural_freq_hz": 809.2606811523438,
+          "peak_3sigma_stress_mpa": 1.7303780317306519,
+          "payload_grms": 15.410067558288574
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 33.6023893154203,
+          "peak_3sigma_stress_mpa": 0.06667465390621,
+          "payload_grms": 0.012953341048433514
+        },
+        "regime_feature": -0.06757244802509343,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 877.8026199348521,
+          "peak_3sigma_stress_mpa": 1.7328562230958853,
+          "payload_grms": 15.421876916323741,
+          "m_structural_kg": 0.1625635868209876,
+          "transmissibility_ratio": 1.0937501359094852
+        },
+        "bias": {
+          "first_natural_freq_hz": -0.07808354318604716,
+          "peak_3sigma_stress_mpa": -0.001430119436456101,
+          "payload_grms": -0.0007657536173607538
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 248.4,
+        "std": 147.31613775973236
+      }
+    },
+    "resnet_ga0.15_mono0": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.9075119981272911,
+          "std": 0.04971097601330785
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.250010897187238,
+          "std": 2.462478517878772
+        },
+        "r2_f1": {
+          "mean": 0.9151080202843602,
+          "std": 0.06455591859806867
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.0257584838018285,
+          "std": 3.2723657140707716
+        },
+        "r2_stress": {
+          "mean": 0.9424872981164919,
+          "std": 0.04734063100110971
+        },
+        "nrmse_stress_percent": {
+          "mean": 7.863483307185055,
+          "std": 3.7627051789512245
+        },
+        "r2_grms": {
+          "mean": 0.8862263511084558,
+          "std": 0.0701731624995442
+        },
+        "nrmse_grms_percent": {
+          "mean": 7.055402540635621,
+          "std": 2.590439467946255
+        },
+        "r2_transmissibility": {
+          "mean": 0.8862263229998565,
+          "std": 0.07017341843091912
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 7.055399257126451,
+          "std": 2.5904535297730598
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9482026949468454,
+        "nrmse_mean_percent": 6.0009802547062705,
+        "mae_mean": 10.449425555905547,
+        "r2_f1": 0.9460739387762599,
+        "nrmse_f1_percent": 5.871951441062153,
+        "mae_f1": 41.6681824691969,
+        "r2_stress": 0.9312310209699568,
+        "nrmse_stress_percent": 8.394111770642526,
+        "mae_stress": 0.10682322007682785,
+        "r2_grms": 0.9577529100205826,
+        "nrmse_grms_percent": 4.868928903560193,
+        "mae_grms": 0.021193452603531428,
+        "r2_transmissibility": 0.9577529100205822,
+        "nrmse_transmissibility_percent": 4.868928903560211,
+        "mae_transmissibility": 0.0015030817449313116
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9208804749926592,
+          "std": 0.02150575617240387
+        },
+        "r2_stress": {
+          "mean": 0.8824743219684736,
+          "std": 0.0979543980310237
+        },
+        "r2_grms": {
+          "mean": 0.9269450717017834,
+          "std": 0.015854797342334595
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.055724996291973,
+          "std": 0.9457631049320625
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.575,
+        "peak_3sigma_stress_mpa": 0.7,
+        "payload_grms": 0.625
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.75,
+        "peak_3sigma_stress_mpa": 0.925,
+        "payload_grms": 0.925
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.8602130056839917,
+        "peak_3sigma_stress_mpa": 0.9858800204816113,
+        "payload_grms": 1.0205925886537959
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 835.562451171875,
+        "peak_3sigma_stress_mpa": 1.7370976448059081,
+        "payload_grms": 15.404428195953368
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 26.138686657992398,
+        "peak_3sigma_stress_mpa": 0.0790342709788509,
+        "payload_grms": 0.010506408632722317
+      },
+      "x_star_member_f1_range_hz": [
+        767.8589477539062,
+        858.178466796875
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.02765314193070678,
+          "peak_3sigma_stress_mpa": 0.008018051841259588,
+          "payload_grms": 0.00014588351936506427
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.03562184041712835,
+          "peak_3sigma_stress_mpa": 0.008428539458743112,
+          "payload_grms": 0.00021664563963774697
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.038243737157926505,
+          "peak_3sigma_stress_mpa": 0.011322362533920938,
+          "payload_grms": 0.0006836118824251614
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.02765314193070678,
+        "external_all": {
+          "n": 40,
+          "mean": 0.03813315814108526,
+          "median": 0.022066625965335374,
+          "mean_abs": 0.06696833779345614
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.020961122366901824,
+          "median": -0.0009054220352600617,
+          "mean_abs": 0.03583717600070156
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.05576666556647929,
+          "median": 0.008956386132640048,
+          "mean_abs": 0.12836125021072955
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.75,
+          "peak_3sigma_stress_mpa": 0.925,
+          "payload_grms": 0.925
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 4.169003459431453,
+            "min": 2.4832344391590473,
+            "max": 5.591817044085512
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 2.036287814581905,
+            "min": 1.518003531722845,
+            "max": 2.6799342853836126
+          },
+          "payload_grms": {
+            "mean": 2.4618847324528614,
+            "min": 1.948128387505446,
+            "max": 3.3199276760680223
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9700000000000001,
+            "std": 0.038729833462074155
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9275000000000002,
+            "std": 0.00790569415042092
+          },
+          "payload_grms": {
+            "mean": 0.9800000000000001,
+            "std": 0.030731814857642953
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.925,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.925
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0.15_mono0",
+        "x": {
+          "theta_deg": 45.333309173583984,
+          "thickness_t": 0.5230306386947632,
+          "length_l": 9.28839111328125,
+          "height_h": 9.186417579650879
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.18368961443794665,
+        "surrogate": {
+          "first_natural_freq_hz": 952.0858154296875,
+          "peak_3sigma_stress_mpa": 1.7166668176651,
+          "payload_grms": 15.379647254943848
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 23.991075160293374,
+          "peak_3sigma_stress_mpa": 0.0264079700059085,
+          "payload_grms": 0.014005125680830992
+        },
+        "regime_feature": -0.4333951514901204,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 920.171163346075,
+          "peak_3sigma_stress_mpa": 1.7348896701313057,
+          "payload_grms": 15.400944297141194,
+          "m_structural_kg": 0.1836896144379466,
+          "transmissibility_ratio": 1.0922655529887373
+        },
+        "bias": {
+          "first_natural_freq_hz": 0.03468338647731506,
+          "peak_3sigma_stress_mpa": -0.0105037529359584,
+          "payload_grms": -0.0013828400250301964
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 278.8,
+        "std": 83.11945887964168
+      }
+    },
+    "resnet_ga0.15_mono0.1": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.9043895944385076,
+          "std": 0.0415231561599667
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.531145471861789,
+          "std": 2.187248054551713
+        },
+        "r2_f1": {
+          "mean": 0.8936649093592877,
+          "std": 0.06127871668314053
+        },
+        "nrmse_f1_percent": {
+          "mean": 8.00916999942132,
+          "std": 2.8613851051940595
+        },
+        "r2_stress": {
+          "mean": 0.9300105845985366,
+          "std": 0.05347253955884138
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.627226776184168,
+          "std": 3.6828642651034555
+        },
+        "r2_grms": {
+          "mean": 0.8969414286989459,
+          "std": 0.04522154273100498
+        },
+        "nrmse_grms_percent": {
+          "mean": 6.74409426264836,
+          "std": 2.0408195158414357
+        },
+        "r2_transmissibility": {
+          "mean": 0.8969414550972605,
+          "std": 0.045221665802636514
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 6.74409084919331,
+          "std": 2.0408281810046542
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9366519451901036,
+        "nrmse_mean_percent": 6.640657369978191,
+        "mae_mean": 13.619426290876834,
+        "r2_f1": 0.936629975615651,
+        "nrmse_f1_percent": 6.3653903640925495,
+        "mae_f1": 54.32930892920801,
+        "r2_stress": 0.9108539593062039,
+        "nrmse_stress_percent": 9.557173913544666,
+        "mae_stress": 0.12293279860827067,
+        "r2_grms": 0.9495619229192801,
+        "nrmse_grms_percent": 5.320032601137752,
+        "mae_grms": 0.023777115446619222,
+        "r2_transmissibility": 0.9495619229192792,
+        "nrmse_transmissibility_percent": 5.320032601137798,
+        "mae_transmissibility": 0.0016863202444410863
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9138487132763944,
+          "std": 0.024923222551238206
+        },
+        "r2_stress": {
+          "mean": 0.8595097094343529,
+          "std": 0.09351089996933906
+        },
+        "r2_grms": {
+          "mean": 0.9191023983923221,
+          "std": 0.028503028012475076
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.3505025285302965,
+          "std": 1.0824000234206121
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.35,
+        "peak_3sigma_stress_mpa": 0.65,
+        "payload_grms": 0.5
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.675,
+        "peak_3sigma_stress_mpa": 0.875,
+        "payload_grms": 0.95
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.6418026831936614,
+        "peak_3sigma_stress_mpa": 0.8706500248450699,
+        "payload_grms": 0.846191234778218
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 770.4347290039062,
+        "peak_3sigma_stress_mpa": 1.750596296787262,
+        "payload_grms": 15.408602333068847
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 28.094893719310704,
+        "peak_3sigma_stress_mpa": 0.07582383319484187,
+        "payload_grms": 0.006108151913122336
+      },
+      "x_star_member_f1_range_hz": [
+        716.7886962890625,
+        808.5762939453125
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.1034424930850324,
+          "peak_3sigma_stress_mpa": 0.015851166412229833,
+          "payload_grms": 0.00041689299795044654
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.11079007320940193,
+          "peak_3sigma_stress_mpa": 0.016264843850105848,
+          "payload_grms": 0.0004876742926314126
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.11320760681462805,
+          "peak_3sigma_stress_mpa": 0.019181154268297584,
+          "payload_grms": 0.0009547670692373611
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.1034424930850324,
+        "external_all": {
+          "n": 40,
+          "mean": 0.051932419770698415,
+          "median": 0.03035122000143553,
+          "mean_abs": 0.09255386973269505
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.02942614897437943,
+          "median": -0.007425400557520778,
+          "mean_abs": 0.046445744292046995
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.040925971150501214,
+          "median": -0.008036458583010164,
+          "mean_abs": 0.14319980199460086
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.675,
+          "peak_3sigma_stress_mpa": 0.875,
+          "payload_grms": 0.95
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 7.068262567906652,
+            "min": 4.955030612984541,
+            "max": 7.971235849766096
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 1.9825239408379118,
+            "min": 1.2719013269956925,
+            "max": 2.7132972153214965
+          },
+          "payload_grms": {
+            "mean": 2.4385753287608782,
+            "min": 2.315997437515536,
+            "max": 2.6042220911101643
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9875,
+            "std": 0.024295632895188744
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.8699999999999999,
+            "std": 0.09486832980505139
+          },
+          "payload_grms": {
+            "mean": 0.975,
+            "std": 0.0
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.9,
+          "peak_3sigma_stress_mpa": 0.95,
+          "payload_grms": 0.975
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0.15_mono0.1",
+        "x": {
+          "theta_deg": 45.40764236450195,
+          "thickness_t": 0.5205040574073792,
+          "length_l": 9.090364456176758,
+          "height_h": 10.228608131408691
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.17176054417989414,
+        "surrogate": {
+          "first_natural_freq_hz": 831.515625,
+          "peak_3sigma_stress_mpa": 1.7280477285385132,
+          "payload_grms": 15.409006118774414
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 20.924100137501394,
+          "peak_3sigma_stress_mpa": 0.0284646677285613,
+          "payload_grms": 0.01021414566196469
+        },
+        "regime_feature": -0.2990250860313264,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 862.8749362526338,
+          "peak_3sigma_stress_mpa": 1.743630472308836,
+          "payload_grms": 15.440960378014717,
+          "m_structural_kg": 0.1717605441798941,
+          "transmissibility_ratio": 1.0951035729088452
+        },
+        "bias": {
+          "first_natural_freq_hz": -0.036342823200803176,
+          "peak_3sigma_stress_mpa": -0.008936953108928503,
+          "payload_grms": -0.002069447654680867
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 237.5,
+        "std": 127.46001551684965
+      }
+    },
+    "resnet_ga0_mono0_regime": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.9126743763832972,
+          "std": 0.039044079745956924
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.132203084363593,
+          "std": 1.9773324904273435
+        },
+        "r2_f1": {
+          "mean": 0.9064970679716635,
+          "std": 0.06401963224968364
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.3574830266083895,
+          "std": 3.192075910544892
+        },
+        "r2_stress": {
+          "mean": 0.9325970094460947,
+          "std": 0.057006166260468394
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.27153051632139,
+          "std": 4.168209955461125
+        },
+        "r2_grms": {
+          "mean": 0.9058017383571038,
+          "std": 0.04318080585739489
+        },
+        "nrmse_grms_percent": {
+          "mean": 6.449899883090209,
+          "std": 1.909530146499645
+        },
+        "r2_transmissibility": {
+          "mean": 0.9058016897583265,
+          "std": 0.04318100486847687
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 6.44989891143438,
+          "std": 1.9095417606649847
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9429584217159656,
+        "nrmse_mean_percent": 6.25284014434389,
+        "mae_mean": 8.766477883027775,
+        "r2_f1": 0.9551029530104641,
+        "nrmse_f1_percent": 5.357867802185147,
+        "mae_f1": 34.92166306456802,
+        "r2_stress": 0.9369166006876326,
+        "nrmse_stress_percent": 8.039628909608972,
+        "mae_stress": 0.11722435101083888,
+        "r2_grms": 0.939907066582883,
+        "nrmse_grms_percent": 5.806931932790714,
+        "mae_grms": 0.02523443994069825,
+        "r2_transmissibility": 0.9399070665828827,
+        "nrmse_transmissibility_percent": 5.806931932790726,
+        "mae_transmissibility": 0.0017896765915388746
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9235171607661856,
+          "std": 0.019368794409081007
+        },
+        "r2_stress": {
+          "mean": 0.8887512792921701,
+          "std": 0.08374702276030566
+        },
+        "r2_grms": {
+          "mean": 0.905219155637585,
+          "std": 0.023166244907556595
+        },
+        "nrmse_f1_percent": {
+          "mean": 6.938941056026553,
+          "std": 0.9149993039882862
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.825,
+        "peak_3sigma_stress_mpa": 0.825,
+        "payload_grms": 0.575
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.95,
+        "peak_3sigma_stress_mpa": 0.925,
+        "payload_grms": 0.925
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 1.1867211515909324,
+        "peak_3sigma_stress_mpa": 1.039736326079346,
+        "payload_grms": 0.9491237562858168
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 840.8584167480469,
+        "peak_3sigma_stress_mpa": 1.7530319690704346,
+        "payload_grms": 15.411956977844238
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 61.94461004545363,
+        "peak_3sigma_stress_mpa": 0.12357282119278387,
+        "payload_grms": 0.018531845418787118
+      },
+      "x_star_member_f1_range_hz": [
+        707.4437866210938,
+        919.2490234375
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.02149020882952235,
+          "peak_3sigma_stress_mpa": 0.01726455939975069,
+          "payload_grms": 0.0006346962244057064
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.029509414555482727,
+          "peak_3sigma_stress_mpa": 0.017678812403033373,
+          "payload_grms": 0.0007054929290566392
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.032147929413650966,
+          "peak_3sigma_stress_mpa": 0.02059918039661679,
+          "payload_grms": 0.0011726873975819174
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.02149020882952235,
+        "external_all": {
+          "n": 40,
+          "mean": 0.007162046186369525,
+          "median": -0.002681460469252439,
+          "mean_abs": 0.049790483670020216
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.029491818119635933,
+          "median": -0.004736467265854305,
+          "mean_abs": 0.04095698590170927
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.00958140240717753,
+          "median": 0.002868603456111285,
+          "mean_abs": 0.10018069143130168
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.95,
+          "peak_3sigma_stress_mpa": 0.925,
+          "payload_grms": 0.925
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 1.780687473034058,
+            "min": 1.2906233712879012,
+            "max": 2.2856969403293554
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 1.78672878104646,
+            "min": 1.3230472242484155,
+            "max": 2.905569957424967
+          },
+          "payload_grms": {
+            "mean": 2.4724208864364745,
+            "min": 1.4710958316559908,
+            "max": 2.8572092029087512
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.925,
+            "std": 0.037267799624996475
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9125,
+            "std": 0.03173238794109962
+          },
+          "payload_grms": {
+            "mean": 0.95,
+            "std": 0.07359800721939871
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.925,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.975
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0_mono0_regime",
+        "x": {
+          "theta_deg": 45.83226776123047,
+          "thickness_t": 0.5044362545013428,
+          "length_l": 9.752148628234863,
+          "height_h": 12.897396087646484
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.16106786765432096,
+        "surrogate": {
+          "first_natural_freq_hz": 872.4908447265625,
+          "peak_3sigma_stress_mpa": 1.6908292770385742,
+          "payload_grms": 15.424880981445312
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 22.555516551670433,
+          "peak_3sigma_stress_mpa": 0.049380856965931384,
+          "payload_grms": 0.00828836541990823
+        },
+        "regime_feature": -0.1120878359666202,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 861.822585446392,
+          "peak_3sigma_stress_mpa": 1.7375156378328893,
+          "payload_grms": 15.433968410570293,
+          "m_structural_kg": 0.16106786765432093,
+          "transmissibility_ratio": 1.0946076886929286
+        },
+        "bias": {
+          "first_natural_freq_hz": 0.012378718613697881,
+          "peak_3sigma_stress_mpa": -0.026869606107571165,
+          "payload_grms": -0.0005887940731273966
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 247.9,
+        "std": 153.9649671552302
+      }
+    },
+    "resnet_ga0.0075_mono0.1_regime": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.9037443117824827,
+          "std": 0.05180759849252221
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.390753832325108,
+          "std": 2.3959422516815403
+        },
+        "r2_f1": {
+          "mean": 0.8935715972266742,
+          "std": 0.06533332736970847
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.870842021859505,
+          "std": 2.9421360300322528
+        },
+        "r2_stress": {
+          "mean": 0.9320024874098234,
+          "std": 0.06853161777085537
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.205954432013847,
+          "std": 4.346253873159821
+        },
+        "r2_grms": {
+          "mean": 0.8947015765299982,
+          "std": 0.057494288872386286
+        },
+        "nrmse_grms_percent": {
+          "mean": 6.743111253347992,
+          "std": 2.237293445509607
+        },
+        "r2_transmissibility": {
+          "mean": 0.8947015859634357,
+          "std": 0.05749446571295963
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 6.743107622079089,
+          "std": 2.2373048811041953
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9395052059523048,
+        "nrmse_mean_percent": 6.459501628346819,
+        "mae_mean": 12.230504689598375,
+        "r2_f1": 0.9465387206642023,
+        "nrmse_f1_percent": 5.846591877420368,
+        "mae_f1": 48.784190252323846,
+        "r2_stress": 0.9308656892816818,
+        "nrmse_stress_percent": 8.416378881591628,
+        "mae_stress": 0.11184472299766623,
+        "r2_grms": 0.940308206931668,
+        "nrmse_grms_percent": 5.787517877187623,
+        "mae_grms": 0.024263002736090257,
+        "r2_transmissibility": 0.9403082069316671,
+        "nrmse_transmissibility_percent": 5.787517877187661,
+        "mae_transmissibility": 0.0017207803358929186
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9217816141641896,
+          "std": 0.01976570533704025
+        },
+        "r2_stress": {
+          "mean": 0.8978292518776121,
+          "std": 0.04994128600806217
+        },
+        "r2_grms": {
+          "mean": 0.9084210800039806,
+          "std": 0.039359928946017544
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.020640166408893,
+          "std": 0.8961076794418453
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.35,
+        "peak_3sigma_stress_mpa": 0.725,
+        "payload_grms": 0.5
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.65,
+        "peak_3sigma_stress_mpa": 0.9,
+        "payload_grms": 0.825
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.7049551184005902,
+        "peak_3sigma_stress_mpa": 0.8891133065278192,
+        "payload_grms": 0.8327117390118176
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 776.6050231933593,
+        "peak_3sigma_stress_mpa": 1.7474202036857605,
+        "payload_grms": 15.405745601654052
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 30.043619665262955,
+        "peak_3sigma_stress_mpa": 0.07358614156873787,
+        "payload_grms": 0.008328855142715547
+      },
+      "x_star_member_f1_range_hz": [
+        704.3818359375,
+        809.2123413085938
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.09626210081146447,
+          "peak_3sigma_stress_mpa": 0.014008115625640638,
+          "payload_grms": 0.00023141722900388295
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.10366852658393533,
+          "peak_3sigma_stress_mpa": 0.01442104253179255,
+          "payload_grms": 0.00030218540094040236
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.1061054218469315,
+          "peak_3sigma_stress_mpa": 0.017332061910914964,
+          "payload_grms": 0.0007691915792569226
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.09626210081146447,
+        "external_all": {
+          "n": 40,
+          "mean": 0.026708448885156333,
+          "median": 0.004472641722067405,
+          "mean_abs": 0.0776187571045979
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.03705430167795868,
+          "median": -0.02153709964911582,
+          "mean_abs": 0.04899785321883056
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.0075571370480708834,
+          "median": -0.026816262073185826,
+          "mean_abs": 0.1230215890524831
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.65,
+          "peak_3sigma_stress_mpa": 0.9,
+          "payload_grms": 0.825
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 5.020287837101003,
+            "min": 4.5443428218451745,
+            "max": 5.577099477310809
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 2.142799655553171,
+            "min": 1.1795294200300335,
+            "max": 2.4912446931643735
+          },
+          "payload_grms": {
+            "mean": 3.204770215969409,
+            "min": 2.4262630493147066,
+            "max": 3.696739356205486
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9199999999999999,
+            "std": 0.046844897741850626
+          },
+          "payload_grms": {
+            "mean": 0.9925,
+            "std": 0.016873713942763838
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.975,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.925
+        }
+      },
+      "own_optimum": {
+        "variant": "resnet_ga0.0075_mono0.1_regime",
+        "x": {
+          "theta_deg": 45.0462532043457,
+          "thickness_t": 0.5572600960731506,
+          "length_l": 9.413625717163086,
+          "height_h": 11.708680152893066
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.1665834454388635,
+        "surrogate": {
+          "first_natural_freq_hz": 817.057373046875,
+          "peak_3sigma_stress_mpa": 1.7283170223236084,
+          "payload_grms": 15.41244888305664
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 17.878458792935085,
+          "peak_3sigma_stress_mpa": 0.026211365186595243,
+          "payload_grms": 0.0074071068861771856
+        },
+        "regime_feature": -0.1715534282545801,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 878.8735720938689,
+          "peak_3sigma_stress_mpa": 1.7373811734722566,
+          "payload_grms": 15.432335679193239,
+          "m_structural_kg": 0.16658344543886347,
+          "transmissibility_ratio": 1.0944918921413644
+        },
+        "bias": {
+          "first_natural_freq_hz": -0.07033571267789995,
+          "peak_3sigma_stress_mpa": -0.005217134436039106,
+          "payload_grms": -0.001288644606364464
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "best_epoch": {
+        "mean": 272.9,
+        "std": 171.71258285609449
+      }
+    },
+    "mlp_ga0_mono0": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.8960653333936129,
+          "std": 0.04894416307219073
+        },
+        "nrmse_mean_percent": {
+          "mean": 7.71617480666765,
+          "std": 2.391652141761525
+        },
+        "r2_f1": {
+          "mean": 0.9094844600399579,
+          "std": 0.06113590822529639
+        },
+        "nrmse_f1_percent": {
+          "mean": 7.326097240393276,
+          "std": 3.2413745787647823
+        },
+        "r2_stress": {
+          "mean": 0.9208334362263566,
+          "std": 0.0888560153252199
+        },
+        "nrmse_stress_percent": {
+          "mean": 8.79960232857158,
+          "std": 5.481062257757247
+        },
+        "r2_grms": {
+          "mean": 0.8769717922251878,
+          "std": 0.05665133563458543
+        },
+        "nrmse_grms_percent": {
+          "mean": 7.369499258698539,
+          "std": 2.118998767649158
+        },
+        "r2_transmissibility": {
+          "mean": 0.876971645082949,
+          "std": 0.056651541352347685
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 7.369500399007206,
+          "std": 2.1190093221421837
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.9389659196650615,
+        "nrmse_mean_percent": 6.515916906051594,
+        "mae_mean": 10.077248973067956,
+        "r2_f1": 0.9446062310913773,
+        "nrmse_f1_percent": 5.951323562377361,
+        "mae_f1": 40.15217036059845,
+        "r2_stress": 0.9177471390611973,
+        "nrmse_stress_percent": 9.180238531093543,
+        "mae_stress": 0.13064956818240425,
+        "r2_grms": 0.9467551542538366,
+        "nrmse_grms_percent": 5.466052765367698,
+        "mae_grms": 0.024442455975012933,
+        "r2_transmissibility": 0.9467551542538352,
+        "nrmse_transmissibility_percent": 5.4660527653677695,
+        "mae_transmissibility": 0.0017335075159583824
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.9223974044917338,
+          "std": 0.027052699194105714
+        },
+        "r2_stress": {
+          "mean": 0.874728499565175,
+          "std": 0.1015366122924508
+        },
+        "r2_grms": {
+          "mean": 0.920244152126419,
+          "std": 0.021044214294675585
+        },
+        "nrmse_f1_percent": {
+          "mean": 6.94587163195731,
+          "std": 1.2352386996903313
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.65,
+        "peak_3sigma_stress_mpa": 0.575,
+        "payload_grms": 0.4
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.9,
+        "peak_3sigma_stress_mpa": 0.875,
+        "payload_grms": 0.75
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.8736832658285947,
+        "peak_3sigma_stress_mpa": 0.8135639139166424,
+        "payload_grms": 0.7844584580397206
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 828.5317138671875,
+        "peak_3sigma_stress_mpa": 1.845092499256134,
+        "payload_grms": 15.412307929992675
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 40.9765380925505,
+        "peak_3sigma_stress_mpa": 0.13543323403378088,
+        "payload_grms": 0.012151276604817771
+      },
+      "x_star_member_f1_range_hz": [
+        764.5250854492188,
+        898.5850830078125
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.03583483477549121,
+          "peak_3sigma_stress_mpa": 0.0706862404242683,
+          "payload_grms": 0.0006574820975395745
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.04373648163023669,
+          "peak_3sigma_stress_mpa": 0.07112224793732969,
+          "payload_grms": 0.0007282804143318167
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.04633631674392524,
+          "peak_3sigma_stress_mpa": 0.07419597914993603,
+          "payload_grms": 0.0011954855215388083
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.03583483477549121,
+        "external_all": {
+          "n": 40,
+          "mean": -0.0015771200776005302,
+          "median": -0.005578613154151757,
+          "mean_abs": 0.05867913866624695
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.03843948517745989,
+          "median": -0.009234822486587524,
+          "mean_abs": 0.04355509823849989
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.01446637700427834,
+          "median": -0.0005459621481808119,
+          "mean_abs": 0.10365002945692625
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.9,
+          "peak_3sigma_stress_mpa": 0.875,
+          "payload_grms": 0.75
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 2.622383729123879,
+            "min": 1.8479486161205938,
+            "max": 3.1376997974941108
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 2.832734319317131,
+            "min": 1.8889860752146943,
+            "max": 3.958157063219112
+          },
+          "payload_grms": {
+            "mean": 3.6186602278149054,
+            "min": 2.427659815111944,
+            "max": 4.524407577178431
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.96,
+            "std": 0.037638632635454035
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9275,
+            "std": 0.05062114182829145
+          },
+          "payload_grms": {
+            "mean": 0.9549999999999998,
+            "std": 0.030731814857642953
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.975,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.975
+        }
+      },
+      "own_optimum": {
+        "variant": "mlp_ga0_mono0",
+        "x": {
+          "theta_deg": 45.996402740478516,
+          "thickness_t": 0.52314692735672,
+          "length_l": 9.679352760314941,
+          "height_h": 11.038626670837402
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.16973956727117917,
+        "surrogate": {
+          "first_natural_freq_hz": 877.5769653320312,
+          "peak_3sigma_stress_mpa": 1.756432294845581,
+          "payload_grms": 15.406167984008789
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 15.78998851378635,
+          "peak_3sigma_stress_mpa": 0.0348832318336211,
+          "payload_grms": 0.010547803855060135
+        },
+        "regime_feature": -0.2981621227505158,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 847.777262540971,
+          "peak_3sigma_stress_mpa": 1.7447588081255607,
+          "payload_grms": 15.444887459926834,
+          "m_structural_kg": 0.16973956727117917,
+          "transmissibility_ratio": 1.0953820893565132
+        },
+        "bias": {
+          "first_natural_freq_hz": 0.03515039162732925,
+          "peak_3sigma_stress_mpa": 0.006690601970688048,
+          "payload_grms": -0.002506944516009302
+        },
+        "mass_bias": 0.0
+      },
+      "best_epoch": {
+        "mean": 331.1,
+        "std": 97.17961606107414
+      }
+    },
+    "gp": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.7831420050846878,
+          "std": 0.04883362916274849
+        },
+        "nrmse_mean_percent": {
+          "mean": 11.65632434589941,
+          "std": 1.3507969751945033
+        },
+        "r2_f1": {
+          "mean": 0.8559748698732589,
+          "std": 0.047967689646028766
+        },
+        "nrmse_f1_percent": {
+          "mean": 9.330566243733774,
+          "std": 1.652187308589562
+        },
+        "r2_stress": {
+          "mean": 0.7936645869282543,
+          "std": 0.08098526371065749
+        },
+        "nrmse_stress_percent": {
+          "mean": 15.739253794259398,
+          "std": 2.697225789745022
+        },
+        "r2_grms": {
+          "mean": 0.741464392865441,
+          "std": 0.07891242108185625
+        },
+        "nrmse_grms_percent": {
+          "mean": 10.777736895341846,
+          "std": 1.6131756610975627
+        },
+        "r2_transmissibility": {
+          "mean": 0.741464170671797,
+          "std": 0.07891222696798612
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 10.777740450262629,
+          "std": 1.6131740929465916
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.841553065097328,
+        "nrmse_mean_percent": 10.467825669039492,
+        "mae_mean": 18.48656913148531,
+        "r2_f1": 0.8777332875938788,
+        "nrmse_f1_percent": 8.841729468578384,
+        "mae_f1": 73.60710990645873,
+        "r2_stress": 0.7970274900817315,
+        "nrmse_stress_percent": 14.421056236581684,
+        "mae_stress": 0.2928421914421999,
+        "r2_grms": 0.8457257413568519,
+        "nrmse_grms_percent": 9.30425848549892,
+        "mae_grms": 0.0432565851237237,
+        "r2_transmissibility": 0.8457257413568499,
+        "nrmse_transmissibility_percent": 9.304258485498975,
+        "mae_transmissibility": 0.0030678429165761634
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.8656030401461686,
+          "std": 0.015295129782220444
+        },
+        "r2_stress": {
+          "mean": 0.7706517486176181,
+          "std": 0.030860611140330136
+        },
+        "r2_grms": {
+          "mean": 0.7951904968826091,
+          "std": 0.02908580560736374
+        },
+        "nrmse_f1_percent": {
+          "mean": 9.256235303548975,
+          "std": 0.5315109895682644
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.775,
+        "peak_3sigma_stress_mpa": 0.8,
+        "payload_grms": 0.75
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.95,
+        "peak_3sigma_stress_mpa": 0.95,
+        "payload_grms": 0.975
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 1.4459420168216537,
+        "peak_3sigma_stress_mpa": 1.8708672511574578,
+        "payload_grms": 1.5661393254932963
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 764.6951246509547,
+        "peak_3sigma_stress_mpa": 1.9151285915282017,
+        "payload_grms": 15.425585009815487
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 93.84182504420679,
+        "peak_3sigma_stress_mpa": 0.450359636152193,
+        "payload_grms": 0.0369238380918054
+      },
+      "x_star_member_f1_range_hz": [
+        692.6278462810882,
+        833.2347665704898
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.11012169013526618,
+          "peak_3sigma_stress_mpa": 0.11132739004631653,
+          "payload_grms": 0.0015195080397572003
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.11741453206926367,
+          "peak_3sigma_stress_mpa": 0.11177994754938014,
+          "payload_grms": 0.0015903673464356949
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.1198140554707936,
+          "peak_3sigma_stress_mpa": 0.11497035156994184,
+          "payload_grms": 0.0020579749319429297
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.11012169013526618,
+        "external_all": {
+          "n": 40,
+          "mean": 0.018735315500219066,
+          "median": -0.018967001691455543,
+          "mean_abs": 0.11365818346257058
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.05574154458492133,
+          "median": -0.03890383303329875,
+          "mean_abs": 0.07726891361038495
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.07796062943062784,
+          "median": -0.006498890509816335,
+          "mean_abs": 0.20124543030921976
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.95,
+          "peak_3sigma_stress_mpa": 0.95,
+          "payload_grms": 0.975
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 2.065441512708679,
+            "min": 1.2819765822979305,
+            "max": 2.701493790611803
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 1.6180884697655533,
+            "min": 1.1480840930422191,
+            "max": 2.0792535530618026
+          },
+          "payload_grms": {
+            "mean": 0.8213628268754695,
+            "min": 0.5949039754959388,
+            "max": 1.0862654966341356
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9325000000000001,
+            "std": 0.02371708245126281
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9099999999999999,
+            "std": 0.04440970864824742
+          },
+          "payload_grms": {
+            "mean": 0.7100000000000001,
+            "std": 0.04887626099538394
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.9,
+          "peak_3sigma_stress_mpa": 0.975,
+          "payload_grms": 0.925
+        }
+      },
+      "own_optimum": {
+        "variant": "gp",
+        "x": {
+          "theta_deg": 47.348419189453125,
+          "thickness_t": 0.5038646459579468,
+          "length_l": 8.075435638427734,
+          "height_h": 9.63449764251709
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.1734021263323836,
+        "surrogate": {
+          "first_natural_freq_hz": 908.993408203125,
+          "peak_3sigma_stress_mpa": 1.644230842590332,
+          "payload_grms": 15.407320022583008
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 97.06744486519848,
+          "peak_3sigma_stress_mpa": 0.5081448946007254,
+          "payload_grms": 0.05268804427802352
+        },
+        "regime_feature": -0.27791257742745534,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 865.0592211731378,
+          "peak_3sigma_stress_mpa": 1.7378275444747435,
+          "payload_grms": 15.43058051289854,
+          "m_structural_kg": 0.17340212633238358,
+          "transmissibility_ratio": 1.094367412262308
+        },
+        "bias": {
+          "first_natural_freq_hz": 0.05078749056094267,
+          "peak_3sigma_stress_mpa": -0.053858452285437175,
+          "payload_grms": -0.0015074280773875737
+        },
+        "mass_bias": 2.220446049250313e-16
+      },
+      "hyperparameters_per_seed": [
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 1
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 1
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 1
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 0
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 2
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 2
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 2
+        },
+        {
+          "kernel": "matern",
+          "nu": 2.5,
+          "convergence_warnings": 0
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 1
+        },
+        {
+          "kernel": "matern",
+          "nu": 1.5,
+          "convergence_warnings": 1
+        }
+      ]
+    },
+    "rf": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.7448312789607161,
+          "std": 0.051954047601201835
+        },
+        "nrmse_mean_percent": {
+          "mean": 12.930968161146826,
+          "std": 1.1944180952444183
+        },
+        "r2_f1": {
+          "mean": 0.7820674114077376,
+          "std": 0.05599291838435552
+        },
+        "nrmse_f1_percent": {
+          "mean": 11.590000902864965,
+          "std": 2.0210873320814233
+        },
+        "r2_stress": {
+          "mean": 0.702024120996013,
+          "std": 0.06849943376182682
+        },
+        "nrmse_stress_percent": {
+          "mean": 19.078558912601807,
+          "std": 2.4557636841260306
+        },
+        "r2_grms": {
+          "mean": 0.7476169150801135,
+          "std": 0.0990157832929025
+        },
+        "nrmse_grms_percent": {
+          "mean": 10.527653953590853,
+          "std": 2.071744693838033
+        },
+        "r2_transmissibility": {
+          "mean": 0.7476166683590002,
+          "std": 0.09901560766715296
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 10.527658875529664,
+          "std": 2.071740278831322
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.7867053224016852,
+        "nrmse_mean_percent": 12.09667549458672,
+        "mae_mean": 23.76562871141414,
+        "r2_f1": 0.8284762686089187,
+        "nrmse_f1_percent": 10.472375673917218,
+        "mae_f1": 94.60970371661344,
+        "r2_stress": 0.5842806388476718,
+        "nrmse_stress_percent": 20.63852163475876,
+        "mae_stress": 0.4054690423489052,
+        "r2_grms": 0.8670321910750751,
+        "nrmse_grms_percent": 8.637902334835456,
+        "mae_grms": 0.04420684916479969,
+        "r2_transmissibility": 0.8670321910750752,
+        "nrmse_transmissibility_percent": 8.637902334835447,
+        "mae_transmissibility": 0.003135237529418411
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.8131852192996079,
+          "std": 0.031284093237797135
+        },
+        "r2_stress": {
+          "mean": 0.5610588674819235,
+          "std": 0.04034643768310405
+        },
+        "r2_grms": {
+          "mean": 0.8459633884138809,
+          "std": 0.025951050450948303
+        },
+        "nrmse_f1_percent": {
+          "mean": 10.894276445142436,
+          "std": 0.920353409372658
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.85,
+        "peak_3sigma_stress_mpa": 0.875,
+        "payload_grms": 0.875
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 1.0,
+        "peak_3sigma_stress_mpa": 0.95,
+        "payload_grms": 1.0
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 1.6083046172141289,
+        "peak_3sigma_stress_mpa": 1.41332424690828,
+        "payload_grms": 1.8388598885151775
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 727.9116080246658,
+        "peak_3sigma_stress_mpa": 2.108350695863603,
+        "payload_grms": 15.429567971924234
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 209.54629006169873,
+        "peak_3sigma_stress_mpa": 0.7089107470854491,
+        "payload_grms": 0.03541310971309715
+      },
+      "x_star_member_f1_range_hz": [
+        634.4495736631668,
+        815.2336960995364
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.15292679317711455,
+          "peak_3sigma_stress_mpa": 0.2234519846350116,
+          "payload_grms": 0.001778105314943712
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.15986883338126645,
+          "peak_3sigma_stress_mpa": 0.22395020179427894,
+          "payload_grms": 0.0018489829178442996
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.16215293443199263,
+          "peak_3sigma_stress_mpa": 0.22746249364068172,
+          "payload_grms": 0.002316711241935998
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.15292679317711455,
+        "external_all": {
+          "n": 40,
+          "mean": 0.039645869169650724,
+          "median": -0.015078538296020016,
+          "mean_abs": 0.14981489733633077
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.07305624736264363,
+          "median": -0.057803888640945655,
+          "mean_abs": 0.08799657906907069
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.0926386801691307,
+          "median": -0.056903481922555066,
+          "mean_abs": 0.24633397147353628
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 1.0,
+          "peak_3sigma_stress_mpa": 0.95,
+          "payload_grms": 1.0
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 1.032028073690941,
+            "min": 0.8826172591866313,
+            "max": 1.1308429378104463
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9465679094658623,
+            "min": 0.7134889839667518,
+            "max": 1.1357251325049202
+          },
+          "payload_grms": {
+            "mean": 0.9875099004707663,
+            "min": 0.7150206263425338,
+            "max": 1.1739956667813276
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.8424999999999999,
+            "std": 0.01207614728849121
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.8600000000000001,
+            "std": 0.03374742788552765
+          },
+          "payload_grms": {
+            "mean": 0.8724999999999999,
+            "std": 0.058273779123490285
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.975,
+          "peak_3sigma_stress_mpa": 0.925,
+          "payload_grms": 0.975
+        }
+      },
+      "own_optimum": {
+        "variant": "rf",
+        "x": {
+          "theta_deg": 48.5019416809082,
+          "thickness_t": 0.5396072268486023,
+          "length_l": 9.942646026611328,
+          "height_h": 12.913092613220215
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.1655039140802469,
+        "surrogate": {
+          "first_natural_freq_hz": 811.8591918945312,
+          "peak_3sigma_stress_mpa": 1.8070602416992188,
+          "payload_grms": 15.420992851257324
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 107.91265404589609,
+          "peak_3sigma_stress_mpa": 0.3335148180170003,
+          "payload_grms": 0.02300472229855974
+        },
+        "regime_feature": -0.1991981960245981,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 835.6134270475139,
+          "peak_3sigma_stress_mpa": 1.7389505670783412,
+          "payload_grms": 15.438230030135273,
+          "m_structural_kg": 0.16550391408024684,
+          "transmissibility_ratio": 1.0949099312152677
+        },
+        "bias": {
+          "first_natural_freq_hz": -0.02842730188876197,
+          "peak_3sigma_stress_mpa": 0.03916711372383097,
+          "payload_grms": -0.0011165255890280834
+        },
+        "mass_bias": 4.440892098500626e-16
+      },
+      "hyperparameters_per_seed": [
+        {
+          "min_samples_leaf": 2,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 1,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 1,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 1,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 1,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 2,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 2,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "min_samples_leaf": 2,
+          "max_features": 1.0,
+          "convergence_warnings": 0
+        }
+      ]
+    },
+    "prs": {
+      "test_per_seed": {
+        "r2_mean": {
+          "mean": 0.610603661072856,
+          "std": 0.22744537311648838
+        },
+        "nrmse_mean_percent": {
+          "mean": 15.682755910391432,
+          "std": 3.585876059144765
+        },
+        "r2_f1": {
+          "mean": 0.6618295573449269,
+          "std": 0.21195840352828083
+        },
+        "nrmse_f1_percent": {
+          "mean": 13.99499143518996,
+          "std": 3.351883759169947
+        },
+        "r2_stress": {
+          "mean": 0.4374360424837539,
+          "std": 0.5279118765496029
+        },
+        "nrmse_stress_percent": {
+          "mean": 24.64197739977522,
+          "std": 9.83581075134329
+        },
+        "r2_grms": {
+          "mean": 0.6715746539825036,
+          "std": 0.12302714832802109
+        },
+        "nrmse_grms_percent": {
+          "mean": 12.047025077296933,
+          "std": 1.878781254776626
+        },
+        "r2_transmissibility": {
+          "mean": 0.6715743904802398,
+          "std": 0.1230269396213795
+        },
+        "nrmse_transmissibility_percent": {
+          "mean": 12.047029729303622,
+          "std": 1.8787796761855546
+        }
+      },
+      "external_ensemble": {
+        "r2_mean": 0.7751404244334623,
+        "nrmse_mean_percent": 12.471244512844278,
+        "mae_mean": 23.38003459804079,
+        "r2_f1": 0.8451849376166046,
+        "nrmse_f1_percent": 9.949235511179404,
+        "mae_f1": 92.99257742065494,
+        "r2_stress": 0.6085357517707237,
+        "nrmse_stress_percent": 20.027397226418493,
+        "mae_stress": 0.471191763178817,
+        "r2_grms": 0.8234205041732613,
+        "nrmse_grms_percent": 9.954172656889588,
+        "mae_grms": 0.05263614817513722,
+        "r2_transmissibility": 0.8234205041732597,
+        "nrmse_transmissibility_percent": 9.954172656889625,
+        "mae_transmissibility": 0.0037330601542650667
+      },
+      "external_members": {
+        "r2_f1": {
+          "mean": 0.7877510057830832,
+          "std": 0.03919085791414612
+        },
+        "r2_stress": {
+          "mean": 0.5068792257024568,
+          "std": 0.07962405297528079
+        },
+        "r2_grms": {
+          "mean": 0.7504855085485349,
+          "std": 0.07322801440933262
+        },
+        "nrmse_f1_percent": {
+          "mean": 11.604725972901807,
+          "std": 1.0751410146451703
+        }
+      },
+      "external_coverage_1sigma": {
+        "first_natural_freq_hz": 0.35,
+        "peak_3sigma_stress_mpa": 0.425,
+        "payload_grms": 0.375
+      },
+      "external_coverage_2sigma": {
+        "first_natural_freq_hz": 0.5,
+        "peak_3sigma_stress_mpa": 0.5,
+        "payload_grms": 0.5
+      },
+      "external_mean_std_over_abs_error": {
+        "first_natural_freq_hz": 0.6038838405061402,
+        "peak_3sigma_stress_mpa": 0.5370524919825465,
+        "payload_grms": 0.5976404513528003
+      },
+      "x_star_prediction": {
+        "first_natural_freq_hz": 663.9741317539457,
+        "peak_3sigma_stress_mpa": 2.34493064942447,
+        "payload_grms": 15.443765404519851
+      },
+      "x_star_ensemble_std": {
+        "first_natural_freq_hz": 33.972077862982005,
+        "peak_3sigma_stress_mpa": 0.17457642946783852,
+        "payload_grms": 0.023246969256277294
+      },
+      "x_star_member_f1_range_hz": [
+        603.1475399941669,
+        725.146205910809
+      ],
+      "x_star_bias": {
+        "fuv_v30_converged_c_h": {
+          "first_natural_freq_hz": -0.22733105114433438,
+          "peak_3sigma_stress_mpa": 0.3607366471329374,
+          "payload_grms": 0.0026998859605102954
+        },
+        "history_fuv_v21_rve192_eps1e-3": {
+          "first_natural_freq_hz": -0.23366332427521774,
+          "peak_3sigma_stress_mpa": 0.3612907696938221,
+          "payload_grms": 0.002770828781049728
+        },
+        "history_fuv_v2_rve48_regular": {
+          "first_natural_freq_hz": -0.2357467970420689,
+          "peak_3sigma_stress_mpa": 0.36519717901012405,
+          "payload_grms": 0.003238987482800937
+        }
+      },
+      "f1_bias_domains": {
+        "x_star_fuv_v30": -0.22733105114433438,
+        "external_all": {
+          "n": 40,
+          "mean": 0.02408805162911882,
+          "median": -0.035634007185475824,
+          "mean_abs": 0.149702009417582
+        },
+        "external_crossing_cells": {
+          "n": 20,
+          "mean": -0.09729138626841527,
+          "median": -0.07308975643701682,
+          "mean_abs": 0.1048586840426873
+        },
+        "external_10_nearest_x_star": {
+          "n": 10,
+          "mean": 0.044370387797463065,
+          "median": -0.050210381281565464,
+          "mean_abs": 0.2492900248909113
+        }
+      },
+      "calibration": {
+        "alpha": 0.05,
+        "raw_coverage_2sigma": {
+          "first_natural_freq_hz": 0.5,
+          "peak_3sigma_stress_mpa": 0.5,
+          "payload_grms": 0.5
+        },
+        "validation_conformal_q": {
+          "first_natural_freq_hz": {
+            "mean": 7.443451513248634,
+            "min": 4.147728780109232,
+            "max": 11.547115621085387
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 9.335276224246803,
+            "min": 6.001475129920222,
+            "max": 13.296111853196372
+          },
+          "payload_grms": {
+            "mean": 9.704408701915067,
+            "min": 6.80718954346175,
+            "max": 15.427121862782
+          }
+        },
+        "validation_conformal_external_coverage": {
+          "first_natural_freq_hz": {
+            "mean": 0.9800000000000001,
+            "std": 0.04216370213557838
+          },
+          "peak_3sigma_stress_mpa": {
+            "mean": 0.9425000000000001,
+            "std": 0.04090979236211192
+          },
+          "payload_grms": {
+            "mean": 0.9549999999999998,
+            "std": 0.01581138830084189
+          }
+        },
+        "external_cross_conformal_coverage": {
+          "first_natural_freq_hz": 0.975,
+          "peak_3sigma_stress_mpa": 0.95,
+          "payload_grms": 0.875
+        }
+      },
+      "own_optimum": {
+        "variant": "prs",
+        "x": {
+          "theta_deg": 45.348934173583984,
+          "thickness_t": 0.5184026956558228,
+          "length_l": 9.888211250305176,
+          "height_h": 10.104333877563477
+        },
+        "pareto_size": 40,
+        "surrogate_mass_kg": 0.176800261728395,
+        "surrogate": {
+          "first_natural_freq_hz": 1055.7484130859375,
+          "peak_3sigma_stress_mpa": 1.3222863674163818,
+          "payload_grms": 15.379218101501465
+        },
+        "ensemble_std": {
+          "first_natural_freq_hz": 127.65768711854162,
+          "peak_3sigma_stress_mpa": 0.41774691528856644,
+          "payload_grms": 0.014382852825328031
+        },
+        "regime_feature": -0.4009433202600656,
+        "fea_16x32_converged_c_h": {
+          "first_natural_freq_hz": 875.4854459855521,
+          "peak_3sigma_stress_mpa": 1.7439493661808256,
+          "payload_grms": 15.428876522737026,
+          "m_structural_kg": 0.176800261728395,
+          "transmissibility_ratio": 1.094246561896243
+        },
+        "bias": {
+          "first_natural_freq_hz": 0.2059005868423771,
+          "peak_3sigma_stress_mpa": -0.24178626222839694,
+          "payload_grms": -0.0032185377310124386
+        },
+        "mass_bias": 0.0
+      },
+      "hyperparameters_per_seed": [
+        {
+          "degree": 2,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 2,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 3,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 3,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 3,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 1,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 2,
+          "ridge_alpha": 1e-08,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 3,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 2,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        },
+        {
+          "degree": 2,
+          "ridge_alpha": 1.0,
+          "convergence_warnings": 0
+        }
+      ]
+    }
+  }
+}

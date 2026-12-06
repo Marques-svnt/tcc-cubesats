@@ -1,0 +1,22 @@
+{
+  "variant": "resnet_ga0_mono0.1",
+  "x": {
+    "theta_deg": 46.98539352416992,
+    "thickness_t": 0.5109748244285583,
+    "length_l": 9.960206985473633,
+    "height_h": 13.059691429138184
+  },
+  "pareto_size": 40,
+  "surrogate_mass_kg": 0.1621439875188196,
+  "surrogate": {
+    "first_natural_freq_hz": 773.63525390625,
+    "peak_3sigma_stress_mpa": 1.7527523040771484,
+    "payload_grms": 15.427886009216309
+  },
+  "ensemble_std": {
+    "first_natural_freq_hz": 25.717829536578147,
+    "peak_3sigma_stress_mpa": 0.05353542304075213,
+    "payload_grms": 0.009119504034002558
+  },
+  "regime_feature": -0.15117288027983689
+}

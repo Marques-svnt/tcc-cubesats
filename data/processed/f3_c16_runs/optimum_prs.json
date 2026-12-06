@@ -1,0 +1,22 @@
+{
+  "variant": "prs",
+  "x": {
+    "theta_deg": 45.348934173583984,
+    "thickness_t": 0.5184026956558228,
+    "length_l": 9.888211250305176,
+    "height_h": 10.104333877563477
+  },
+  "pareto_size": 40,
+  "surrogate_mass_kg": 0.176800261728395,
+  "surrogate": {
+    "first_natural_freq_hz": 1055.7484130859375,
+    "peak_3sigma_stress_mpa": 1.3222863674163818,
+    "payload_grms": 15.379218101501465
+  },
+  "ensemble_std": {
+    "first_natural_freq_hz": 127.65768711854162,
+    "peak_3sigma_stress_mpa": 0.41774691528856644,
+    "payload_grms": 0.014382852825328031
+  },
+  "regime_feature": -0.4009433202600656
+}

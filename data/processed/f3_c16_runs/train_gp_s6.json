@@ -1,0 +1,26 @@
+{
+  "variant": "gp",
+  "seed": 6,
+  "hyperparameters": {
+    "kernel": "matern",
+    "nu": 1.5,
+    "convergence_warnings": 2
+  },
+  "test_metrics": {
+    "r2_mean": 0.8527074585554612,
+    "nrmse_mean_percent": 10.73656285553573,
+    "mae_mean": 18.127207748942617,
+    "r2_f1": 0.8204507191749201,
+    "nrmse_f1_percent": 11.358497932390417,
+    "mae_f1": 72.22791830155838,
+    "r2_stress": 0.8494659667395673,
+    "nrmse_stress_percent": 13.578023094840882,
+    "mae_stress": 0.23898074642416978,
+    "r2_grms": 0.8704567914321214,
+    "nrmse_grms_percent": 9.004856253015372,
+    "mae_grms": 0.03915499891154869,
+    "r2_transmissibility": 0.8704563568752359,
+    "nrmse_transmissibility_percent": 9.004874141896254,
+    "mae_transmissibility": 0.00277694887637351
+  }
+}

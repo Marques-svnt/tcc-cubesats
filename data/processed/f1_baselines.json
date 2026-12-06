@@ -1,0 +1,1209 @@
+{
+  "cases": {
+    "x_star|guided_rails|x": {
+      "f1_hz": 859.3255012218382,
+      "frequencies_hz": [
+        859.3255012218382,
+        859.3593284739924,
+        859.4403407382683,
+        859.4668119989863,
+        1668.2305947171778,
+        1668.258040010293
+      ],
+      "m_structural_kg": 0.16718668615683577,
+      "payload_grms": 14.14061262243471,
+      "transmissibility": 1.000353608301486,
+      "max_top_disp_3sigma_mm": 1.5471683675933176e-05,
+      "sigma_3sigma_vm_mpa": 1.101561895276357,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.53269037012063,
+        "frame": 1.101561895276357,
+        "panel_x": 1.042028441332969,
+        "panel_y": 0.025835185719466868
+      }
+    },
+    "x_star|guided_rails|z": {
+      "f1_hz": 859.3255012218382,
+      "frequencies_hz": [
+        859.3255012218382,
+        859.3593284739924,
+        859.4403407382683,
+        859.4668119989863,
+        1668.2305947171778,
+        1668.258040010293
+      ],
+      "m_structural_kg": 0.16718668615683577,
+      "payload_grms": 15.402181271543578,
+      "transmissibility": 1.089601138373404,
+      "max_top_disp_3sigma_mm": 0.0013978935583632312,
+      "sigma_3sigma_vm_mpa": 1.7232802940710257,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7232802940710257,
+        "frame": 0.9455226994209516,
+        "panel_x": 0.24559719290382048,
+        "panel_y": 0.24559719290374082
+      }
+    },
+    "x_star|elastic_guides|x": {
+      "f1_hz": 147.2673255175274,
+      "frequencies_hz": [
+        147.2673255175274,
+        147.26748454770885,
+        152.53865911542334,
+        311.04225428582123,
+        819.0543271749503,
+        854.2413754090003
+      ],
+      "m_structural_kg": 0.16718668615683577,
+      "payload_grms": 30.33116756836978,
+      "transmissibility": 2.145726902445298,
+      "max_top_disp_3sigma_mm": 1.042044593133424,
+      "sigma_3sigma_vm_mpa": 3.0389517840751195,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.07298848970266,
+        "frame": 3.0389517840751195,
+        "panel_x": 0.5064931399669441,
+        "panel_y": 0.2148022691862977
+      }
+    },
+    "x_star|elastic_guides|z": {
+      "f1_hz": 147.2673255172718,
+      "frequencies_hz": [
+        147.2673255172718,
+        147.26748454758456,
+        152.53865911583011,
+        311.0422542858379,
+        819.05432717498,
+        854.2413754090338
+      ],
+      "m_structural_kg": 0.16718668615683577,
+      "payload_grms": 15.410379079968639,
+      "transmissibility": 1.0901810783984325,
+      "max_top_disp_3sigma_mm": 0.0014203563458524316,
+      "sigma_3sigma_vm_mpa": 1.7570206389129752,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7570206389129752,
+        "frame": 1.0222611031178392,
+        "panel_x": 0.2492221148671052,
+        "panel_y": 0.24922211486711493
+      }
+    },
+    "x_star|clamped_feet|x": {
+      "f1_hz": 644.099183823527,
+      "frequencies_hz": [
+        644.099183823527,
+        644.4377491128364,
+        644.6748664239105,
+        746.482841136416,
+        840.5278902220002,
+        854.588090247528
+      ],
+      "m_structural_kg": 0.16718668615683577,
+      "payload_grms": 53.74922266275436,
+      "transmissibility": 3.802397411607234,
+      "max_top_disp_3sigma_mm": 0.1387076903364435,
+      "sigma_3sigma_vm_mpa": 37.75724255145806,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 37.75724255145806,
+        "frame": 17.573061121512154,
+        "panel_x": 4.235528272800286,
+        "panel_y": 7.949846201877589
+      }
+    },
+    "x_star|clamped_feet|z": {
+      "f1_hz": 644.099183823469,
+      "frequencies_hz": [
+        644.099183823469,
+        644.4377491129493,
+        644.6748664238494,
+        746.4828411364526,
+        840.5278902219944,
+        854.5880902475236
+      ],
+      "m_structural_kg": 0.16718668615683577,
+      "payload_grms": 15.403213510309248,
+      "transmissibility": 1.0896741623506134,
+      "max_top_disp_3sigma_mm": 0.0014131184042199692,
+      "sigma_3sigma_vm_mpa": 1.7153945611855195,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7153945611855195,
+        "frame": 0.9739970762558403,
+        "panel_x": 0.24461557945375295,
+        "panel_y": 0.2446155794537857
+      }
+    },
+    "solid_panel_1p6mm|guided_rails|x": {
+      "f1_hz": 1542.859540219791,
+      "frequencies_hz": [
+        1542.859540219791,
+        1543.0678437061083,
+        1543.1702028937257,
+        1543.5200435835914,
+        2394.3074539783433,
+        2397.892651456059
+      ],
+      "m_structural_kg": 0.2863244999999997,
+      "payload_grms": 14.140849288975659,
+      "transmissibility": 1.0003703508737154,
+      "max_top_disp_3sigma_mm": 1.5270189475942617e-05,
+      "sigma_3sigma_vm_mpa": 2.853294816342773,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.3509607612988588,
+        "frame": 1.1866417231037714,
+        "panel_x": 2.853294816342773,
+        "panel_y": 0.17472656086257027
+      }
+    },
+    "solid_panel_1p6mm|guided_rails|z": {
+      "f1_hz": 1542.8595402197489,
+      "frequencies_hz": [
+        1542.8595402197489,
+        1543.0678437060863,
+        1543.1702028937407,
+        1543.5200435835582,
+        2394.3074539783315,
+        2397.8926514561213
+      ],
+      "m_structural_kg": 0.2863244999999997,
+      "payload_grms": 15.00864903345741,
+      "transmissibility": 1.0617613689897296,
+      "max_top_disp_3sigma_mm": 0.0009507641870089996,
+      "sigma_3sigma_vm_mpa": 1.840700515542736,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.627505327383275,
+        "frame": 1.840700515542736,
+        "panel_x": 1.7934468958896719,
+        "panel_y": 1.7934468958895677
+      }
+    },
+    "solid_panel_1p6mm|elastic_guides|x": {
+      "f1_hz": 140.2766010876863,
+      "frequencies_hz": [
+        140.2766010876863,
+        140.27680315166813,
+        147.17093896713223,
+        369.4889180901343,
+        1017.4765193522918,
+        1363.9628396720118
+      ],
+      "m_structural_kg": 0.2863244999999997,
+      "payload_grms": 29.598110461339164,
+      "transmissibility": 2.0938680232234965,
+      "max_top_disp_3sigma_mm": 1.120103207114466,
+      "sigma_3sigma_vm_mpa": 2.468218453563602,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.737159378755282,
+        "frame": 2.468218453563602,
+        "panel_x": 1.2913370275016876,
+        "panel_y": 1.6724968227169041
+      }
+    },
+    "solid_panel_1p6mm|elastic_guides|z": {
+      "f1_hz": 140.27660108660126,
+      "frequencies_hz": [
+        140.27660108660126,
+        140.27680315383734,
+        147.1709389661363,
+        369.48891808592515,
+        1017.4765193523848,
+        1363.9628396721755
+      ],
+      "m_structural_kg": 0.2863244999999997,
+      "payload_grms": 15.066669606001154,
+      "transmissibility": 1.0658659357895985,
+      "max_top_disp_3sigma_mm": 0.001018801322209151,
+      "sigma_3sigma_vm_mpa": 1.9318020923989985,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.8536726969335482,
+        "frame": 1.9248344663986159,
+        "panel_x": 1.9318020923989985,
+        "panel_y": 1.931802092396721
+      }
+    },
+    "solid_panel_1p6mm|clamped_feet|x": {
+      "f1_hz": 1133.5313573487088,
+      "frequencies_hz": [
+        1133.5313573487088,
+        1238.622525040087,
+        1239.5684098828133,
+        1317.4874009874338,
+        1534.0347667909837,
+        1638.7696436848928
+      ],
+      "m_structural_kg": 0.2863244999999997,
+      "payload_grms": 31.55617422193365,
+      "transmissibility": 2.232387916278725,
+      "max_top_disp_3sigma_mm": 0.018543018979471127,
+      "sigma_3sigma_vm_mpa": 15.298805384271319,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 15.298805384271319,
+        "frame": 14.460615157543156,
+        "panel_x": 10.55972174702472,
+        "panel_y": 9.761774272335202
+      }
+    },
+    "solid_panel_1p6mm|clamped_feet|z": {
+      "f1_hz": 1133.53135734854,
+      "frequencies_hz": [
+        1133.53135734854,
+        1238.6225250402701,
+        1239.5684098825545,
+        1317.4874009874306,
+        1534.0347667909318,
+        1638.7696436850774
+      ],
+      "m_structural_kg": 0.2863244999999997,
+      "payload_grms": 15.016940128947756,
+      "transmissibility": 1.0623479084496523,
+      "max_top_disp_3sigma_mm": 0.0009727048775181038,
+      "sigma_3sigma_vm_mpa": 2.0455341568675247,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.6587239914850345,
+        "frame": 2.0455341568675247,
+        "panel_x": 1.9062865809172556,
+        "panel_y": 1.906286580919158
+      }
+    },
+    "solid_panel_equal_mass|guided_rails|x": {
+      "f1_hz": 385.3170042478103,
+      "frequencies_hz": [
+        385.3170042478103,
+        385.317766356793,
+        385.31951263813096,
+        385.3197887352018,
+        667.9042491521942,
+        667.9086537846663
+      ],
+      "m_structural_kg": 0.16718668616593288,
+      "payload_grms": 14.139685411856757,
+      "transmissibility": 1.0002880143649233,
+      "max_top_disp_3sigma_mm": 1.3475023307604021e-05,
+      "sigma_3sigma_vm_mpa": 9.33308951066567,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.298750449321314,
+        "frame": 2.2128490470321376,
+        "panel_x": 9.33308951066567,
+        "panel_y": 0.0999385074252225
+      }
+    },
+    "solid_panel_equal_mass|guided_rails|z": {
+      "f1_hz": 385.31700425586325,
+      "frequencies_hz": [
+        385.31700425586325,
+        385.31776636491145,
+        385.31951264084375,
+        385.31978873631664,
+        667.9042491634065,
+        667.908653801139
+      ],
+      "m_structural_kg": 0.16718668616593288,
+      "payload_grms": 15.289294582195017,
+      "transmissibility": 1.0816151613839857,
+      "max_top_disp_3sigma_mm": 0.0012848160010438445,
+      "sigma_3sigma_vm_mpa": 2.1270881238952644,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.6288633767000742,
+        "frame": 1.3253337302798955,
+        "panel_x": 2.1270881238952644,
+        "panel_y": 2.127088123829839
+      }
+    },
+    "solid_panel_equal_mass|elastic_guides|x": {
+      "f1_hz": 147.18080729372787,
+      "frequencies_hz": [
+        147.18080729372787,
+        147.18107104328897,
+        154.12926898416603,
+        347.5131040279011,
+        382.69110274628747,
+        385.2309624135676
+      ],
+      "m_structural_kg": 0.16718668616593288,
+      "payload_grms": 30.285887960134637,
+      "transmissibility": 2.1425236735124416,
+      "max_top_disp_3sigma_mm": 1.0411893229831275,
+      "sigma_3sigma_vm_mpa": 7.126119239219118,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 6.8650371745909595,
+        "frame": 3.0341730043496433,
+        "panel_x": 7.126119239219118,
+        "panel_y": 3.0839641198225336
+      }
+    },
+    "solid_panel_equal_mass|elastic_guides|z": {
+      "f1_hz": 147.18080728699474,
+      "frequencies_hz": [
+        147.18080728699474,
+        147.18107104877282,
+        154.12926898545345,
+        347.5131040494494,
+        382.69110268732436,
+        385.2309624061971
+      ],
+      "m_structural_kg": 0.16718668616593288,
+      "payload_grms": 15.310782179108267,
+      "transmissibility": 1.0831352649098962,
+      "max_top_disp_3sigma_mm": 0.0013277180060235977,
+      "sigma_3sigma_vm_mpa": 2.196737772474191,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7195532026179294,
+        "frame": 1.3366434033403127,
+        "panel_x": 2.196737772449646,
+        "panel_y": 2.196737772474191
+      }
+    },
+    "solid_panel_equal_mass|clamped_feet|x": {
+      "f1_hz": 383.6170274616539,
+      "frequencies_hz": [
+        383.6170274616539,
+        384.39102624712694,
+        384.3965765192496,
+        385.2388330006336,
+        666.532181821161,
+        666.8424266737852
+      ],
+      "m_structural_kg": 0.16718668616593288,
+      "payload_grms": 53.30707623702966,
+      "transmissibility": 3.7711185141378576,
+      "max_top_disp_3sigma_mm": 0.07541605691201592,
+      "sigma_3sigma_vm_mpa": 41.916777789168336,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 29.089262512847508,
+        "frame": 19.739300859763354,
+        "panel_x": 26.76867688688854,
+        "panel_y": 41.916777789168336
+      }
+    },
+    "solid_panel_equal_mass|clamped_feet|z": {
+      "f1_hz": 383.6170274671446,
+      "frequencies_hz": [
+        383.6170274671446,
+        384.39102624879513,
+        384.39657650190134,
+        385.2388330094196,
+        666.5321818107982,
+        666.8424266322339
+      ],
+      "m_structural_kg": 0.16718668616593288,
+      "payload_grms": 15.295031566073586,
+      "transmissibility": 1.082021014558592,
+      "max_top_disp_3sigma_mm": 0.001313900567957974,
+      "sigma_3sigma_vm_mpa": 2.175330608034642,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.6275334822430887,
+        "frame": 1.2563704802668922,
+        "panel_x": 2.175330607886774,
+        "panel_y": 2.175330608034642
+      }
+    },
+    "open_skeleton_no_panels|guided_rails|x": {
+      "f1_hz": 2140.303461160785,
+      "frequencies_hz": [
+        2140.303461160785,
+        2151.3967773366585,
+        2154.5140044742548,
+        2165.4882158451164,
+        2195.0421391169566,
+        2206.917945041172
+      ],
+      "m_structural_kg": 0.1332857801530387,
+      "payload_grms": 14.140547110967836,
+      "transmissibility": 1.0003489738040972,
+      "max_top_disp_3sigma_mm": 1.3852809471505313e-05,
+      "sigma_3sigma_vm_mpa": 0.3394156916087167,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.2517840137237336,
+        "frame": 0.3394156916087167,
+        "panel_x": 4.267276542427883e-07,
+        "panel_y": 1.0591929928824974e-07
+      }
+    },
+    "open_skeleton_no_panels|guided_rails|z": {
+      "f1_hz": 2140.3034611607577,
+      "frequencies_hz": [
+        2140.3034611607577,
+        2151.3967773366503,
+        2154.51400447421,
+        2165.4882158450832,
+        2195.042139116982,
+        2206.917945041164
+      ],
+      "m_structural_kg": 0.1332857801530387,
+      "payload_grms": 15.546121631709493,
+      "transmissibility": 1.099783954529738,
+      "max_top_disp_3sigma_mm": 0.0015618962663198547,
+      "sigma_3sigma_vm_mpa": 1.797402943260575,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.797402943260575,
+        "frame": 1.0765810079392664,
+        "panel_x": 9.57475226515595e-06,
+        "panel_y": 9.574752265685994e-06
+      }
+    },
+    "open_skeleton_no_panels|elastic_guides|x": {
+      "f1_hz": 149.47278895146667,
+      "frequencies_hz": [
+        149.47278895146667,
+        149.4729569929466,
+        154.1797490854954,
+        287.50683847730824,
+        298.5590395934197,
+        298.8433571741487
+      ],
+      "m_structural_kg": 0.1332857801530387,
+      "payload_grms": 30.53938831029631,
+      "transmissibility": 2.160457124966135,
+      "max_top_disp_3sigma_mm": 1.0238402484895546,
+      "sigma_3sigma_vm_mpa": 3.5561622741404437,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.9887782608582487,
+        "frame": 3.5561622741404437,
+        "panel_x": 2.2208128841993476e-06,
+        "panel_y": 9.529366207425126e-06
+      }
+    },
+    "open_skeleton_no_panels|elastic_guides|z": {
+      "f1_hz": 149.47278895149034,
+      "frequencies_hz": [
+        149.47278895149034,
+        149.47295699296927,
+        154.17974908550957,
+        287.5068384770836,
+        298.55903959320733,
+        298.8433571741915
+      ],
+      "m_structural_kg": 0.1332857801530387,
+      "payload_grms": 15.54180173714301,
+      "transmissibility": 1.0994783509302017,
+      "max_top_disp_3sigma_mm": 0.0018172246394849933,
+      "sigma_3sigma_vm_mpa": 2.5389278757438607,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.5389278757438607,
+        "frame": 1.2029088201843985,
+        "panel_x": 1.279788271908478e-05,
+        "panel_y": 1.27978827183224e-05
+      }
+    },
+    "open_skeleton_no_panels|clamped_feet|x": {
+      "f1_hz": 164.81965711487152,
+      "frequencies_hz": [
+        164.81965711487152,
+        165.09108865746373,
+        205.12781547548838,
+        367.57984121143556,
+        682.1420819029389,
+        683.0749689611016
+      ],
+      "m_structural_kg": 0.1332857801530387,
+      "payload_grms": 42.9863727560195,
+      "transmissibility": 3.0409978861914997,
+      "max_top_disp_3sigma_mm": 1.3184143907300543,
+      "sigma_3sigma_vm_mpa": 100.57433181702807,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 100.57433181702807,
+        "frame": 51.71008107602073,
+        "panel_x": 0.00010394567190343034,
+        "panel_y": 0.0009748512303758285
+      }
+    },
+    "open_skeleton_no_panels|clamped_feet|z": {
+      "f1_hz": 164.81965711566033,
+      "frequencies_hz": [
+        164.81965711566033,
+        165.0910886567257,
+        205.1278154752486,
+        367.57984121194715,
+        682.1420819030416,
+        683.0749689617525
+      ],
+      "m_structural_kg": 0.1332857801530387,
+      "payload_grms": 15.577965735600692,
+      "transmissibility": 1.1020367115411385,
+      "max_top_disp_3sigma_mm": 0.0018586677216174997,
+      "sigma_3sigma_vm_mpa": 2.495884167210417,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.495884167210417,
+        "frame": 1.4746600504803724,
+        "panel_x": 1.5714460288329765e-05,
+        "panel_y": 1.5714460287908332e-05
+      }
+    },
+    "machined_6061_frame|guided_rails|x": {
+      "f1_hz": 386.4193279385865,
+      "frequencies_hz": [
+        386.4193279385865,
+        386.42009117379916,
+        386.4218473879486,
+        386.42212517272594,
+        669.8150075713696,
+        669.8194298506953
+      ],
+      "m_structural_kg": 0.1684343480029921,
+      "payload_grms": 14.13963521741855,
+      "transmissibility": 1.0002844634446968,
+      "max_top_disp_3sigma_mm": 1.3373395887187445e-05,
+      "sigma_3sigma_vm_mpa": 9.415895215818743,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.3101892537437327,
+        "frame": 2.232141345013426,
+        "panel_x": 9.415895215818743,
+        "panel_y": 0.10066082211545373
+      }
+    },
+    "machined_6061_frame|guided_rails|z": {
+      "f1_hz": 386.4193279482643,
+      "frequencies_hz": [
+        386.4193279482643,
+        386.420091181701,
+        386.42184741231995,
+        386.42212518987486,
+        669.8150075686314,
+        669.81942975817
+      ],
+      "m_structural_kg": 0.1684343480029921,
+      "payload_grms": 15.27120867432398,
+      "transmissibility": 1.0803357045682678,
+      "max_top_disp_3sigma_mm": 0.001267815944763003,
+      "sigma_3sigma_vm_mpa": 2.1276756813887943,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.6287095387796344,
+        "frame": 1.3248539252797211,
+        "panel_x": 2.1276756813764814,
+        "panel_y": 2.1276756813887943
+      }
+    },
+    "machined_6061_frame|elastic_guides|x": {
+      "f1_hz": 147.10282591411664,
+      "frequencies_hz": [
+        147.10282591411664,
+        147.10308697337075,
+        154.0589498045505,
+        349.21831841668853,
+        383.7866796284706,
+        386.33304492254535
+      ],
+      "m_structural_kg": 0.1684343480029921,
+      "payload_grms": 30.27799442328528,
+      "transmissibility": 2.1419652586629327,
+      "max_top_disp_3sigma_mm": 1.0420231046324488,
+      "sigma_3sigma_vm_mpa": 7.1672078756730535,
+      "critical_region": "panel_x",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 6.870714914607401,
+        "frame": 3.039872798816403,
+        "panel_x": 7.1672078756730535,
+        "panel_y": 3.090228525323717
+      }
+    },
+    "machined_6061_frame|elastic_guides|z": {
+      "f1_hz": 147.102825912154,
+      "frequencies_hz": [
+        147.102825912154,
+        147.1030869751834,
+        154.0589498053255,
+        349.218318432998,
+        383.78667964442496,
+        386.3330449291482
+      ],
+      "m_structural_kg": 0.1684343480029921,
+      "payload_grms": 15.292243699745264,
+      "transmissibility": 1.0818237916931148,
+      "max_top_disp_3sigma_mm": 0.001310171863073637,
+      "sigma_3sigma_vm_mpa": 2.197283403849447,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7195613313401932,
+        "frame": 1.336226378009752,
+        "panel_x": 2.197283403848951,
+        "panel_y": 2.197283403849447
+      }
+    },
+    "machined_6061_frame|clamped_feet|x": {
+      "f1_hz": 384.7149992265247,
+      "frequencies_hz": [
+        384.7149992265247,
+        385.49132382856254,
+        385.4968899560952,
+        386.34093796483955,
+        668.4395899782348,
+        668.7546991473157
+      ],
+      "m_structural_kg": 0.1684343480029921,
+      "payload_grms": 53.151401342484434,
+      "transmissibility": 3.7601055582894523,
+      "max_top_disp_3sigma_mm": 0.07429549046001024,
+      "sigma_3sigma_vm_mpa": 41.80608545760372,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 29.025518909366525,
+        "frame": 19.691254565165657,
+        "panel_x": 26.70243151028314,
+        "panel_y": 41.80608545760372
+      }
+    },
+    "machined_6061_frame|clamped_feet|z": {
+      "f1_hz": 384.7149992147471,
+      "frequencies_hz": [
+        384.7149992147471,
+        385.4913238306478,
+        385.49688995885185,
+        386.3409379551344,
+        668.4395899837891,
+        668.7546991845029
+      ],
+      "m_structural_kg": 0.1684343480029921,
+      "payload_grms": 15.276810424249637,
+      "transmissibility": 1.0807319908467028,
+      "max_top_disp_3sigma_mm": 0.0012965767910471937,
+      "sigma_3sigma_vm_mpa": 2.1759316194187006,
+      "critical_region": "panel_y",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.6274818301016785,
+        "frame": 1.2562483719340054,
+        "panel_x": 2.175931619360175,
+        "panel_y": 2.1759316194187006
+      }
+    },
+    "purpose_designed_x_brace|guided_rails|x": {
+      "f1_hz": 991.1165221940961,
+      "frequencies_hz": [
+        991.1165221940961,
+        991.1431289382697,
+        991.1965892261463,
+        991.2068137023299,
+        1736.5890315212616,
+        1736.9256573396367
+      ],
+      "m_structural_kg": 0.16718675449331272,
+      "payload_grms": 14.140688569513447,
+      "transmissibility": 1.0003589810485007,
+      "max_top_disp_3sigma_mm": 1.454818113756607e-05,
+      "sigma_3sigma_vm_mpa": 0.7079325301311742,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.425254971882142,
+        "frame": 0.7079325301311742,
+        "panel_x": 0.6243742481458184,
+        "panel_y": 0.024690152609618685
+      }
+    },
+    "purpose_designed_x_brace|guided_rails|z": {
+      "f1_hz": 991.1165221941021,
+      "frequencies_hz": [
+        991.1165221941021,
+        991.1431289382759,
+        991.1965892261605,
+        991.2068137023524,
+        1736.5890315212168,
+        1736.9256573396465
+      ],
+      "m_structural_kg": 0.16718675449331272,
+      "payload_grms": 15.456878290325703,
+      "transmissibility": 1.0934705860107166,
+      "max_top_disp_3sigma_mm": 0.0014426320760732886,
+      "sigma_3sigma_vm_mpa": 1.7776193162467668,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7776193162467668,
+        "frame": 0.7833684145172735,
+        "panel_x": 0.12854597045720495,
+        "panel_y": 0.12854597045739632
+      }
+    },
+    "purpose_designed_x_brace|elastic_guides|x": {
+      "f1_hz": 147.27256890988727,
+      "frequencies_hz": [
+        147.27256890988727,
+        147.27271465842097,
+        152.53899660763008,
+        315.4647419521712,
+        796.8544961126678,
+        871.7473467414188
+      ],
+      "m_structural_kg": 0.16718675449331272,
+      "payload_grms": 30.340001255362495,
+      "transmissibility": 2.146351826618933,
+      "max_top_disp_3sigma_mm": 1.0418193157280062,
+      "sigma_3sigma_vm_mpa": 2.8627564288128426,
+      "critical_region": "frame",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.1578894428225235,
+        "frame": 2.8627564288128426,
+        "panel_x": 0.33354518427781427,
+        "panel_y": 0.2345658327386414
+      }
+    },
+    "purpose_designed_x_brace|elastic_guides|z": {
+      "f1_hz": 147.27256890980127,
+      "frequencies_hz": [
+        147.27256890980127,
+        147.27271465891147,
+        152.5389966072976,
+        315.4647419515588,
+        796.8544961118475,
+        871.7473467409251
+      ],
+      "m_structural_kg": 0.16718675449331272,
+      "payload_grms": 15.459466065429794,
+      "transmissibility": 1.0936536537625865,
+      "max_top_disp_3sigma_mm": 0.0018443795879596343,
+      "sigma_3sigma_vm_mpa": 2.8718179422175094,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.8718179422175094,
+        "frame": 0.9262252386288956,
+        "panel_x": 0.22534869632461507,
+        "panel_y": 0.2253486962703911
+      }
+    },
+    "purpose_designed_x_brace|clamped_feet|x": {
+      "f1_hz": 750.0605046776079,
+      "frequencies_hz": [
+        750.0605046776079,
+        761.1834479578738,
+        761.3036510128934,
+        816.6305230054392,
+        873.218737102576,
+        874.3209221266944
+      ],
+      "m_structural_kg": 0.16718675449331272,
+      "payload_grms": 57.28729586048633,
+      "transmissibility": 4.052692387100068,
+      "max_top_disp_3sigma_mm": 0.09920108490219254,
+      "sigma_3sigma_vm_mpa": 32.02522837896518,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 32.02522837896518,
+        "frame": 19.052825590474093,
+        "panel_x": 1.7958498293835528,
+        "panel_y": 8.75682970877903
+      }
+    },
+    "purpose_designed_x_brace|clamped_feet|z": {
+      "f1_hz": 750.0605046775638,
+      "frequencies_hz": [
+        750.0605046775638,
+        761.183447957916,
+        761.3036510127816,
+        816.6305230055357,
+        873.2187371024285,
+        874.3209221267123
+      ],
+      "m_structural_kg": 0.16718675449331272,
+      "payload_grms": 15.451835211226745,
+      "transmissibility": 1.0931138219504675,
+      "max_top_disp_3sigma_mm": 0.001833950032372732,
+      "sigma_3sigma_vm_mpa": 2.868175631070948,
+      "critical_region": "rail",
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.868175631070948,
+        "frame": 0.8838274188972195,
+        "panel_x": 0.22331261814363756,
+        "panel_y": 0.2233126181268446
+      }
+    },
+    "x_star|guided_rails|static15g_z": {
+      "payload_mass_kg": 1.8328133138431641,
+      "panel_macro_axial_stress_15g_mpa": 0.1292304525941117,
+      "static_reaction_check_kg": 1.9999999999987392,
+      "rigid_body_mass_kg": 1.9999999999999978
+    },
+    "x_star|elastic_guides|static15g_z": {
+      "payload_mass_kg": 1.8328133138431641,
+      "panel_macro_axial_stress_15g_mpa": 0.12675223035075286,
+      "static_reaction_check_kg": 1.9999999999987406,
+      "rigid_body_mass_kg": 1.9999999999999978
+    },
+    "x_star|clamped_feet|static15g_z": {
+      "payload_mass_kg": 1.8328133138431641,
+      "panel_macro_axial_stress_15g_mpa": 0.12582882588934802,
+      "static_reaction_check_kg": 1.9999999999987024,
+      "rigid_body_mass_kg": 1.9999999999999978
+    },
+    "solid_panel_1p6mm|guided_rails|static15g_z": {
+      "payload_mass_kg": 1.7136755000000004,
+      "panel_macro_axial_stress_15g_mpa": 0.7729377835944166,
+      "static_reaction_check_kg": 1.9999999999969686,
+      "rigid_body_mass_kg": 1.9999999999999671
+    },
+    "solid_panel_1p6mm|elastic_guides|static15g_z": {
+      "payload_mass_kg": 1.7136755000000004,
+      "panel_macro_axial_stress_15g_mpa": 0.7679806281462253,
+      "static_reaction_check_kg": 1.9999999999970537,
+      "rigid_body_mass_kg": 1.9999999999999671
+    },
+    "solid_panel_1p6mm|clamped_feet|static15g_z": {
+      "payload_mass_kg": 1.7136755000000004,
+      "panel_macro_axial_stress_15g_mpa": 0.7869159522675537,
+      "static_reaction_check_kg": 1.9999999999970115,
+      "rigid_body_mass_kg": 1.9999999999999671
+    },
+    "solid_panel_equal_mass|guided_rails|static15g_z": {
+      "payload_mass_kg": 1.8328133138340672,
+      "panel_macro_axial_stress_15g_mpa": 0.9803556316802945,
+      "static_reaction_check_kg": 1.9999999999984779,
+      "rigid_body_mass_kg": 2.0000000000000075
+    },
+    "solid_panel_equal_mass|elastic_guides|static15g_z": {
+      "payload_mass_kg": 1.8328133138340672,
+      "panel_macro_axial_stress_15g_mpa": 0.9477839336357614,
+      "static_reaction_check_kg": 1.9999999999990112,
+      "rigid_body_mass_kg": 2.0000000000000075
+    },
+    "solid_panel_equal_mass|clamped_feet|static15g_z": {
+      "payload_mass_kg": 1.8328133138340672,
+      "panel_macro_axial_stress_15g_mpa": 0.9545648023375615,
+      "static_reaction_check_kg": 1.999999999999014,
+      "rigid_body_mass_kg": 2.0000000000000075
+    },
+    "open_skeleton_no_panels|guided_rails|static15g_z": {
+      "payload_mass_kg": 1.8667142198469613,
+      "panel_macro_axial_stress_15g_mpa": 2.101373410812321e-06,
+      "static_reaction_check_kg": 1.9999999999961577,
+      "rigid_body_mass_kg": 1.9999999999999982
+    },
+    "open_skeleton_no_panels|elastic_guides|static15g_z": {
+      "payload_mass_kg": 1.8667142198469613,
+      "panel_macro_axial_stress_15g_mpa": 2.225579780249187e-06,
+      "static_reaction_check_kg": 1.9999999999966187,
+      "rigid_body_mass_kg": 1.9999999999999982
+    },
+    "open_skeleton_no_panels|clamped_feet|static15g_z": {
+      "payload_mass_kg": 1.8667142198469613,
+      "panel_macro_axial_stress_15g_mpa": 2.214423993760319e-06,
+      "static_reaction_check_kg": 1.9999999999972495,
+      "rigid_body_mass_kg": 1.9999999999999982
+    },
+    "machined_6061_frame|guided_rails|static15g_z": {
+      "payload_mass_kg": 1.8315656519970078,
+      "panel_macro_axial_stress_15g_mpa": 0.9804081950617917,
+      "static_reaction_check_kg": 2.000000000000352,
+      "rigid_body_mass_kg": 2.0000000000000004
+    },
+    "machined_6061_frame|elastic_guides|static15g_z": {
+      "payload_mass_kg": 1.8315656519970078,
+      "panel_macro_axial_stress_15g_mpa": 0.9479720616840348,
+      "static_reaction_check_kg": 2.0000000000010845,
+      "rigid_body_mass_kg": 2.0000000000000004
+    },
+    "machined_6061_frame|clamped_feet|static15g_z": {
+      "payload_mass_kg": 1.8315656519970078,
+      "panel_macro_axial_stress_15g_mpa": 0.9547899630171243,
+      "static_reaction_check_kg": 2.0000000000012856,
+      "rigid_body_mass_kg": 2.0000000000000004
+    },
+    "purpose_designed_x_brace|guided_rails|static15g_z": {
+      "payload_mass_kg": 1.8328132455066872,
+      "panel_macro_axial_stress_15g_mpa": 0.04659530007353505,
+      "static_reaction_check_kg": 1.9999999999992928,
+      "rigid_body_mass_kg": 1.999999999999984
+    },
+    "purpose_designed_x_brace|elastic_guides|static15g_z": {
+      "payload_mass_kg": 1.8328132455066872,
+      "panel_macro_axial_stress_15g_mpa": 0.03772101205437786,
+      "static_reaction_check_kg": 1.9999999999989966,
+      "rigid_body_mass_kg": 1.999999999999984
+    },
+    "purpose_designed_x_brace|clamped_feet|static15g_z": {
+      "payload_mass_kg": 1.8328132455066872,
+      "panel_macro_axial_stress_15g_mpa": 0.03744556656773469,
+      "static_reaction_check_kg": 1.9999999999987788,
+      "rigid_body_mass_kg": 1.999999999999984
+    }
+  },
+  "designs": {
+    "x_star": {
+      "theta_deg": 48.556339263916016,
+      "thickness_t_mm": 0.615922212600708,
+      "length_l_mm": 9.246587753295898,
+      "height_h_mm": 13.83396053314209,
+      "panel_relative_density": 0.2215184899405578
+    },
+    "solid_panel_1p6mm": {
+      "panel_relative_density": 1.0
+    },
+    "solid_panel_equal_mass": {
+      "panel_relative_density": 1.0,
+      "panel_thickness_mm": 0.35442958390489254
+    },
+    "open_skeleton_no_panels": {
+      "panel_relative_density": 1e-09
+    },
+    "machined_6061_frame": {
+      "panel_relative_density": 1.0,
+      "panel_thickness_mm": 0.35442958390489254,
+      "solid_young_modulus_mpa": 68900.0,
+      "solid_poisson_ratio": 0.33,
+      "solid_density_kg_m3": 2700.0
+    },
+    "purpose_designed_x_brace": {
+      "panel_relative_density": 0.22151893647119342
+    }
+  },
+  "x_brace": {
+    "panel_relative_density": 0.22151893647119342,
+    "wall_thickness_mm": 1.0201104032544142,
+    "cell_mm": 12.240323580541789,
+    "theta_deg": 45.0
+  },
+  "al6061_t6": {
+    "young_modulus_mpa": 68900.0,
+    "poisson_ratio": 0.33,
+    "density_kg_m3": 2700.0,
+    "yield_mpa": 276.0,
+    "ultimate_mpa": 310.0
+  },
+  "plate": {
+    "x_star": {
+      "panel_thickness_mm": 1.6,
+      "plane_stress_modulus_z_mpa": 7733.89986096469,
+      "bending_stiffness_ratio_vs_solid_1p6": 0.11373382148477486
+    },
+    "solid_panel_1p6mm": {
+      "panel_thickness_mm": 1.6,
+      "plane_stress_modulus_z_mpa": 68000.0,
+      "bending_stiffness_ratio_vs_solid_1p6": 1.0,
+      "thin_plate_sigma_cr_ss_mpa": 93.29207231836084,
+      "buckling_factor_15g_2p00kg": {
+        "guided_rails": 120.69803585551455,
+        "elastic_guides": 121.47711660846453,
+        "clamped_feet": 118.55404894199077
+      }
+    },
+    "solid_panel_equal_mass": {
+      "panel_thickness_mm": 0.35442958390489254,
+      "plane_stress_modulus_z_mpa": 68000.0,
+      "bending_stiffness_ratio_vs_solid_1p6": 0.010870010076442588,
+      "thin_plate_sigma_cr_ss_mpa": 4.577883166434153,
+      "buckling_factor_15g_2p00kg": {
+        "guided_rails": 4.669614799466011,
+        "elastic_guides": 4.830091547208542,
+        "clamped_feet": 4.795780396704049
+      }
+    },
+    "open_skeleton_no_panels": {
+      "panel_thickness_mm": 1.6,
+      "plane_stress_modulus_z_mpa": 0.068,
+      "bending_stiffness_ratio_vs_solid_1p6": 1.0000000000000002e-06
+    },
+    "machined_6061_frame": {
+      "panel_thickness_mm": 0.35442958390489254,
+      "plane_stress_modulus_z_mpa": 68900.0,
+      "bending_stiffness_ratio_vs_solid_1p6": 0.01101387785686609,
+      "thin_plate_sigma_cr_ss_mpa": 4.638472796578134,
+      "buckling_factor_15g_2p00kg": {
+        "guided_rails": 4.731164855558748,
+        "elastic_guides": 4.893047995885102,
+        "clamped_feet": 4.858108040768064
+      }
+    },
+    "purpose_designed_x_brace": {
+      "panel_thickness_mm": 1.6,
+      "plane_stress_modulus_z_mpa": 300.7926480746463,
+      "bending_stiffness_ratio_vs_solid_1p6": 0.004423421295215387
+    }
+  },
+  "summary": {
+    "x_star": {
+      "guided_rails": {
+        "f1_hz": 859.3255012218382,
+        "m_structural_kg": 0.16718668615683577,
+        "transmissibility_z": 1.089601138373404,
+        "sigma_3sigma_max_xz_mpa": 1.7232802940710257,
+        "max_top_disp_3sigma_x_mm": 1.5471683675933176e-05,
+        "f1_ratio_to_x_star": 1.0,
+        "specific_f1_hz_per_kg": 5139.915868753541
+      },
+      "elastic_guides": {
+        "f1_hz": 147.2673255172718,
+        "m_structural_kg": 0.16718668615683577,
+        "transmissibility_z": 1.0901810783984325,
+        "sigma_3sigma_max_xz_mpa": 3.0389517840751195,
+        "max_top_disp_3sigma_x_mm": 1.042044593133424,
+        "f1_ratio_to_x_star": 1.0,
+        "specific_f1_hz_per_kg": 880.8555806837521
+      },
+      "clamped_feet": {
+        "f1_hz": 644.099183823469,
+        "m_structural_kg": 0.16718668615683577,
+        "transmissibility_z": 1.0896741623506134,
+        "sigma_3sigma_max_xz_mpa": 37.75724255145806,
+        "max_top_disp_3sigma_x_mm": 0.1387076903364435,
+        "f1_ratio_to_x_star": 1.0,
+        "specific_f1_hz_per_kg": 3852.574619603666
+      }
+    },
+    "solid_panel_1p6mm": {
+      "guided_rails": {
+        "f1_hz": 1542.8595402197489,
+        "m_structural_kg": 0.2863244999999997,
+        "transmissibility_z": 1.0617613689897296,
+        "sigma_3sigma_max_xz_mpa": 2.853294816342773,
+        "max_top_disp_3sigma_x_mm": 1.5270189475942617e-05,
+        "f1_ratio_to_x_star": 1.795430879248926,
+        "specific_f1_hz_per_kg": 5388.49990210321
+      },
+      "elastic_guides": {
+        "f1_hz": 140.27660108660126,
+        "m_structural_kg": 0.2863244999999997,
+        "transmissibility_z": 1.0658659357895985,
+        "sigma_3sigma_max_xz_mpa": 2.468218453563602,
+        "max_top_disp_3sigma_x_mm": 1.120103207114466,
+        "f1_ratio_to_x_star": 0.9525303769446765,
+        "specific_f1_hz_per_kg": 489.9217534182419
+      },
+      "clamped_feet": {
+        "f1_hz": 1133.53135734854,
+        "m_structural_kg": 0.2863244999999997,
+        "transmissibility_z": 1.0623479084496523,
+        "sigma_3sigma_max_xz_mpa": 15.298805384271319,
+        "max_top_disp_3sigma_x_mm": 0.018543018979471127,
+        "f1_ratio_to_x_star": 1.7598708177515898,
+        "specific_f1_hz_per_kg": 3958.90452039047
+      }
+    },
+    "solid_panel_equal_mass": {
+      "guided_rails": {
+        "f1_hz": 385.31700425586325,
+        "m_structural_kg": 0.16718668616593288,
+        "transmissibility_z": 1.0816151613839857,
+        "sigma_3sigma_max_xz_mpa": 9.33308951066567,
+        "max_top_disp_3sigma_x_mm": 1.3475023307604021e-05,
+        "f1_ratio_to_x_star": 0.4483947045770171,
+        "specific_f1_hz_per_kg": 2304.7110573950604
+      },
+      "elastic_guides": {
+        "f1_hz": 147.18080728699474,
+        "m_structural_kg": 0.16718668616593288,
+        "transmissibility_z": 1.0831352649098962,
+        "sigma_3sigma_max_xz_mpa": 7.126119239219118,
+        "max_top_disp_3sigma_x_mm": 1.0411893229831275,
+        "f1_ratio_to_x_star": 0.9994125089868159,
+        "specific_f1_hz_per_kg": 880.3380858982856
+      },
+      "clamped_feet": {
+        "f1_hz": 383.6170274671446,
+        "m_structural_kg": 0.16718668616593288,
+        "transmissibility_z": 1.082021014558592,
+        "sigma_3sigma_max_xz_mpa": 41.916777789168336,
+        "max_top_disp_3sigma_x_mm": 0.07541605691201592,
+        "f1_ratio_to_x_star": 0.595586886463567,
+        "specific_f1_hz_per_kg": 2294.5429224334557
+      }
+    },
+    "open_skeleton_no_panels": {
+      "guided_rails": {
+        "f1_hz": 2140.3034611607577,
+        "m_structural_kg": 0.1332857801530387,
+        "transmissibility_z": 1.099783954529738,
+        "sigma_3sigma_max_xz_mpa": 1.797402943260575,
+        "max_top_disp_3sigma_x_mm": 1.3852809471505313e-05,
+        "f1_ratio_to_x_star": 2.4906783961578607,
+        "specific_f1_hz_per_kg": 16058.003027054061
+      },
+      "elastic_guides": {
+        "f1_hz": 149.47278895149034,
+        "m_structural_kg": 0.1332857801530387,
+        "transmissibility_z": 1.0994783509302017,
+        "sigma_3sigma_max_xz_mpa": 3.5561622741404437,
+        "max_top_disp_3sigma_x_mm": 1.0238402484895546,
+        "f1_ratio_to_x_star": 1.0149759182932938,
+        "specific_f1_hz_per_kg": 1121.4458795219243
+      },
+      "clamped_feet": {
+        "f1_hz": 164.81965711566033,
+        "m_structural_kg": 0.1332857801530387,
+        "transmissibility_z": 1.1020367115411385,
+        "sigma_3sigma_max_xz_mpa": 100.57433181702807,
+        "max_top_disp_3sigma_x_mm": 1.3184143907300543,
+        "f1_ratio_to_x_star": 0.2558917341538398,
+        "specific_f1_hz_per_kg": 1236.5884562210194
+      }
+    },
+    "machined_6061_frame": {
+      "guided_rails": {
+        "f1_hz": 386.4193279482643,
+        "m_structural_kg": 0.1684343480029921,
+        "transmissibility_z": 1.0803357045682678,
+        "sigma_3sigma_max_xz_mpa": 9.415895215818743,
+        "max_top_disp_3sigma_x_mm": 1.3373395887187445e-05,
+        "f1_ratio_to_x_star": 0.4496774823961714,
+        "specific_f1_hz_per_kg": 2294.1836539266915
+      },
+      "elastic_guides": {
+        "f1_hz": 147.102825912154,
+        "m_structural_kg": 0.1684343480029921,
+        "transmissibility_z": 1.0818237916931148,
+        "sigma_3sigma_max_xz_mpa": 7.1672078756730535,
+        "max_top_disp_3sigma_x_mm": 1.0420231046324488,
+        "f1_ratio_to_x_star": 0.9988829864021772,
+        "specific_f1_hz_per_kg": 873.3540851747225
+      },
+      "clamped_feet": {
+        "f1_hz": 384.7149992147471,
+        "m_structural_kg": 0.1684343480029921,
+        "transmissibility_z": 1.0807319908467028,
+        "sigma_3sigma_max_xz_mpa": 41.80608545760372,
+        "max_top_disp_3sigma_x_mm": 0.07429549046001024,
+        "f1_ratio_to_x_star": 0.5972915489987448,
+        "specific_f1_hz_per_kg": 2284.0650008507346
+      }
+    },
+    "purpose_designed_x_brace": {
+      "guided_rails": {
+        "f1_hz": 991.1165221941021,
+        "m_structural_kg": 0.16718675449331272,
+        "transmissibility_z": 1.0934705860107166,
+        "sigma_3sigma_max_xz_mpa": 1.7776193162467668,
+        "max_top_disp_3sigma_x_mm": 1.454818113756607e-05,
+        "f1_ratio_to_x_star": 1.153365658047941,
+        "specific_f1_hz_per_kg": 5928.200025162553
+      },
+      "elastic_guides": {
+        "f1_hz": 147.27256890980127,
+        "m_structural_kg": 0.16718675449331272,
+        "transmissibility_z": 1.0936536537625865,
+        "sigma_3sigma_max_xz_mpa": 2.8718179422175094,
+        "max_top_disp_3sigma_x_mm": 1.0418193157280062,
+        "f1_ratio_to_x_star": 1.0000356045885335,
+        "specific_f1_hz_per_kg": 880.8865831275647
+      },
+      "clamped_feet": {
+        "f1_hz": 750.0605046775638,
+        "m_structural_kg": 0.16718675449331272,
+        "transmissibility_z": 1.0931138219504675,
+        "sigma_3sigma_max_xz_mpa": 32.02522837896518,
+        "max_top_disp_3sigma_x_mm": 0.09920108490219254,
+        "f1_ratio_to_x_star": 1.1645108758329619,
+        "specific_f1_hz_per_kg": 4486.363210714551
+      }
+    }
+  },
+  "note": "payload 1.0 kg for the random cases, 2.00 kg total for the static 15 g; macro stresses only"
+}

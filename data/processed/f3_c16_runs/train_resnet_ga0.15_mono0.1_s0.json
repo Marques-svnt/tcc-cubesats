@@ -1,0 +1,24 @@
+{
+  "variant": "resnet_ga0.15_mono0.1",
+  "seed": 0,
+  "best_epoch": 172,
+  "effective_lambda_ga": 0.15,
+  "lambda_mono": 0.1,
+  "test_metrics": {
+    "r2_mean": 0.9515535474071326,
+    "nrmse_mean_percent": 5.76298407128805,
+    "mae_mean": 12.546274406865255,
+    "r2_f1": 0.921569437606958,
+    "nrmse_f1_percent": 6.408639437218038,
+    "mae_f1": 50.069065638950896,
+    "r2_stress": 0.9194562057782426,
+    "nrmse_stress_percent": 10.566813695059933,
+    "mae_stress": 0.10327325548444476,
+    "r2_grms": 0.9825941578024019,
+    "nrmse_grms_percent": 3.0382509732351366,
+    "mae_grms": 0.011913790021623884,
+    "r2_transmissibility": 0.9825943884409278,
+    "nrmse_transmissibility_percent": 3.038232179639092,
+    "mae_transmissibility": 0.0008449430040554619
+  }
+}

@@ -1,0 +1,1551 @@
+{
+  "kt": 5.0,
+  "rve_meshes": [
+    96,
+    192
+  ],
+  "rve_voxel_sampling": "stratified jitter, seed 0, epsilon 1e-5",
+  "rve_solid_voxels": {
+    "96": {
+      "n": 2168,
+      "rho_voxel": 0.2215184899405578,
+      "per_family": {
+        "vertical_wall": 848,
+        "inclined_upper": 661,
+        "inclined_lower": 659
+      }
+    },
+    "192": {
+      "n": 9360,
+      "rho_voxel": 0.22141861523581957,
+      "per_family": {
+        "vertical_wall": 4086,
+        "inclined_upper": 2639,
+        "inclined_lower": 2635
+      }
+    }
+  },
+  "chassis": "16x32 P2, F7-T01 converged C^H (RVE 96, jitter 0, eps 1e-5), zeta 2%",
+  "structural_mass_kg": 0.16718668615683577,
+  "total_mass_case_kg": 2.0,
+  "cases": {
+    "guided_rails|payload_1p0kg|x": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "guided_rails",
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "x"
+      },
+      "f1_hz": 859.3255012218101,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 14.14061262243471,
+      "max_top_disp_3sigma_mm": 1.547168367599723e-05,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.5326903701198198,
+        "frame": 1.1015618952767867,
+        "panel_x": 1.0420284413328116,
+        "panel_y": 0.025835185719536316
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 1.0420284413328125,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.52012334528892,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 7.840041115096308,
+        "d_dirlik": 1.0457693995482771e-07,
+        "d_tovo_benasciutti": 1.0169143371966521e-07,
+        "d_narrowband": 1.0893562990393478e-07,
+        "d_steinberg": 1.0883445292857668e-07
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 12.952637773371194,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.7460338120950105,
+          "localization_factor_vs_panel_macro": 12.430215202959381,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.205555544228863,
+            "inclined_upper": 7.1098616861610635,
+            "inclined_lower": 7.060447925646834
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.317545924457064,
+            "nu0_hz": 843.2389294705526,
+            "alpha2": 0.9795687214743976,
+            "d_dirlik": 1.8056701166781355e-09,
+            "d_tovo_benasciutti": 1.7556092303689771e-09,
+            "d_narrowband": 1.8833670422390724e-09,
+            "d_steinberg": 1.881617813075105e-09
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 13.999433951217654,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.88178630268225,
+          "localization_factor_vs_panel_macro": 13.434790640946035,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.237534605399835,
+            "inclined_upper": 7.094177401353008,
+            "inclined_lower": 7.029797945650794
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.666477983739216,
+            "nu0_hz": 843.266417037991,
+            "alpha2": 0.9795707744179052,
+            "d_dirlik": 3.06326331429598e-09,
+            "d_tovo_benasciutti": 2.978352025561977e-09,
+            "d_narrowband": 3.1949528995759493e-09,
+            "d_steinberg": 3.1919854988175743e-09
+          }
+        }
+      }
+    },
+    "guided_rails|payload_1p0kg|y": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "guided_rails",
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "y"
+      },
+      "f1_hz": 859.3255012218101,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 14.140612622434704,
+      "max_top_disp_3sigma_mm": 1.547168367479668e-05,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.5326903701247365,
+        "frame": 1.1015618948939925,
+        "panel_x": 0.02583518571464196,
+        "panel_y": 1.0420284409324045
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 1.042028440932404,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.520123336251107,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 7.840041112083699,
+        "d_dirlik": 1.0457693969668472e-07,
+        "d_tovo_benasciutti": 1.0169143346817027e-07,
+        "d_narrowband": 1.089356296361089e-07,
+        "d_steinberg": 1.0883445266099945e-07
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 12.952637772663898,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.746033811674977,
+          "localization_factor_vs_panel_macro": 12.430215207057032,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.20555554109971,
+            "inclined_upper": 7.109861683443446,
+            "inclined_lower": 7.060447925231784
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.3175459242212995,
+            "nu0_hz": 843.2389294766189,
+            "alpha2": 0.9795687214742467,
+            "d_dirlik": 1.805670116018838e-09,
+            "d_tovo_benasciutti": 1.755609229727516e-09,
+            "d_narrowband": 1.8833670415532863e-09,
+            "d_steinberg": 1.8816178123899567e-09
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 13.999433950456769,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.881786302258183,
+          "localization_factor_vs_panel_macro": 13.434790645378273,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.237534602258668,
+            "inclined_upper": 7.094177398641369,
+            "inclined_lower": 7.029797945237709
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.666477983485588,
+            "nu0_hz": 843.2664170440621,
+            "alpha2": 0.9795707744177556,
+            "d_dirlik": 3.0632633131828546e-09,
+            "d_tovo_benasciutti": 2.9783520244789403e-09,
+            "d_narrowband": 3.1949528984181355e-09,
+            "d_steinberg": 3.1919854976608367e-09
+          }
+        }
+      }
+    },
+    "guided_rails|payload_1p0kg|z": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "guided_rails",
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "z"
+      },
+      "f1_hz": 859.3255012218101,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 15.40218127154339,
+      "max_top_disp_3sigma_mm": 0.0013978935583631722,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7232802940709946,
+        "frame": 0.9455226994209349,
+        "panel_x": 0.24559719290381268,
+        "panel_y": 0.2455971929037335
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 0.24559719290381282,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 5.543491944390652,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 1.8478306481302174,
+        "d_dirlik": 5.140091262217243e-12,
+        "d_tovo_benasciutti": 4.609094527644037e-12,
+        "d_narrowband": 6.773370293660364e-12,
+        "d_steinberg": 6.767079338902055e-12
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 3.1530526665359577,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 2.024688639368496,
+          "localization_factor_vs_panel_macro": 12.83830905905687,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 1.8342788683243896,
+            "inclined_upper": 1.7730358646997946,
+            "inclined_lower": 1.8868122962311769
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.051017555511986,
+            "nu0_hz": 976.3769091712239,
+            "alpha2": 0.6799433789507119,
+            "d_dirlik": 1.1116367159331904e-13,
+            "d_tovo_benasciutti": 9.965000420649378e-14,
+            "d_narrowband": 1.4653394736500709e-13,
+            "d_steinberg": 1.463978499137438e-13
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 3.1544572628315457,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 1.9074308689161241,
+          "localization_factor_vs_panel_macro": 12.844028164715125,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 1.8458779034886508,
+            "inclined_upper": 1.7668064033464077,
+            "inclined_lower": 1.8808702466585128
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.0514857542771816,
+            "nu0_hz": 976.7861216648785,
+            "alpha2": 0.6795636076980636,
+            "d_dirlik": 1.1154972885736777e-13,
+            "d_tovo_benasciutti": 1.0000577669632488e-13,
+            "d_narrowband": 1.4704000372566537e-13,
+            "d_steinberg": 1.469034362605784e-13
+          }
+        }
+      }
+    },
+    "guided_rails|total_2p00kg|x": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "guided_rails",
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "x"
+      },
+      "f1_hz": 859.3234472413138,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999973,
+      "payload_grms": 14.144471219249118,
+      "max_top_disp_3sigma_mm": 1.812832278040976e-05,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.5477617329065033,
+        "frame": 1.0993652749496488,
+        "panel_x": 1.0415004117301594,
+        "panel_y": 0.025747758998764088
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 1.0415004117301585,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.508204936067287,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 7.83606831202243,
+        "d_dirlik": 1.0420833567863365e-07,
+        "d_tovo_benasciutti": 1.0133070030606955e-07,
+        "d_narrowband": 1.0855681472718523e-07,
+        "d_steinberg": 1.0845598958688639e-07
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 12.945656828637045,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.742054365828979,
+          "localization_factor_vs_panel_macro": 12.429814412777327,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.201066727658022,
+            "inclined_upper": 7.10581748970013,
+            "inclined_lower": 7.056502800318978
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.315218942879015,
+            "nu0_hz": 843.2294155226241,
+            "alpha2": 0.9795603591034745,
+            "d_dirlik": 1.7990153093992643e-09,
+            "d_tovo_benasciutti": 1.7491192706973446e-09,
+            "d_narrowband": 1.876454253906529e-09,
+            "d_steinberg": 1.874711445185675e-09
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 13.991882993226907,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.877849332791088,
+          "localization_factor_vs_panel_macro": 13.434351859720678,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.233023471581578,
+            "inclined_upper": 7.090141832178334,
+            "inclined_lower": 7.0258709596080084
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.6639609977423016,
+            "nu0_hz": 843.2582995214954,
+            "alpha2": 0.9795619145248008,
+            "d_dirlik": 3.0519748177989614e-09,
+            "d_tovo_benasciutti": 2.967341632538757e-09,
+            "d_narrowband": 3.1832222614120658e-09,
+            "d_steinberg": 3.180265755807919e-09
+          }
+        }
+      }
+    },
+    "guided_rails|total_2p00kg|y": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "guided_rails",
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "y"
+      },
+      "f1_hz": 859.3234472413138,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999978,
+      "payload_grms": 14.144471219249114,
+      "max_top_disp_3sigma_mm": 1.812832278035908e-05,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.5477617327827304,
+        "frame": 1.099365274566335,
+        "panel_x": 0.025747758993805846,
+        "panel_y": 1.041500411330501
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 1.0415004113304995,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.508204927046393,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 7.836068309015463,
+        "d_dirlik": 1.0420833542176818e-07,
+        "d_tovo_benasciutti": 1.0133070005582546e-07,
+        "d_narrowband": 1.0855681446067497e-07,
+        "d_steinberg": 1.0845598932062365e-07
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 12.94565682793797,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.742054365413706,
+          "localization_factor_vs_panel_macro": 12.42981441687585,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.201066724534533,
+            "inclined_upper": 7.105817486981079,
+            "inclined_lower": 7.056502799897071
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.315218942645992,
+            "nu0_hz": 843.2294155287135,
+            "alpha2": 0.9795603591033304,
+            "d_dirlik": 1.7990153087499134e-09,
+            "d_tovo_benasciutti": 1.7491192700655742e-09,
+            "d_narrowband": 1.8764542532310425e-09,
+            "d_steinberg": 1.874711444510817e-09
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 13.991882992474565,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.877849332371598,
+          "localization_factor_vs_panel_macro": 13.43435186415353,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 8.233023468446092,
+            "inclined_upper": 7.090141829465257,
+            "inclined_lower": 7.025870959188097
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.663960997491522,
+            "nu0_hz": 843.2582995275889,
+            "alpha2": 0.9795619145246578,
+            "d_dirlik": 3.051974816702162e-09,
+            "d_tovo_benasciutti": 2.967341631471659e-09,
+            "d_narrowband": 3.1832222602711716e-09,
+            "d_steinberg": 3.1802657546680855e-09
+          }
+        }
+      }
+    },
+    "guided_rails|total_2p00kg|z": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "guided_rails",
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "z"
+      },
+      "f1_hz": 859.3234472413138,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999978,
+      "payload_grms": 17.162552458613327,
+      "max_top_disp_3sigma_mm": 0.0026945355053566078,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 3.281783599061506,
+        "frame": 1.8084357313506105,
+        "panel_x": 0.45690039529574344,
+        "panel_y": 0.4569003952957053
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 0.4569003952957428,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 10.312917793416416,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.4376392644721383,
+        "d_dirlik": 3.933560089692561e-10,
+        "d_tovo_benasciutti": 3.502779260288188e-10,
+        "d_narrowband": 5.283468220642499e-10,
+        "d_steinberg": 5.278561053589465e-10
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 5.760689223083493,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6248813293739106,
+          "localization_factor_vs_panel_macro": 12.608194876598237,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.445034376983844,
+            "inclined_upper": 3.158697624999987,
+            "inclined_lower": 3.4093132945937343
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.9202297410278308,
+            "nu0_hz": 1121.3507302270089,
+            "alpha2": 0.7188755692797097,
+            "d_dirlik": 7.544863758817998e-12,
+            "d_tovo_benasciutti": 6.71531331109312e-12,
+            "d_narrowband": 1.0137155911030051e-11,
+            "d_steinberg": 1.0127740747463114e-11
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 5.774474601205384,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6606221865206545,
+          "localization_factor_vs_panel_macro": 12.638366393768774,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.470007256301437,
+            "inclined_upper": 3.147227392662985,
+            "inclined_lower": 3.398254620374105
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.924824867068461,
+            "nu0_hz": 1120.718903075155,
+            "alpha2": 0.7186033553717985,
+            "d_dirlik": 7.664257911137922e-12,
+            "d_tovo_benasciutti": 6.821936610176684e-12,
+            "d_narrowband": 1.0297456104403531e-11,
+            "d_steinberg": 1.0287892057604102e-11
+          }
+        }
+      }
+    },
+    "elastic_guides|payload_1p0kg|x": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "elastic_guides",
+        "guide_stiffness_n_per_mm": 1000.0,
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "x"
+      },
+      "f1_hz": 147.2673255174928,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 30.33116756837201,
+      "max_top_disp_3sigma_mm": 1.0420445931747535,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.072988489617052,
+        "frame": 3.0389517842682663,
+        "panel_x": 0.5064931399894947,
+        "panel_y": 0.21480226918579026
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 0.5064931399895023,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 11.432299401404698,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.810766467134899,
+        "d_dirlik": 1.5408129865746865e-10,
+        "d_tovo_benasciutti": 1.4474341173993787e-10,
+        "d_narrowband": 1.5258846488060894e-10,
+        "d_steinberg": 1.5244674412896145e-10
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 6.7054307034330005,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6456256396500173,
+          "localization_factor_vs_panel_macro": 13.23893686609848,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 4.332463563617604,
+            "inclined_upper": 3.7740097327125386,
+            "inclined_lower": 3.7930057073708006
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 2.2351435678110003,
+            "nu0_hz": 158.7107492805822,
+            "alpha2": 0.4604592554174847,
+            "d_dirlik": 4.069651757301084e-12,
+            "d_tovo_benasciutti": 3.834683541154192e-12,
+            "d_narrowband": 4.0295465403583565e-12,
+            "d_steinberg": 4.025803987702459e-12
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 7.239170541156998,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6969491649744732,
+          "localization_factor_vs_panel_macro": 14.292731667218709,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 4.3568932413208294,
+            "inclined_upper": 3.7654887362618874,
+            "inclined_lower": 3.7776004107335894
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 2.413056847052333,
+            "nu0_hz": 158.73186008904295,
+            "alpha2": 0.4602002408627783,
+            "d_dirlik": 6.851778125260311e-12,
+            "d_tovo_benasciutti": 6.455645189078637e-12,
+            "d_narrowband": 6.784165254498955e-12,
+            "d_steinberg": 6.7778642736225815e-12
+          }
+        }
+      }
+    },
+    "elastic_guides|payload_1p0kg|y": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "elastic_guides",
+        "guide_stiffness_n_per_mm": 1000.0,
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "y"
+      },
+      "f1_hz": 147.2673255174928,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 30.331167568855566,
+      "max_top_disp_3sigma_mm": 1.0420445928172262,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.072988484446487,
+        "frame": 3.03895177447603,
+        "panel_x": 0.21480226874791625,
+        "panel_y": 0.5064931368749284
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 0.5064931368749325,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 11.43229933110425,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.8107664437014157,
+        "d_dirlik": 1.540812922056076e-10,
+        "d_tovo_benasciutti": 1.4474340568303984e-10,
+        "d_narrowband": 1.525884584849964e-10,
+        "d_steinberg": 1.5244673773928913e-10
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 6.705430662573287,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6456256209594375,
+          "localization_factor_vs_panel_macro": 13.238936866836653,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 4.332463519585331,
+            "inclined_upper": 3.774009696373985,
+            "inclined_lower": 3.7930056821761085
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 2.2351435541910947,
+            "nu0_hz": 158.71074926517502,
+            "alpha2": 0.46045925561794127,
+            "d_dirlik": 4.069651588322971e-12,
+            "d_tovo_benasciutti": 3.834683382136846e-12,
+            "d_narrowband": 4.0295463729989785e-12,
+            "d_steinberg": 4.0258038204985266e-12
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 7.2391704979508535,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6969491414777487,
+          "localization_factor_vs_panel_macro": 14.292731669804265,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 4.356893197122831,
+            "inclined_upper": 3.7654887000049406,
+            "inclined_lower": 3.777600385644666
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 2.413056832650284,
+            "nu0_hz": 158.73186007139466,
+            "alpha2": 0.46020024110058166,
+            "d_dirlik": 6.851777846467345e-12,
+            "d_tovo_benasciutti": 6.455644926832455e-12,
+            "d_narrowband": 6.784164978409271e-12,
+            "d_steinberg": 6.777863997789327e-12
+          }
+        }
+      }
+    },
+    "elastic_guides|payload_1p0kg|z": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "elastic_guides",
+        "guide_stiffness_n_per_mm": 1000.0,
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "z"
+      },
+      "f1_hz": 147.2673255174928,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 15.410379079968276,
+      "max_top_disp_3sigma_mm": 0.001420356345852295,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7570206389136254,
+        "frame": 1.0222611031177966,
+        "panel_x": 0.24922211486700357,
+        "panel_y": 0.24922211486716217
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 0.24922211486716284,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 5.62531179528262,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 1.875103931760873,
+        "d_dirlik": 5.687243454015214e-12,
+        "d_tovo_benasciutti": 5.099115845899396e-12,
+        "d_narrowband": 7.498684888201091e-12,
+        "d_steinberg": 7.49172027747803e-12
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 3.135317822378415,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 2.06255461781272,
+          "localization_factor_vs_panel_macro": 12.580415763061643,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 1.907777993045419,
+            "inclined_upper": 1.7407884664344566,
+            "inclined_lower": 1.8498152689683125
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.045105940792805,
+            "nu0_hz": 978.3462531295988,
+            "alpha2": 0.6786766365359328,
+            "d_dirlik": 1.0718807198910756e-13,
+            "d_tovo_benasciutti": 9.611827466300776e-14,
+            "d_narrowband": 1.413044012065964e-13,
+            "d_steinberg": 1.4117316084078146e-13
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 3.140611077390667,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 1.9835477507710642,
+          "localization_factor_vs_panel_macro": 12.601654869451032,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 1.9226221506155599,
+            "inclined_upper": 1.7345071975964848,
+            "inclined_lower": 1.8440481133343807
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.0468703591302222,
+            "nu0_hz": 979.3578439588284,
+            "alpha2": 0.6795706430171536,
+            "d_dirlik": 1.0851191773716194e-13,
+            "d_tovo_benasciutti": 9.728440526439574e-14,
+            "d_narrowband": 1.4308236193388278e-13,
+            "d_steinberg": 1.4294947023793044e-13
+          }
+        }
+      }
+    },
+    "elastic_guides|total_2p00kg|x": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "elastic_guides",
+        "guide_stiffness_n_per_mm": 1000.0,
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "x"
+      },
+      "f1_hz": 112.5159401533365,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999973,
+      "payload_grms": 26.49237631328075,
+      "max_top_disp_3sigma_mm": 1.5584443719355132,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.8458750421865178,
+        "frame": 3.960081197294994,
+        "panel_x": 0.4468410769277095,
+        "panel_y": 0.2907385809446842
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 0.44684107692770225,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 10.08586409756602,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.3619546991886753,
+        "d_dirlik": 5.159358671383015e-11,
+        "d_tovo_benasciutti": 4.694080747709234e-11,
+        "d_narrowband": 4.9226523585806444e-11,
+        "d_steinberg": 4.918080309226177e-11
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 5.991545111377715,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.2752603855067246,
+          "localization_factor_vs_panel_macro": 13.408671272061973,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.9005971387870875,
+            "inclined_upper": 3.419311220149683,
+            "inclined_lower": 3.450066156067861
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.9971817037925725,
+            "nu0_hz": 120.11489673415876,
+            "alpha2": 0.3884497677841349,
+            "d_dirlik": 1.4973640009107405e-12,
+            "d_tovo_benasciutti": 1.357148593588512e-12,
+            "d_narrowband": 1.4184347399452747e-12,
+            "d_steinberg": 1.417117329499702e-12
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 6.9044061500044425,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.87299244762308,
+          "localization_factor_vs_panel_macro": 15.451592314377931,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.9246086840531267,
+            "inclined_upper": 3.4127337260385096,
+            "inclined_lower": 3.436983825918727
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 2.301468716668148,
+            "nu0_hz": 113.1628081777501,
+            "alpha2": 0.7848443618138561,
+            "d_dirlik": 3.4235362863643247e-12,
+            "d_tovo_benasciutti": 3.4074073730153817e-12,
+            "d_narrowband": 3.505186933183798e-12,
+            "d_steinberg": 3.5019313939972418e-12
+          }
+        }
+      }
+    },
+    "elastic_guides|total_2p00kg|y": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "elastic_guides",
+        "guide_stiffness_n_per_mm": 1000.0,
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "y"
+      },
+      "f1_hz": 112.5159401533365,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999978,
+      "payload_grms": 26.492376313667737,
+      "max_top_disp_3sigma_mm": 1.558444371421262,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 2.845875034728296,
+        "frame": 3.960081183074035,
+        "panel_x": 0.29073858032784095,
+        "panel_y": 0.4468410724333792
+      },
+      "macro_critical_region": "frame",
+      "panel_macro_sigma_3sigma_mpa": 0.4468410724333696,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 10.085863996122283,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.361954665374097,
+        "d_dirlik": 5.1593583189849143e-11,
+        "d_tovo_benasciutti": 4.694080426524376e-11,
+        "d_narrowband": 4.9226520213060085e-11,
+        "d_steinberg": 4.9180799722647983e-11
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 5.991545052403143,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.275260356858311,
+          "localization_factor_vs_panel_macro": 13.40867127494545,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.9005970742494878,
+            "inclined_upper": 3.419311186549682,
+            "inclined_lower": 3.450066120718411
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.997181684134382,
+            "nu0_hz": 120.11489671957834,
+            "alpha2": 0.38844976809471077,
+            "d_dirlik": 1.4973639007734557e-12,
+            "d_tovo_benasciutti": 1.3571485027098512e-12,
+            "d_narrowband": 1.4184346448341883e-12,
+            "d_steinberg": 1.4171172344769513e-12
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 6.904406153376643,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.872992450701604,
+          "localization_factor_vs_panel_macro": 15.45159247733698,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.92460861927227,
+            "inclined_upper": 3.4127336924955367,
+            "inclined_lower": 3.436983790716723
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 2.3014687177922144,
+            "nu0_hz": 113.16280818766937,
+            "alpha2": 0.7848443606073452,
+            "d_dirlik": 3.42353629729907e-12,
+            "d_tovo_benasciutti": 3.4074073852626514e-12,
+            "d_narrowband": 3.5051869451324946e-12,
+            "d_steinberg": 3.5019314059348406e-12
+          }
+        }
+      }
+    },
+    "elastic_guides|total_2p00kg|z": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "elastic_guides",
+        "guide_stiffness_n_per_mm": 1000.0,
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "z"
+      },
+      "f1_hz": 112.5159401533365,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999978,
+      "payload_grms": 17.197392781802115,
+      "max_top_disp_3sigma_mm": 0.0027210221023973896,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 3.337295108732904,
+        "frame": 1.927827254923359,
+        "panel_x": 0.4647651031081841,
+        "panel_y": 0.4647651031084881
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 0.4647651031084851,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 10.49043588264799,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.4968119608826633,
+        "d_dirlik": 4.4299005110125466e-10,
+        "d_tovo_benasciutti": 3.9443301983884584e-10,
+        "d_narrowband": 5.952763936919677e-10,
+        "d_steinberg": 5.947235142982472e-10
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 5.761799105115582,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.780087606355541,
+          "localization_factor_vs_panel_macro": 12.397228334440305,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.5893665029224553,
+            "inclined_upper": 3.1077999197989685,
+            "inclined_lower": 3.3501102979850446
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.9205997017051943,
+            "nu0_hz": 1124.4149898126916,
+            "alpha2": 0.7195528780047978,
+            "d_dirlik": 7.573302249300198e-12,
+            "d_tovo_benasciutti": 6.739953788498411e-12,
+            "d_narrowband": 1.017818184692542e-11,
+            "d_steinberg": 1.0168728579387281e-11
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 5.756147270386499,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.6037695938468755,
+          "localization_factor_vs_panel_macro": 12.385067708155583,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.617270700432079,
+            "inclined_upper": 3.096211744679655,
+            "inclined_lower": 3.339383671189812
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.9187157567954995,
+            "nu0_hz": 1127.0971387058034,
+            "alpha2": 0.7209530087186318,
+            "d_dirlik": 7.54064196205659e-12,
+            "d_tovo_benasciutti": 6.7090888306140306e-12,
+            "d_narrowband": 1.0134601215531174e-11,
+            "d_steinberg": 1.0125188424708254e-11
+          }
+        }
+      }
+    },
+    "clamped_feet|payload_1p0kg|x": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "clamped_feet",
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "x"
+      },
+      "f1_hz": 644.0991838234278,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 53.749222662755756,
+      "max_top_disp_3sigma_mm": 0.13870769033639518,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 37.75724255143397,
+        "frame": 17.573061121513966,
+        "panel_x": 4.2355282727996535,
+        "panel_y": 7.9498462018755545
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 7.949846201875525,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 179.43978861558654,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 59.81326287186221,
+        "d_dirlik": 0.08066678815349625,
+        "d_tovo_benasciutti": 0.07677310346745944,
+        "d_narrowband": 0.082782754699924,
+        "d_steinberg": 0.0827058679298219
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 107.62338822967646,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 99.15289079029742,
+          "localization_factor_vs_panel_macro": 13.537795008447583,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 33.07991014665265,
+            "inclined_upper": 80.42454440963542,
+            "inclined_lower": 80.2504910490388
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 35.874462743225486,
+            "nu0_hz": 639.8299476810021,
+            "alpha2": 0.9605069880756795,
+            "d_dirlik": 0.0024877505221075876,
+            "d_tovo_benasciutti": 0.0023775118440628427,
+            "d_narrowband": 0.0025584578951210065,
+            "d_steinberg": 0.002556081656679664
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 130.52773211220762,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 83.79404522235548,
+          "localization_factor_vs_panel_macro": 16.41890029034946,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 33.26989452806086,
+            "inclined_upper": 80.3789602288116,
+            "inclined_lower": 80.15340935966282
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 43.50924403740254,
+            "nu0_hz": 645.4638872128379,
+            "alpha2": 0.9144565496804926,
+            "d_dirlik": 0.009428552286267494,
+            "d_tovo_benasciutti": 0.008841137417412152,
+            "d_narrowband": 0.009585159760709845,
+            "d_steinberg": 0.009576257278815097
+          }
+        }
+      }
+    },
+    "clamped_feet|payload_1p0kg|y": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "clamped_feet",
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "y"
+      },
+      "f1_hz": 644.0991838234278,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 53.74922266440134,
+      "max_top_disp_3sigma_mm": 0.1387076903416482,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 37.75724255259951,
+        "frame": 17.57306112120805,
+        "panel_x": 7.949846201881213,
+        "panel_y": 4.2355282728907095
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 7.94984620188123,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 179.43978861571532,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 59.81326287190513,
+        "d_dirlik": 0.08066678815453482,
+        "d_tovo_benasciutti": 0.07677310346840843,
+        "d_narrowband": 0.08278275470094633,
+        "d_steinberg": 0.08270586793084325
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 107.62338823287784,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 99.15289079337208,
+          "localization_factor_vs_panel_macro": 13.537795008840567,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 33.07991014696131,
+            "inclined_upper": 80.4245444126088,
+            "inclined_lower": 80.2504910491942
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 35.87446274429261,
+            "nu0_hz": 639.8299476836559,
+            "alpha2": 0.960506988076342,
+            "d_dirlik": 0.002487750522623984,
+            "d_tovo_benasciutti": 0.0023775118445590305,
+            "d_narrowband": 0.0025584578956491214,
+            "d_steinberg": 0.002556081657207291
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 130.527732112663,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 83.79404522270534,
+          "localization_factor_vs_panel_macro": 16.41890029039496,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 33.269894528371864,
+            "inclined_upper": 80.37896023178338,
+            "inclined_lower": 80.15340935981881
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 43.509244037554325,
+            "nu0_hz": 645.4638872173434,
+            "alpha2": 0.9144565496846081,
+            "d_dirlik": 0.009428552286554997,
+            "d_tovo_benasciutti": 0.008841137417687344,
+            "d_narrowband": 0.009585159761004141,
+            "d_steinberg": 0.00957625727910912
+          }
+        }
+      }
+    },
+    "clamped_feet|payload_1p0kg|z": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "clamped_feet",
+        "payload_mass_kg": 1.0,
+        "excitation_axis": "z"
+      },
+      "f1_hz": 644.0991838234278,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.1671866861568356,
+      "payload_grms": 15.40321351030923,
+      "max_top_disp_3sigma_mm": 0.001413118404219962,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.715394561185434,
+        "frame": 0.9739970762558097,
+        "panel_x": 0.2446155794537522,
+        "panel_y": 0.2446155794537791
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 0.2446155794537801,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 5.5213354767681055,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 1.8404451589227013,
+        "d_dirlik": 5.004481157929179e-12,
+        "d_tovo_benasciutti": 4.486988742712242e-12,
+        "d_narrowband": 6.592723996110661e-12,
+        "d_steinberg": 6.5866008215911215e-12
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 3.125891591837905,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 2.0501648786395927,
+          "localization_factor_vs_panel_macro": 12.778791926572852,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 1.8358895580185366,
+            "inclined_upper": 1.7763028637090827,
+            "inclined_lower": 1.8820704096252434
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.0419638639459683,
+            "nu0_hz": 976.0548382501972,
+            "alpha2": 0.6802285629603851,
+            "d_dirlik": 1.0481926526220197e-13,
+            "d_tovo_benasciutti": 9.395315877446103e-14,
+            "d_narrowband": 1.3811639722213488e-13,
+            "d_steinberg": 1.3798811780308146e-13
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 3.1842495512236666,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 1.9414906497837068,
+          "localization_factor_vs_panel_macro": 13.017362010768116,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 1.8496931058103807,
+            "inclined_upper": 1.7700736711999006,
+            "inclined_lower": 1.8762790246724
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.0614165170745555,
+            "nu0_hz": 976.209516179549,
+            "alpha2": 0.6791467209109443,
+            "d_dirlik": 1.1885027327040078e-13,
+            "d_tovo_benasciutti": 1.0656185862646289e-13,
+            "d_narrowband": 1.5665335863502387e-13,
+            "d_steinberg": 1.5650786250101914e-13
+          }
+        }
+      }
+    },
+    "clamped_feet|total_2p00kg|x": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "clamped_feet",
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "x"
+      },
+      "f1_hz": 490.6311911847533,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999973,
+      "payload_grms": 49.91541350410355,
+      "max_top_disp_3sigma_mm": 0.2096141843756213,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 57.70356233782571,
+        "frame": 26.72837097396266,
+        "panel_x": 6.458810666331778,
+        "panel_y": 12.091344595579745
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 12.091344595579379,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 272.91953368822544,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 90.97317789607511,
+        "d_dirlik": 1.08847470531868,
+        "d_tovo_benasciutti": 1.022813920860932,
+        "d_narrowband": 1.1067086608298164,
+        "d_steinberg": 1.1056807745909045
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 163.69291558078183,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 150.7390322337836,
+          "localization_factor_vs_panel_macro": 13.538024186377775,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 50.68059322738142,
+            "inclined_upper": 123.18131476926169,
+            "inclined_lower": 122.95825139917065
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 54.56430519359399,
+            "nu0_hz": 493.5322250145887,
+            "alpha2": 0.9328877789134705,
+            "d_dirlik": 0.033565798804602365,
+            "d_tovo_benasciutti": 0.0316345236565939,
+            "d_narrowband": 0.03417174414512071,
+            "d_steinberg": 0.03414000619383366
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 200.46418698190683,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 127.8583433024944,
+          "localization_factor_vs_panel_macro": 16.579147620620866,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 50.97428414405076,
+            "inclined_upper": 123.1102197522163,
+            "inclined_lower": 122.80592166447151
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 66.8213956606356,
+            "nu0_hz": 497.7415742924267,
+            "alpha2": 0.8828296238810306,
+            "d_dirlik": 0.13464339325312946,
+            "d_tovo_benasciutti": 0.126599548362579,
+            "d_narrowband": 0.13671071527286893,
+            "d_steinberg": 0.13658374141975443
+          }
+        }
+      }
+    },
+    "clamped_feet|total_2p00kg|y": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "clamped_feet",
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "y"
+      },
+      "f1_hz": 490.6311911847533,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999978,
+      "payload_grms": 49.915413504204444,
+      "max_top_disp_3sigma_mm": 0.2096141843779683,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 57.70356233760018,
+        "frame": 26.728370973421836,
+        "panel_x": 12.091344595462564,
+        "panel_y": 6.4588106662739495
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 12.091344595462404,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 272.9195336855851,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 90.97317789519505,
+        "d_dirlik": 1.0884747052497585,
+        "d_tovo_benasciutti": 1.0228139207957947,
+        "d_narrowband": 1.1067086607598904,
+        "d_steinberg": 1.1056807745210444
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 163.69291558230043,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 150.7390322352096,
+          "localization_factor_vs_panel_macro": 13.53802418663434,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 50.680593226811524,
+            "inclined_upper": 123.18131477071765,
+            "inclined_lower": 122.95825139830464
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 54.56430519410016,
+            "nu0_hz": 493.53222501402246,
+            "alpha2": 0.9328877789139376,
+            "d_dirlik": 0.03356579880668441,
+            "d_tovo_benasciutti": 0.03163452365856711,
+            "d_narrowband": 0.034171744147237074,
+            "d_steinberg": 0.03414000619594808
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 200.46418698002023,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 127.85834330130717,
+          "localization_factor_vs_panel_macro": 16.57914762062523,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 50.97428414347424,
+            "inclined_upper": 123.11021975367194,
+            "inclined_lower": 122.80592166360658
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 66.82139566000676,
+            "nu0_hz": 497.74157429348475,
+            "alpha2": 0.8828296238828639,
+            "d_dirlik": 0.13464339324481628,
+            "d_tovo_benasciutti": 0.1265995483547548,
+            "d_narrowband": 0.136710715264411,
+            "d_steinberg": 0.13658374141130425
+          }
+        }
+      }
+    },
+    "clamped_feet|total_2p00kg|z": {
+      "config": {
+        "theta_deg": 48.556339263916016,
+        "thickness_t_mm": 0.615922212600708,
+        "length_l_mm": 9.246587753295898,
+        "height_h_mm": 13.83396053314209,
+        "panel_relative_density": 0.2215184899405578,
+        "n_div_xy": 16,
+        "n_div_z": 32,
+        "support": "clamped_feet",
+        "payload_mass_kg": 1.8328133138431641,
+        "excitation_axis": "z"
+      },
+      "f1_hz": 490.6311911847533,
+      "panel_relative_density_chassis": 0.2215184899405578,
+      "m_structural_kg": 0.16718668615683577,
+      "rigid_body_mass_kg": 1.9999999999999978,
+      "payload_grms": 17.15095997964955,
+      "max_top_disp_3sigma_mm": 0.0027007448353981917,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 3.239643784529649,
+        "frame": 1.8247728833858337,
+        "panel_x": 0.4545264222199777,
+        "panel_y": 0.45452642222029993
+      },
+      "macro_critical_region": "rail",
+      "panel_macro_sigma_3sigma_mpa": 0.45452642222030043,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 10.259333709395271,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 3.419777903131758,
+        "d_dirlik": 3.78994210777851e-10,
+        "d_tovo_benasciutti": 3.374995638059371e-10,
+        "d_narrowband": 5.086820010453215e-10,
+        "d_steinberg": 5.082095485857333e-10
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 5.697102229393669,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.685104032515496,
+          "localization_factor_vs_panel_macro": 12.53414972349482,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.433323702353606,
+            "inclined_upper": 3.168622635350512,
+            "inclined_lower": 3.4106269765367037
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.8990340764645561,
+            "nu0_hz": 1119.717558304181,
+            "alpha2": 0.7182324946186737,
+            "d_dirlik": 6.990189152952384e-12,
+            "d_tovo_benasciutti": 6.221989342478506e-12,
+            "d_narrowband": 9.386510986233364e-12,
+            "d_steinberg": 9.377793004875108e-12
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 5.778467226182093,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 3.53493411524968,
+          "localization_factor_vs_panel_macro": 12.713160211798156,
+          "wall_mean_axial_sigma_3sigma_mpa": {
+            "vertical_wall": 3.459081844521859,
+            "inclined_upper": 3.1572340174075357,
+            "inclined_lower": 3.3999138669899445
+          },
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.926155742060697,
+            "nu0_hz": 1122.7626440852105,
+            "alpha2": 0.7185416951985698,
+            "d_dirlik": 7.710326054842612e-12,
+            "d_tovo_benasciutti": 6.863458872206988e-12,
+            "d_narrowband": 1.0364835736201204e-11,
+            "d_steinberg": 1.0355209108707543e-11
+          }
+        }
+      }
+    }
+  },
+  "governing": {
+    "guided_rails|payload_1p0kg": {
+      "macro_case": "guided_rails|payload_1p0kg|z",
+      "macro_region": "rail",
+      "macro_sigma_3sigma_mpa": 1.7232802940709946,
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.52012334528892,
+      "local_case": "guided_rails|payload_1p0kg|x",
+      "max_local_rve_sigma_3sigma_mpa": 13.999433951217654,
+      "max_local_rve_p99_sigma_3sigma_mpa": 7.88178630268225,
+      "wall_mean_axial_sigma_3sigma_mpa": {
+        "vertical_wall": 8.237534605399835,
+        "inclined_upper": 7.1098616861610635,
+        "inclined_lower": 7.060447925646834
+      }
+    },
+    "guided_rails|total_2p00kg": {
+      "macro_case": "guided_rails|total_2p00kg|z",
+      "macro_region": "rail",
+      "macro_sigma_3sigma_mpa": 3.281783599061506,
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.508204936067287,
+      "local_case": "guided_rails|total_2p00kg|x",
+      "max_local_rve_sigma_3sigma_mpa": 13.991882993226907,
+      "max_local_rve_p99_sigma_3sigma_mpa": 7.877849332791088,
+      "wall_mean_axial_sigma_3sigma_mpa": {
+        "vertical_wall": 8.233023471581578,
+        "inclined_upper": 7.10581748970013,
+        "inclined_lower": 7.056502800318978
+      }
+    },
+    "elastic_guides|payload_1p0kg": {
+      "macro_case": "elastic_guides|payload_1p0kg|x",
+      "macro_region": "frame",
+      "macro_sigma_3sigma_mpa": 3.0389517842682663,
+      "bound_kt_over_rho_sigma_3sigma_mpa": 11.432299401404698,
+      "local_case": "elastic_guides|payload_1p0kg|x",
+      "max_local_rve_sigma_3sigma_mpa": 7.239170541156998,
+      "max_local_rve_p99_sigma_3sigma_mpa": 3.6969491649744732,
+      "wall_mean_axial_sigma_3sigma_mpa": {
+        "vertical_wall": 4.3568932413208294,
+        "inclined_upper": 3.7740097327125386,
+        "inclined_lower": 3.7930057073708006
+      }
+    },
+    "elastic_guides|total_2p00kg": {
+      "macro_case": "elastic_guides|total_2p00kg|x",
+      "macro_region": "frame",
+      "macro_sigma_3sigma_mpa": 3.960081197294994,
+      "bound_kt_over_rho_sigma_3sigma_mpa": 10.49043588264799,
+      "local_case": "elastic_guides|total_2p00kg|y",
+      "max_local_rve_sigma_3sigma_mpa": 6.904406153376643,
+      "max_local_rve_p99_sigma_3sigma_mpa": 3.872992450701604,
+      "wall_mean_axial_sigma_3sigma_mpa": {
+        "vertical_wall": 3.9246086840531267,
+        "inclined_upper": 3.419311220149683,
+        "inclined_lower": 3.450066156067861
+      }
+    },
+    "clamped_feet|payload_1p0kg": {
+      "macro_case": "clamped_feet|payload_1p0kg|y",
+      "macro_region": "rail",
+      "macro_sigma_3sigma_mpa": 37.75724255259951,
+      "bound_kt_over_rho_sigma_3sigma_mpa": 179.43978861571532,
+      "local_case": "clamped_feet|payload_1p0kg|y",
+      "max_local_rve_sigma_3sigma_mpa": 130.527732112663,
+      "max_local_rve_p99_sigma_3sigma_mpa": 99.15289079337208,
+      "wall_mean_axial_sigma_3sigma_mpa": {
+        "vertical_wall": 33.269894528371864,
+        "inclined_upper": 80.4245444126088,
+        "inclined_lower": 80.2504910491942
+      }
+    },
+    "clamped_feet|total_2p00kg": {
+      "macro_case": "clamped_feet|total_2p00kg|x",
+      "macro_region": "rail",
+      "macro_sigma_3sigma_mpa": 57.70356233782571,
+      "bound_kt_over_rho_sigma_3sigma_mpa": 272.91953368822544,
+      "local_case": "clamped_feet|total_2p00kg|x",
+      "max_local_rve_sigma_3sigma_mpa": 200.46418698190683,
+      "max_local_rve_p99_sigma_3sigma_mpa": 150.7390322352096,
+      "wall_mean_axial_sigma_3sigma_mpa": {
+        "vertical_wall": 50.97428414405076,
+        "inclined_upper": 123.18131477071765,
+        "inclined_lower": 122.95825139917065
+      }
+    }
+  },
+  "governing_all": {
+    "bound_sigma_3sigma_mpa": 272.91953368822544,
+    "max_local_rve_sigma_3sigma_mpa": 200.46418698190683
+  }
+}

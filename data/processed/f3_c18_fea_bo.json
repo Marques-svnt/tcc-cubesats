@@ -1,0 +1,494 @@
+{
+  "fea_base": "16x32 chassis, F7-T01 converged panel C^H (RVE 96, jitter 0, eps 1e-5) = DoE base",
+  "n_seeds": 10,
+  "n_seeds_planned": 10,
+  "reference_point": [
+    0.3,
+    1.13,
+    -100.0
+  ],
+  "ideal_common": [
+    0.1501665511027208,
+    1.064443193862238,
+    -1542.861487687774
+  ],
+  "settings": {
+    "bo": {
+      "init_sobol": 12,
+      "iterations": 22,
+      "q": 4,
+      "candidates": 4096,
+      "mc_samples": 128
+    },
+    "surrogate": {
+      "doe_rows": 80,
+      "front_validations": 20,
+      "members": 10
+    }
+  },
+  "hv_norm": {
+    "qlognehvi_on_fea": {
+      "per_seed": [
+        0.5436674357420802,
+        0.5316938963281805,
+        0.534985574271224,
+        0.5291328415800958,
+        0.535367793636707,
+        0.5405390998537715,
+        0.5360601956488247,
+        0.535003636811797,
+        0.5342992363397383,
+        0.5303367047227382
+      ],
+      "mean": 0.5351086414935156,
+      "std": 0.0044037712380866605
+    },
+    "surrogate_nsga2_same_cost": {
+      "per_seed": [
+        0.5315675520496754,
+        0.5230975882100668,
+        0.4929251898599053,
+        0.52869646893779,
+        0.528822489170885,
+        0.5344993461976406,
+        0.5129959152719006,
+        0.5392148616832922,
+        0.5354267879587639,
+        0.5333386750644371
+      ],
+      "mean": 0.5260584874404357,
+      "std": 0.013773025309177558
+    }
+  },
+  "paired_bo_minus_surrogate": {
+    "mean": 0.009050154053080007,
+    "std": 0.014180641931418905,
+    "n_bo_better": 7,
+    "wilcoxon_p": 0.064453125
+  },
+  "bo_anytime_hv_norm": {
+    "n_fea": [
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100
+    ],
+    "mean": [
+      0.3390321368719665,
+      0.4097427850924936,
+      0.43518128556639357,
+      0.4553204027469596,
+      0.4781596572214366,
+      0.49216857568290917,
+      0.49925340489422193,
+      0.5052905978489094,
+      0.5122686323344184,
+      0.515065111673673,
+      0.5182595158292087,
+      0.5211513846284891,
+      0.5231850290309424,
+      0.5245301210694782,
+      0.5262343258913217,
+      0.5273503137666037,
+      0.5291731335617169,
+      0.5303712918620427,
+      0.5318049769647285,
+      0.533285957408171,
+      0.533978941353153,
+      0.5344360906185204,
+      0.5351086414935156
+    ],
+    "std": [
+      0.02070582740605778,
+      0.045135359033301736,
+      0.03547796724799767,
+      0.03379211821393024,
+      0.02177326906038552,
+      0.01583130714867988,
+      0.0160724270938838,
+      0.012332374013851066,
+      0.009226720159588612,
+      0.009059555068758846,
+      0.008070461620526676,
+      0.008469649628285428,
+      0.007201039824520337,
+      0.00694603139331911,
+      0.006313429203491349,
+      0.00640565035539252,
+      0.0057912103333020715,
+      0.005754382818365295,
+      0.005989898035624859,
+      0.0047854329740689636,
+      0.004572245232605778,
+      0.004412948580679108,
+      0.0044037712380866605
+    ]
+  },
+  "surrogate_front_f1_bias": {
+    "mean": 0.11197085167847726,
+    "min": -0.2136038704251646,
+    "max": 1.3644295279159246,
+    "n": 200
+  },
+  "routes_per_seed": {
+    "qlognehvi_on_fea": [
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 51,
+        "hv_norm": 0.5436674357420802,
+        "best_topsis": {
+          "theta_deg": 45.5050948029384,
+          "thickness_t": 0.5648922112155361,
+          "length_l": 9.818940877914429,
+          "height_h": 13.2151859998703,
+          "m_structural_kg": 0.1632469044614729,
+          "transmissibility_ratio": 1.0938072392464868,
+          "first_natural_freq_hz": 874.8652946445194,
+          "peak_3sigma_stress_mpa": 1.733192592545685
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 52,
+        "hv_norm": 0.5316938963281805,
+        "best_topsis": {
+          "theta_deg": 45.19726394675672,
+          "thickness_t": 0.6303402126757902,
+          "length_l": 8.572172164916992,
+          "height_h": 11.577422380447388,
+          "m_structural_kg": 0.1707154687157655,
+          "transmissibility_ratio": 1.0921635112280752,
+          "first_natural_freq_hz": 898.3868920372337,
+          "peak_3sigma_stress_mpa": 1.7233666522145956
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 54,
+        "hv_norm": 0.534985574271224,
+        "best_topsis": {
+          "theta_deg": 47.34687056392431,
+          "thickness_t": 0.5564384244014984,
+          "length_l": 9.897776007652284,
+          "height_h": 14.499430179595947,
+          "m_structural_kg": 0.1618916893107994,
+          "transmissibility_ratio": 1.0932273417075586,
+          "first_natural_freq_hz": 868.7301313709565,
+          "peak_3sigma_stress_mpa": 1.7289756439799504
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 50,
+        "hv_norm": 0.5291328415800958,
+        "best_topsis": {
+          "theta_deg": 45.1839713100344,
+          "thickness_t": 0.5763307722979434,
+          "length_l": 9.78531777858734,
+          "height_h": 12.590914011001589,
+          "m_structural_kg": 0.1650477717299577,
+          "transmissibility_ratio": 1.0942385708161615,
+          "first_natural_freq_hz": 874.1681691190514,
+          "peak_3sigma_stress_mpa": 1.7356753650557013
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 56,
+        "hv_norm": 0.535367793636707,
+        "best_topsis": {
+          "theta_deg": 45.487941592000425,
+          "thickness_t": 0.5676709322161706,
+          "length_l": 8.086176633834839,
+          "height_h": 10.42992866039276,
+          "m_structural_kg": 0.1707569781590873,
+          "transmissibility_ratio": 1.0931344631436593,
+          "first_natural_freq_hz": 887.2499924139711,
+          "peak_3sigma_stress_mpa": 1.729389797504974
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 61,
+        "hv_norm": 0.5405390998537715,
+        "best_topsis": {
+          "theta_deg": 46.12028220668435,
+          "thickness_t": 0.5041927332382579,
+          "length_l": 9.480170011520386,
+          "height_h": 13.039351105690002,
+          "m_structural_kg": 0.1609502121638854,
+          "transmissibility_ratio": 1.093992542359427,
+          "first_natural_freq_hz": 868.051797082274,
+          "peak_3sigma_stress_mpa": 1.7340760551856702
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 48,
+        "hv_norm": 0.5360601956488247,
+        "best_topsis": {
+          "theta_deg": 45.82661831751466,
+          "thickness_t": 0.5034333700242155,
+          "length_l": 9.565296530723572,
+          "height_h": 13.521879076957704,
+          "m_structural_kg": 0.1600456609927983,
+          "transmissibility_ratio": 1.0935681266587682,
+          "first_natural_freq_hz": 883.7966041734202,
+          "peak_3sigma_stress_mpa": 1.7314555464781605
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 58,
+        "hv_norm": 0.535003636811797,
+        "best_topsis": {
+          "theta_deg": 45.65885003656149,
+          "thickness_t": 0.5048711056567554,
+          "length_l": 8.567102074623108,
+          "height_h": 11.549383997917175,
+          "m_structural_kg": 0.1639927429090392,
+          "transmissibility_ratio": 1.0937041806738064,
+          "first_natural_freq_hz": 874.4221519707188,
+          "peak_3sigma_stress_mpa": 1.7326494117919666
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 56,
+        "hv_norm": 0.5342992363397383,
+        "best_topsis": {
+          "theta_deg": 45.14622910879552,
+          "thickness_t": 0.5146741986477323,
+          "length_l": 8.910255312919617,
+          "height_h": 11.719379186630247,
+          "m_structural_kg": 0.1637091399999999,
+          "transmissibility_ratio": 1.0940462865766507,
+          "first_natural_freq_hz": 875.2841388468315,
+          "peak_3sigma_stress_mpa": 1.734545123315574
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 100,
+        "n_nondominated": 53,
+        "hv_norm": 0.5303367047227382,
+        "best_topsis": {
+          "theta_deg": 45.88392585515976,
+          "thickness_t": 0.531072617452653,
+          "length_l": 8.410800457000732,
+          "height_h": 10.333361983299255,
+          "m_structural_kg": 0.1701385564232803,
+          "transmissibility_ratio": 1.0942142064496674,
+          "first_natural_freq_hz": 880.3456100175441,
+          "peak_3sigma_stress_mpa": 1.7360387098428691
+        }
+      }
+    ],
+    "surrogate_nsga2_same_cost": [
+      {
+        "n_fea": 100,
+        "n_feasible": 92,
+        "n_nondominated": 36,
+        "hv_norm": 0.5315675520496754,
+        "best_topsis": {
+          "theta_deg": 45.3115348815918,
+          "thickness_t": 0.504987359046936,
+          "length_l": 9.503782272338867,
+          "height_h": 11.915087699890137,
+          "m_structural_kg": 0.1634326716649982,
+          "transmissibility_ratio": 1.0949848966241058,
+          "first_natural_freq_hz": 867.7023787671145,
+          "peak_3sigma_stress_mpa": 1.7400695216103834
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 86,
+        "n_nondominated": 30,
+        "hv_norm": 0.5230975882100668,
+        "best_topsis": {
+          "theta_deg": 45.33468627929688,
+          "thickness_t": 0.5292028188705444,
+          "length_l": 9.832172393798828,
+          "height_h": 9.472975730895996,
+          "m_structural_kg": 0.185427444473493,
+          "transmissibility_ratio": 1.091009978234291,
+          "first_natural_freq_hz": 963.6392684684251,
+          "peak_3sigma_stress_mpa": 1.7285598585598403
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 86,
+        "n_nondominated": 32,
+        "hv_norm": 0.4929251898599053,
+        "best_topsis": {
+          "theta_deg": 46.9095442250911,
+          "thickness_t": 0.5520420234802548,
+          "length_l": 8.153676203812466,
+          "height_h": 11.614834798716617,
+          "m_structural_kg": 0.1678245639355,
+          "transmissibility_ratio": 1.0922779026630802,
+          "first_natural_freq_hz": 881.311594248427,
+          "peak_3sigma_stress_mpa": 1.7232897375996703
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 86,
+        "n_nondominated": 40,
+        "hv_norm": 0.52869646893779,
+        "best_topsis": {
+          "theta_deg": 45.31728363037109,
+          "thickness_t": 0.507401704788208,
+          "length_l": 9.579503059387209,
+          "height_h": 8.920890808105469,
+          "m_structural_kg": 0.189230721547325,
+          "transmissibility_ratio": 1.0902361117154469,
+          "first_natural_freq_hz": 1000.4005435237524,
+          "peak_3sigma_stress_mpa": 1.7255333669427146
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 86,
+        "n_nondominated": 36,
+        "hv_norm": 0.528822489170885,
+        "best_topsis": {
+          "theta_deg": 46.78114700317383,
+          "thickness_t": 0.5215542316436768,
+          "length_l": 9.70416259765625,
+          "height_h": 13.142422676086426,
+          "m_structural_kg": 0.1620925869725027,
+          "transmissibility_ratio": 1.0942990233385934,
+          "first_natural_freq_hz": 856.2179957210619,
+          "peak_3sigma_stress_mpa": 1.7356061440258788
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 81,
+        "n_nondominated": 34,
+        "hv_norm": 0.5344993461976406,
+        "best_topsis": {
+          "theta_deg": 49.96240234375,
+          "thickness_t": 0.5144817233085632,
+          "length_l": 9.835597038269045,
+          "height_h": 14.985082626342772,
+          "m_structural_kg": 0.1607761730929749,
+          "transmissibility_ratio": 1.0934999763375874,
+          "first_natural_freq_hz": 845.5167363408264,
+          "peak_3sigma_stress_mpa": 1.7303297054374538
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 86,
+        "n_nondominated": 29,
+        "hv_norm": 0.5129959152719006,
+        "best_topsis": {
+          "theta_deg": 49.50354766845703,
+          "thickness_t": 0.511512279510498,
+          "length_l": 9.904485702514648,
+          "height_h": 14.599896430969238,
+          "m_structural_kg": 0.1608531052792474,
+          "transmissibility_ratio": 1.0937326049110427,
+          "first_natural_freq_hz": 846.91236650343,
+          "peak_3sigma_stress_mpa": 1.7319447711136815
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 83,
+        "n_nondominated": 35,
+        "hv_norm": 0.5392148616832922,
+        "best_topsis": {
+          "theta_deg": 46.9095442250911,
+          "thickness_t": 0.5520420234802548,
+          "length_l": 8.153676203812466,
+          "height_h": 11.614834798716617,
+          "m_structural_kg": 0.1678245639355,
+          "transmissibility_ratio": 1.0922779026630802,
+          "first_natural_freq_hz": 881.311594248427,
+          "peak_3sigma_stress_mpa": 1.7232897375996703
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 84,
+        "n_nondominated": 29,
+        "hv_norm": 0.5354267879587639,
+        "best_topsis": {
+          "theta_deg": 50.05766677856445,
+          "thickness_t": 0.5346990823745728,
+          "length_l": 9.884160041809082,
+          "height_h": 15.00368595123291,
+          "m_structural_kg": 0.1618076291887124,
+          "transmissibility_ratio": 1.093357247187592,
+          "first_natural_freq_hz": 845.9670240606781,
+          "peak_3sigma_stress_mpa": 1.7295332804565442
+        }
+      },
+      {
+        "n_fea": 100,
+        "n_feasible": 86,
+        "n_nondominated": 33,
+        "hv_norm": 0.5333386750644371,
+        "best_topsis": {
+          "theta_deg": 46.77767562866211,
+          "thickness_t": 0.5144568085670471,
+          "length_l": 9.870466232299805,
+          "height_h": 14.458383560180664,
+          "m_structural_kg": 0.1595500437276758,
+          "transmissibility_ratio": 1.0936436939394134,
+          "first_natural_freq_hz": 867.4375233337487,
+          "peak_3sigma_stress_mpa": 1.7315459904898227
+        }
+      }
+    ]
+  },
+  "full_doe_230_plus_x_star": {
+    "n_fea": 231,
+    "n_feasible": 190,
+    "n_nondominated": 41,
+    "hv_norm": 0.5284078376864948,
+    "best_topsis": {
+      "theta_deg": 46.9095442250911,
+      "thickness_t": 0.5520420234802548,
+      "length_l": 8.153676203812466,
+      "height_h": 11.614834798716617,
+      "m_structural_kg": 0.1678245639355,
+      "transmissibility_ratio": 1.0922779026630802,
+      "first_natural_freq_hz": 881.311594248427,
+      "peak_3sigma_stress_mpa": 1.7232897375996703
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "bracket_mm": [
+    0.2,
+    1.6
+  ],
+  "supports": {
+    "guided_rails": {
+      "target_f1_hz": 859.3255012218382,
+      "t_equivalent_mm": 0.8295439371432177,
+      "f1_hz": 859.3224787296735,
+      "m_structural_kg": 0.21263099393890025,
+      "m_x_star_kg": 0.16718668615683577,
+      "mass_ratio_to_x_star": 1.271817743545881
+    },
+    "clamped_feet": {
+      "target_f1_hz": 644.099183823469,
+      "t_equivalent_mm": 0.6253619187955293,
+      "f1_hz": 644.1059300787342,
+      "m_structural_kg": 0.19310114726281477,
+      "m_x_star_kg": 0.16718668615683577,
+      "mass_ratio_to_x_star": 1.1550031387168531
+    }
+  }
+}

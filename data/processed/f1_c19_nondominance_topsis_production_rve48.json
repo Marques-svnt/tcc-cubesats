@@ -1,0 +1,67 @@
+{
+  "n_samples": 230,
+  "n_feasible": 189,
+  "objectives": [
+    "m_structural_kg",
+    "transmissibility_ratio",
+    "first_natural_freq_hz"
+  ],
+  "x_star_objectives": {
+    "m_structural_kg": 0.16860644480109735,
+    "transmissibility_ratio": 1.0917662935997412,
+    "first_natural_freq_hz": 868.7881570978443
+  },
+  "dominance_all": {
+    "x_star_non_dominated": true,
+    "n_dominating_samples": 0,
+    "dominating_samples": [],
+    "pareto_front_size_with_x_star": 37
+  },
+  "dominance_feasible": {
+    "x_star_non_dominated": true,
+    "n_dominating_samples": 0,
+    "dominating_samples": [],
+    "pareto_front_size_with_x_star": 32
+  },
+  "topsis_fea_data": {
+    "weights": [
+      0.35,
+      0.45,
+      0.2
+    ],
+    "x_star_closeness": 0.5782410236974261,
+    "x_star_rank": 17,
+    "n_alternatives": 190,
+    "winner": {
+      "theta_deg": 50.06757354736328,
+      "thickness_t": 0.5699275135993958,
+      "length_l": 9.965703964233398,
+      "height_h": 8.876307487487793,
+      "m_structural_kg": 0.2273605075720162,
+      "transmissibility_ratio": 1.080062147921682,
+      "first_natural_freq_hz": 1198.2719851909883
+    }
+  },
+  "topsis_fea_pareto_front": {
+    "n_alternatives": 32,
+    "x_star_closeness": 0.6188689808243331,
+    "x_star_rank": 4,
+    "winner_objectives": {
+      "m_structural_kg": 0.1639153243874643,
+      "transmissibility_ratio": 1.0929718690820502,
+      "first_natural_freq_hz": 878.9574997625098
+    }
+  },
+  "topsis_weight_sensitivity": {
+    "grid_step": 0.05,
+    "n_weight_vectors": 171,
+    "fraction_x_star_rank1": 0.0,
+    "fraction_x_star_top5": 0.29239766081871343,
+    "rank_median": 36.0,
+    "rank_max": 46,
+    "rank_range_within_0.1_of_nominal": [
+      4,
+      41
+    ]
+  }
+}

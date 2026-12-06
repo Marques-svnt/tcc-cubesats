@@ -1,0 +1,356 @@
+{
+  "panel_mm": [
+    83.0,
+    1.6,
+    107.5
+  ],
+  "n_layers_resolved": 2,
+  "delta_mm": 0.01,
+  "x_star": {
+    "theta_deg": 48.556339263916016,
+    "thickness_t_mm": 0.615922212600708,
+    "length_l_mm": 9.246587753295898,
+    "height_h_mm": 13.83396053314209
+  },
+  "runs": {
+    "16": {
+      "resolved": {
+        "frequencies_hz": [
+          1061.2609948899762,
+          2134.260552341792,
+          2175.3075314440307
+        ],
+        "f1_hz": 1061.2609948899762,
+        "stiffness_n_per_mm": {
+          "shear_x": 1883.8520715894567,
+          "compression_z": 11143.932943076004
+        },
+        "n_cell": 16,
+        "voxel_mm": 0.7650202237838618,
+        "n_el": [
+          108,
+          2,
+          141
+        ],
+        "elements_kept": 14167,
+        "dofs": 97680,
+        "relative_density_kept": 0.22104140520872853,
+        "relative_density_all": 0.22104140520872853,
+        "mass_kg": 0.0084570668301229,
+        "wall_stress": {
+          "shear_x": {
+            "max_mpa": 6.422803423135134,
+            "interior_max_mpa": 3.9154043716797866,
+            "interior_p99_mpa": 3.5289651837920037
+          },
+          "compression_z": {
+            "max_mpa": 11.451681164462196,
+            "interior_max_mpa": 9.561864648866306,
+            "interior_p99_mpa": 8.568586388396898
+          }
+        },
+        "wall_time_s": 26.75432538986206
+      },
+      "homogenized": {
+        "n_cell": 16,
+        "relative_density_voxel": 0.22273662551440326,
+        "meshes": {
+          "20x26": {
+            "frequencies_hz": [
+              934.145911934487,
+              1788.179786494901,
+              1996.0339062473372
+            ],
+            "f1_hz": 934.145911934487,
+            "stiffness_n_per_mm": {
+              "shear_x": 2066.462383558732,
+              "compression_z": 11861.874309647794
+            },
+            "dofs": 32595,
+            "mass_kg": 0.008521832016460906,
+            "wall_stress": {
+              "shear_x": {
+                "max_mpa": 5.423174979720745,
+                "interior_max_mpa": 3.778837560184571,
+                "interior_p99_mpa": 3.545932157127102,
+                "macro_vm_max_mpa": 0.7873900803675826
+              },
+              "compression_z": {
+                "max_mpa": 8.91361212840927,
+                "interior_max_mpa": 7.0876141110143696,
+                "interior_p99_mpa": 6.579624296857408,
+                "macro_vm_max_mpa": 1.2873786441874335
+              }
+            }
+          },
+          "40x52": {
+            "frequencies_hz": [
+              931.9960625438581,
+              1780.3710604586338,
+              1990.1763635397895
+            ],
+            "f1_hz": 931.9960625438581,
+            "stiffness_n_per_mm": {
+              "shear_x": 2064.5451952978506,
+              "compression_z": 11853.947558770318
+            },
+            "dofs": 127575,
+            "mass_kg": 0.008521832016460904,
+            "wall_stress": {
+              "shear_x": {
+                "max_mpa": 6.766125531261963,
+                "interior_max_mpa": 3.7835391697096745,
+                "interior_p99_mpa": 3.5489061877857253,
+                "macro_vm_max_mpa": 0.9747443370922236
+              },
+              "compression_z": {
+                "max_mpa": 10.77519639056041,
+                "interior_max_mpa": 7.090642966689408,
+                "interior_p99_mpa": 6.60988690286625,
+                "macro_vm_max_mpa": 1.5532263324408735
+              }
+            }
+          }
+        }
+      },
+      "relative_difference_homogenized_vs_resolved": {
+        "f1": -0.12180315018504884,
+        "stiffness_shear_x": 0.09591683255465933,
+        "stiffness_compression_z": 0.06371310912593597,
+        "wall_stress_shear_x_max_mpa": 0.05345362227499795,
+        "wall_stress_shear_x_interior_max_mpa": -0.03367856534152547,
+        "wall_stress_shear_x_interior_p99_mpa": 0.005650666117452019,
+        "wall_stress_compression_z_max_mpa": -0.05907296615986035,
+        "wall_stress_compression_z_interior_max_mpa": -0.2584455828361779,
+        "wall_stress_compression_z_interior_p99_mpa": -0.22859073792883855,
+        "mass": 0.007658114525868287
+      }
+    },
+    "32": {
+      "resolved": {
+        "frequencies_hz": [
+          965.5820133842601,
+          1873.9869509201988,
+          2033.1195797981027
+        ],
+        "f1_hz": 965.5820133842601,
+        "stiffness_n_per_mm": {
+          "shear_x": 1789.4650154685364,
+          "compression_z": 10411.821278192925
+        },
+        "n_cell": 32,
+        "voxel_mm": 0.3825101118919309,
+        "n_el": [
+          217,
+          2,
+          281
+        ],
+        "elements_kept": 39195,
+        "dofs": 257217,
+        "relative_density_kept": 0.22128136959958794,
+        "relative_density_all": 0.22128136959958794,
+        "mass_kg": 0.00846619269272342,
+        "wall_stress": {
+          "shear_x": {
+            "max_mpa": 6.931893729717954,
+            "interior_max_mpa": 4.317251024643047,
+            "interior_p99_mpa": 3.410487808836525
+          },
+          "compression_z": {
+            "max_mpa": 12.558942839803606,
+            "interior_max_mpa": 8.840766882193137,
+            "interior_p99_mpa": 8.32109456431922
+          }
+        },
+        "wall_time_s": 121.69051456451416
+      },
+      "homogenized": {
+        "n_cell": 32,
+        "relative_density_voxel": 0.2208076131687243,
+        "meshes": {
+          "20x26": {
+            "frequencies_hz": [
+              895.6751396640989,
+              1679.3904291147885,
+              1940.641553569136
+            ],
+            "f1_hz": 895.6751396640989,
+            "stiffness_n_per_mm": {
+              "shear_x": 1940.8619004647182,
+              "compression_z": 10801.279630680343
+            },
+            "dofs": 32595,
+            "mass_kg": 0.008448028621399178,
+            "wall_stress": {
+              "shear_x": {
+                "max_mpa": 6.714415416434826,
+                "interior_max_mpa": 4.164850880591313,
+                "interior_p99_mpa": 3.6677216770927887,
+                "macro_vm_max_mpa": 0.7356232481222883
+              },
+              "compression_z": {
+                "max_mpa": 11.393651130420368,
+                "interior_max_mpa": 8.977256227590232,
+                "interior_p99_mpa": 8.129952337820521,
+                "macro_vm_max_mpa": 1.242698535453548
+              }
+            }
+          },
+          "40x52": {
+            "frequencies_hz": [
+              893.6278239175799,
+              1672.1667373375842,
+              1934.9026147140912
+            ],
+            "f1_hz": 893.6278239175799,
+            "stiffness_n_per_mm": {
+              "shear_x": 1938.7701469309177,
+              "compression_z": 10793.147455497305
+            },
+            "dofs": 127575,
+            "mass_kg": 0.008448028621399177,
+            "wall_stress": {
+              "shear_x": {
+                "max_mpa": 8.443559142691466,
+                "interior_max_mpa": 4.174018927924504,
+                "interior_p99_mpa": 3.6856906126785556,
+                "macro_vm_max_mpa": 0.9175914443061527
+              },
+              "compression_z": {
+                "max_mpa": 14.007457069042053,
+                "interior_max_mpa": 8.983572753781447,
+                "interior_p99_mpa": 8.142491167832016,
+                "macro_vm_max_mpa": 1.5221599336586047
+              }
+            }
+          }
+        }
+      },
+      "relative_difference_homogenized_vs_resolved": {
+        "f1": -0.07451898281999736,
+        "stiffness_shear_x": 0.0834356247100414,
+        "stiffness_compression_z": 0.036624349104325216,
+        "wall_stress_shear_x_max_mpa": 0.2180739451461584,
+        "wall_stress_shear_x_interior_max_mpa": -0.03317668949546104,
+        "wall_stress_shear_x_interior_p99_mpa": 0.0806930912138093,
+        "wall_stress_compression_z_max_mpa": 0.11533727382273029,
+        "wall_stress_compression_z_interior_max_mpa": 0.016153109056177728,
+        "wall_stress_compression_z_interior_p99_mpa": -0.02146393062915697,
+        "mass": -0.0021454828614820842
+      }
+    },
+    "48": {
+      "resolved": {
+        "frequencies_hz": [
+          946.1894282487275,
+          1826.4152805399299,
+          2000.634235441109
+        ],
+        "f1_hz": 946.1894282487275,
+        "stiffness_n_per_mm": {
+          "shear_x": 1768.119853341113,
+          "compression_z": 10234.307421324218
+        },
+        "n_cell": 48,
+        "voxel_mm": 0.25500674126128725,
+        "n_el": [
+          325,
+          2,
+          422
+        ],
+        "elements_kept": 84553,
+        "dofs": 505746,
+        "relative_density_kept": 0.2213176975736217,
+        "relative_density_all": 0.2213176975736217,
+        "mass_kg": 0.00846757754755913,
+        "wall_stress": {
+          "shear_x": {
+            "max_mpa": 7.35089015328053,
+            "interior_max_mpa": 4.655951707771081,
+            "interior_p99_mpa": 3.6251474744830294
+          },
+          "compression_z": {
+            "max_mpa": 12.71626928521462,
+            "interior_max_mpa": 8.617716685047085,
+            "interior_p99_mpa": 7.968618374360496
+          }
+        },
+        "wall_time_s": 162.8128125667572
+      },
+      "homogenized": {
+        "n_cell": 48,
+        "relative_density_voxel": 0.22259373571101965,
+        "meshes": {
+          "20x26": {
+            "frequencies_hz": [
+              889.537024664443,
+              1666.5179076318962,
+              1928.3655092431054
+            ],
+            "f1_hz": 889.537024664443,
+            "stiffness_n_per_mm": {
+              "shear_x": 1938.0473746835428,
+              "compression_z": 10760.934342089631
+            },
+            "dofs": 32595,
+            "mass_kg": 0.008516365098308182,
+            "wall_stress": {
+              "shear_x": {
+                "max_mpa": 6.26745617357434,
+                "interior_max_mpa": 4.727448133731349,
+                "interior_p99_mpa": 3.8034868830711686,
+                "macro_vm_max_mpa": 0.7340303481502704
+              },
+              "compression_z": {
+                "max_mpa": 10.595217090691358,
+                "interior_max_mpa": 8.306556225641806,
+                "interior_p99_mpa": 7.766590410996579,
+                "macro_vm_max_mpa": 1.2396159006858254
+              }
+            }
+          },
+          "40x52": {
+            "frequencies_hz": [
+              887.5087546094855,
+              1659.3369882011848,
+              1922.6721547480806
+            ],
+            "f1_hz": 887.5087546094855,
+            "stiffness_n_per_mm": {
+              "shear_x": 1935.9705001123928,
+              "compression_z": 10752.904030878799
+            },
+            "dofs": 127575,
+            "mass_kg": 0.008516365098308182,
+            "wall_stress": {
+              "shear_x": {
+                "max_mpa": 7.876642362021744,
+                "interior_max_mpa": 4.738408260082433,
+                "interior_p99_mpa": 3.833024000318061,
+                "macro_vm_max_mpa": 0.9154401698208271
+              },
+              "compression_z": {
+                "max_mpa": 13.022835143837186,
+                "interior_max_mpa": 8.312429264580901,
+                "interior_p99_mpa": 7.770616716190719,
+                "macro_vm_max_mpa": 1.5184464996122449
+              }
+            }
+          }
+        }
+      },
+      "relative_difference_homogenized_vs_resolved": {
+        "f1": -0.06201789185898232,
+        "stiffness_shear_x": 0.09493171317210325,
+        "stiffness_compression_z": 0.05067236972714273,
+        "wall_stress_shear_x_max_mpa": 0.07152225074490914,
+        "wall_stress_shear_x_interior_max_mpa": 0.01770992430478313,
+        "wall_stress_shear_x_interior_p99_mpa": 0.057342915646397596,
+        "wall_stress_compression_z_max_mpa": 0.024108160321755223,
+        "wall_stress_compression_z_interior_max_mpa": -0.03542555779257628,
+        "wall_stress_compression_z_interior_p99_mpa": -0.02484767733473836,
+        "mass": 0.0057616892759506655
+      }
+    }
+  }
+}

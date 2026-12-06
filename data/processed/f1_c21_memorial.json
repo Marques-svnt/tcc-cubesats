@@ -1,0 +1,945 @@
+{
+  "x_star": {
+    "theta_deg": 48.556339263916016,
+    "thickness_t_mm": 0.615922212600708,
+    "length_l_mm": 9.246587753295898,
+    "height_h_mm": 13.83396053314209
+  },
+  "overhang_deg": {
+    "upright": {
+      "panel_y": {
+        "inclined_plus_axis_deg": 48.556339263916016,
+        "inclined_minus_axis_deg": 48.556339263916016,
+        "vertical_axis_deg": 90.0,
+        "inclined_plus_surface_deg": 48.556339263916016,
+        "inclined_minus_surface_deg": 48.556339263916016,
+        "vertical_surface_deg": 90.0,
+        "inclined_axis_min_deg": 48.556339263916016,
+        "inclined_surface_min_deg": 48.556339263916016
+      },
+      "panel_x": {
+        "inclined_plus_axis_deg": 48.556339263916016,
+        "inclined_minus_axis_deg": 48.556339263916016,
+        "vertical_axis_deg": 90.0,
+        "inclined_plus_surface_deg": 48.556339263916016,
+        "inclined_minus_surface_deg": 48.556339263916016,
+        "vertical_surface_deg": 90.0,
+        "inclined_axis_min_deg": 48.556339263916016,
+        "inclined_surface_min_deg": 48.556339263916016
+      }
+    },
+    "tilt45_about_y": {
+      "panel_y": {
+        "inclined_plus_axis_deg": 86.44366073608404,
+        "inclined_minus_axis_deg": 3.556339263916021,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 86.44366073608398,
+        "inclined_minus_surface_deg": 3.556339263916068,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 3.556339263916021,
+        "inclined_surface_min_deg": 3.556339263916068
+      },
+      "panel_x": {
+        "inclined_plus_axis_deg": 32.00897737840043,
+        "inclined_minus_axis_deg": 32.00897737840043,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 45.00000000000001,
+        "inclined_minus_surface_deg": 45.00000000000001,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 32.00897737840043,
+        "inclined_surface_min_deg": 45.00000000000001
+      }
+    },
+    "x0_tilt45_about_y": {
+      "panel_y": {
+        "inclined_plus_axis_deg": 69.25,
+        "inclined_minus_axis_deg": 20.75000000000001,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 69.25,
+        "inclined_minus_surface_deg": 20.749999999999996,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 20.75000000000001,
+        "inclined_surface_min_deg": 20.749999999999996
+      },
+      "panel_x": {
+        "inclined_plus_axis_deg": 40.144169888166346,
+        "inclined_minus_axis_deg": 40.144169888166346,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 45.00000000000001,
+        "inclined_minus_surface_deg": 45.00000000000001,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 40.144169888166346,
+        "inclined_surface_min_deg": 45.00000000000001
+      }
+    },
+    "limit_deg": 45.0
+  },
+  "buckling_free_length_mm": {
+    "inclined_strut_free_length": 9.208365404106683,
+    "l": 9.246587753295898,
+    "h_over_l": 1.4961152051156434,
+    "two_sin_theta": 1.4992138332893101
+  },
+  "quasi_static_analytic": {
+    "preload_40N_K1": {
+      "axial_force_n": 334.1995,
+      "rail_stress_mpa": 1.1563996539792387,
+      "rail_yield_safety_factor": 198.89317608195105,
+      "rail_buckling_safety_factor": 67.81185052389861,
+      "panel_axial_strain": 1.700587726440057e-05,
+      "strut_axial_force_n": 0.6403552474671927,
+      "strut_critical_load_n": 246.58116828526695,
+      "strut_buckling_safety_factor": 385.06933340606383,
+      "strut_slenderness": 51.790165732866626,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 250.2154119877486,
+      "vertical_wall_axial_force_n": 1.1396035736473373,
+      "vertical_wall_critical_load_n": 109.25263751947008,
+      "vertical_wall_buckling_safety_factor": 95.86898465911577
+    },
+    "preload_40N_K0.5": {
+      "axial_force_n": 334.1995,
+      "rail_stress_mpa": 1.1563996539792387,
+      "rail_yield_safety_factor": 198.89317608195105,
+      "rail_buckling_safety_factor": 67.81185052389861,
+      "panel_axial_strain": 1.700587726440057e-05,
+      "strut_axial_force_n": 0.6403552474671927,
+      "strut_critical_load_n": 986.3246731410678,
+      "strut_buckling_safety_factor": 1540.2773336242553,
+      "strut_slenderness": 25.895082866433313,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 1000.8616479509944,
+      "vertical_wall_axial_force_n": 1.1396035736473373,
+      "vertical_wall_critical_load_n": 437.01055007788034,
+      "vertical_wall_buckling_safety_factor": 383.47593863646307
+    },
+    "preload_55.6N_K1": {
+      "axial_force_n": 349.7995,
+      "rail_stress_mpa": 1.2103788927335641,
+      "rail_yield_safety_factor": 190.02314182839024,
+      "rail_buckling_safety_factor": 64.78764703540644,
+      "panel_axial_strain": 1.7799689599023003e-05,
+      "strut_axial_force_n": 0.6702462014048505,
+      "strut_critical_load_n": 246.58116828526695,
+      "strut_buckling_safety_factor": 367.8964054826831,
+      "strut_slenderness": 51.790165732866626,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 250.2154119877486,
+      "vertical_wall_axial_force_n": 1.192798793116243,
+      "vertical_wall_critical_load_n": 109.25263751947008,
+      "vertical_wall_buckling_safety_factor": 91.59351782545188
+    },
+    "preload_55.6N_K0.5": {
+      "axial_force_n": 349.7995,
+      "rail_stress_mpa": 1.2103788927335641,
+      "rail_yield_safety_factor": 190.02314182839024,
+      "rail_buckling_safety_factor": 64.78764703540644,
+      "panel_axial_strain": 1.7799689599023003e-05,
+      "strut_axial_force_n": 0.6702462014048505,
+      "strut_critical_load_n": 986.3246731410678,
+      "strut_buckling_safety_factor": 1471.5856219307325,
+      "strut_slenderness": 25.895082866433313,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 1000.8616479509944,
+      "vertical_wall_axial_force_n": 1.192798793116243,
+      "vertical_wall_critical_load_n": 437.01055007788034,
+      "vertical_wall_buckling_safety_factor": 366.37407130180753
+    }
+  },
+  "quasi_static_fea_15g": {
+    "guided_rails|x": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999986118,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.13063781654582451,
+        "frame": 0.19632892000927799,
+        "panel_x": 0.07878444386583164,
+        "panel_y": 0.006659017028201966
+      },
+      "governing_region": "frame",
+      "panel_macro_vm_mpa": 0.07878444386583164,
+      "panel_local_bound_kt_over_rho_mpa": 1.7782814402303984,
+      "panel_local_rve_mpa": 1.0036834330494357,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 0.6366928580105887,
+        "inclined_upper": 0.5826103049315372,
+        "inclined_lower": 0.5801653381218415
+      }
+    },
+    "guided_rails|y": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999969686,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.13063781653711234,
+        "frame": 0.1963289199894136,
+        "panel_x": 0.006659017027798253,
+        "panel_y": 0.07878444384089933
+      },
+      "governing_region": "frame",
+      "panel_macro_vm_mpa": 0.07878444384089933,
+      "panel_local_bound_kt_over_rho_mpa": 1.7782814396676394,
+      "panel_local_rve_mpa": 1.0036834330073443,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 0.6366928578158209,
+        "inclined_upper": 0.5826103047606811,
+        "inclined_lower": 0.5801653380942676
+      }
+    },
+    "guided_rails|z": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999987392,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.9714426871191938,
+        "frame": 0.5334372855448146,
+        "panel_x": 0.13423899525930183,
+        "panel_y": 0.13423899525930377
+      },
+      "governing_region": "rail",
+      "panel_macro_vm_mpa": 0.13423899525930377,
+      "panel_local_bound_kt_over_rho_mpa": 3.02997269653033,
+      "panel_local_rve_mpa": 1.6810211266058777,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 1.016041104575435,
+        "inclined_upper": 0.9155799181159858,
+        "inclined_lower": 0.9909612575019848
+      }
+    },
+    "elastic_guides|x": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999997246551,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.5347630090671439,
+        "frame": 0.7444122033064148,
+        "panel_x": 0.08263417848350438,
+        "panel_y": 0.0546768518657534
+      },
+      "governing_region": "frame",
+      "panel_macro_vm_mpa": 0.08263417848350438,
+      "panel_local_bound_kt_over_rho_mpa": 1.8651756452853756,
+      "panel_local_rve_mpa": 1.108985197084048,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 0.7224655872865182,
+        "inclined_upper": 0.6359948347832929,
+        "inclined_lower": 0.6404933340399231
+      }
+    },
+    "elastic_guides|y": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999996519304,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.5347630076501777,
+        "frame": 0.7444122010016689,
+        "panel_x": 0.05467685175423232,
+        "panel_y": 0.08263417764922704
+      },
+      "governing_region": "frame",
+      "panel_macro_vm_mpa": 0.08263417764922704,
+      "panel_local_bound_kt_over_rho_mpa": 1.8651756264545019,
+      "panel_local_rve_mpa": 1.1089851862386846,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 0.7224655752976958,
+        "inclined_upper": 0.6359948351918827,
+        "inclined_lower": 0.6404933273554655
+      }
+    },
+    "elastic_guides|z": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999987406,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.9882491933180049,
+        "frame": 0.5654020136080694,
+        "panel_x": 0.1362214840319144,
+        "panel_y": 0.13622148403188034
+      },
+      "governing_region": "rail",
+      "panel_macro_vm_mpa": 0.1362214840319144,
+      "panel_local_bound_kt_over_rho_mpa": 3.074720400731966,
+      "panel_local_rve_mpa": 1.6765524559163472,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 1.0562719609997675,
+        "inclined_upper": 0.8989749260883764,
+        "inclined_lower": 0.9715867437308497
+      }
+    },
+    "clamped_feet|x": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999734839,
+      "von_mises_max_by_region_mpa": {
+        "rail": 6.227578946210327,
+        "frame": 2.9807088191582802,
+        "panel_x": 0.6683819900468847,
+        "panel_y": 1.129698052743283
+      },
+      "governing_region": "rail",
+      "panel_macro_vm_mpa": 1.129698052743283,
+      "panel_local_bound_kt_over_rho_mpa": 25.49895616041861,
+      "panel_local_rve_mpa": 15.294202469693369,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 5.200683475645766,
+        "inclined_upper": 11.343285935125843,
+        "inclined_lower": 11.327998615831417
+      }
+    },
+    "clamped_feet|y": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999719031,
+      "von_mises_max_by_region_mpa": {
+        "rail": 6.227578946249897,
+        "frame": 2.9807088191638305,
+        "panel_x": 1.1296980527350782,
+        "panel_y": 0.6683819900444373
+      },
+      "governing_region": "rail",
+      "panel_macro_vm_mpa": 1.129698052735078,
+      "panel_local_bound_kt_over_rho_mpa": 25.498956160233412,
+      "panel_local_rve_mpa": 15.294202469582627,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 5.200683475628461,
+        "inclined_upper": 11.34328593518709,
+        "inclined_lower": 11.327998615753518
+      }
+    },
+    "clamped_feet|z": {
+      "payload_mass_kg": 1.8328133138431641,
+      "rigid_body_mass_kg": 2.0000000000000004,
+      "static_reaction_check_kg": 1.9999999999987024,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.9623362732630242,
+        "frame": 0.5392716013996296,
+        "panel_x": 0.133627699541228,
+        "panel_y": 0.13362769954122364
+      },
+      "governing_region": "rail",
+      "panel_macro_vm_mpa": 0.133627699541228,
+      "panel_local_bound_kt_over_rho_mpa": 3.0161748479119193,
+      "panel_local_rve_mpa": 1.6632374547005642,
+      "wall_mean_axial_compression_mpa": {
+        "vertical_wall": 1.0138955079407987,
+        "inclined_upper": 0.9180011351568903,
+        "inclined_lower": 0.9915429680625832
+      }
+    }
+  },
+  "wall_buckling": {
+    "free_length_mm": {
+      "vertical_wall": 13.83396053314209,
+      "inclined_upper": 9.208365404106683,
+      "inclined_lower": 9.208365404106683
+    },
+    "critical_stress_mpa": {
+      "K1": {
+        "vertical_wall": 110.8628606871424,
+        "inclined_upper": 250.21541198774858,
+        "inclined_lower": 250.21541198774858
+      },
+      "K0.5": {
+        "vertical_wall": 443.4514427485696,
+        "inclined_upper": 1000.8616479509943,
+        "inclined_lower": 1000.8616479509943
+      }
+    },
+    "factors": {
+      "K1": {
+        "quasi_static_15g": {
+          "guided_rails|x": {
+            "vertical_wall": 174.12298456361617,
+            "inclined_upper": 429.4730283171897,
+            "inclined_lower": 431.2829387528843
+          },
+          "guided_rails|y": {
+            "vertical_wall": 174.12298461688135,
+            "inclined_upper": 429.4730284431368,
+            "inclined_lower": 431.28293877338217
+          },
+          "guided_rails|z": {
+            "vertical_wall": 109.11257446958092,
+            "inclined_upper": 273.2862604748079,
+            "inclined_lower": 252.49767343931447
+          },
+          "elastic_guides|x": {
+            "vertical_wall": 153.4507146610652,
+            "inclined_upper": 393.4236542550008,
+            "inclined_lower": 390.66044670521455
+          },
+          "elastic_guides|y": {
+            "vertical_wall": 153.45071720747492,
+            "inclined_upper": 393.4236540022489,
+            "inclined_lower": 390.6604507823112
+          },
+          "elastic_guides|z": {
+            "vertical_wall": 104.95673915476281,
+            "inclined_upper": 278.3341389469971,
+            "inclined_lower": 257.5327561869901
+          },
+          "clamped_feet|x": {
+            "vertical_wall": 21.316979048292612,
+            "inclined_upper": 22.058459375772816,
+            "inclined_lower": 22.08822762725806
+          },
+          "clamped_feet|y": {
+            "vertical_wall": 21.316979048363546,
+            "inclined_upper": 22.058459375653715,
+            "inclined_lower": 22.088227627409953
+          },
+          "clamped_feet|z": {
+            "vertical_wall": 109.34347752689291,
+            "inclined_upper": 272.5654712235031,
+            "inclined_lower": 252.34954010783295
+          }
+        },
+        "random_3sigma": {
+          "guided_rails|payload_1p0kg": {
+            "vertical_wall": 13.458257354630113,
+            "inclined_upper": 35.192725686180154,
+            "inclined_lower": 35.43902803657112
+          },
+          "guided_rails|total_2p00kg": {
+            "vertical_wall": 13.465631559270346,
+            "inclined_upper": 35.21275523195401,
+            "inclined_lower": 35.45884116653904
+          },
+          "elastic_guides|payload_1p0kg": {
+            "vertical_wall": 25.44539297766529,
+            "inclined_upper": 66.29962022061568,
+            "inclined_lower": 65.96758119860318
+          },
+          "elastic_guides|total_2p00kg": {
+            "vertical_wall": 28.248131116259252,
+            "inclined_upper": 73.17713886739892,
+            "inclined_lower": 72.52481566119481
+          },
+          "clamped_feet|payload_1p0kg": {
+            "vertical_wall": 3.3322275967121233,
+            "inclined_upper": 3.111182212037751,
+            "inclined_lower": 3.1179299804454095
+          },
+          "clamped_feet|total_2p00kg": {
+            "vertical_wall": 2.1748782263199526,
+            "inclined_upper": 2.031277328493243,
+            "inclined_lower": 2.0349623481180728
+          }
+        }
+      },
+      "K0.5": {
+        "quasi_static_15g": {
+          "guided_rails|x": {
+            "vertical_wall": 696.4919382544647,
+            "inclined_upper": 1717.8921132687587,
+            "inclined_lower": 1725.1317550115373
+          },
+          "guided_rails|y": {
+            "vertical_wall": 696.4919384675254,
+            "inclined_upper": 1717.8921137725472,
+            "inclined_lower": 1725.1317550935287
+          },
+          "guided_rails|z": {
+            "vertical_wall": 436.4502978783237,
+            "inclined_upper": 1093.1450418992315,
+            "inclined_lower": 1009.9906937572579
+          },
+          "elastic_guides|x": {
+            "vertical_wall": 613.8028586442608,
+            "inclined_upper": 1573.6946170200033,
+            "inclined_lower": 1562.6417868208582
+          },
+          "elastic_guides|y": {
+            "vertical_wall": 613.8028688298997,
+            "inclined_upper": 1573.6946160089956,
+            "inclined_lower": 1562.6418031292449
+          },
+          "elastic_guides|z": {
+            "vertical_wall": 419.82695661905126,
+            "inclined_upper": 1113.3365557879883,
+            "inclined_lower": 1030.1310247479605
+          },
+          "clamped_feet|x": {
+            "vertical_wall": 85.26791619317045,
+            "inclined_upper": 88.23383750309127,
+            "inclined_lower": 88.35291050903224
+          },
+          "clamped_feet|y": {
+            "vertical_wall": 85.26791619345418,
+            "inclined_upper": 88.23383750261486,
+            "inclined_lower": 88.35291050963981
+          },
+          "clamped_feet|z": {
+            "vertical_wall": 437.37391010757165,
+            "inclined_upper": 1090.2618848940124,
+            "inclined_lower": 1009.3981604313318
+          }
+        },
+        "random_3sigma": {
+          "guided_rails|payload_1p0kg": {
+            "vertical_wall": 53.833029418520454,
+            "inclined_upper": 140.77090274472062,
+            "inclined_lower": 141.7561121462845
+          },
+          "guided_rails|total_2p00kg": {
+            "vertical_wall": 53.86252623708138,
+            "inclined_upper": 140.85102092781605,
+            "inclined_lower": 141.83536466615615
+          },
+          "elastic_guides|payload_1p0kg": {
+            "vertical_wall": 101.78157191066116,
+            "inclined_upper": 265.1984808824627,
+            "inclined_lower": 263.87032479441274
+          },
+          "elastic_guides|total_2p00kg": {
+            "vertical_wall": 112.99252446503701,
+            "inclined_upper": 292.7085554695957,
+            "inclined_lower": 290.09926264477923
+          },
+          "clamped_feet|payload_1p0kg": {
+            "vertical_wall": 13.328910386848493,
+            "inclined_upper": 12.444728848151003,
+            "inclined_lower": 12.471719921781638
+          },
+          "clamped_feet|total_2p00kg": {
+            "vertical_wall": 8.69951290527981,
+            "inclined_upper": 8.125109313972972,
+            "inclined_lower": 8.139849392472291
+          }
+        }
+      }
+    },
+    "governing": {
+      "K1": [
+        "random_3sigma",
+        "clamped_feet|total_2p00kg",
+        "inclined_upper",
+        2.031277328493243
+      ],
+      "K0.5": [
+        "random_3sigma",
+        "clamped_feet|total_2p00kg",
+        "inclined_upper",
+        8.125109313972972
+      ]
+    }
+  },
+  "fatigue_stress_ratio": {
+    "marin_as_forged_a_b": [
+      272.0,
+      -0.995
+    ],
+    "k_a": 0.6097121668852679,
+    "limits_mpa": {
+      "endurance_1e7_machined": 75.0,
+      "endurance_1e7_as_built_marin": 45.72841251639509,
+      "murakami_HV100_20um": 190.95031787351775,
+      "murakami_HV100_50um": 163.9068299596043,
+      "murakami_HV100_100um": 146.024384705458,
+      "murakami_HV115_20um": 203.96965772853036,
+      "murakami_HV115_50um": 175.08229563866823,
+      "murakami_HV115_100um": 155.98059275355743,
+      "murakami_HV125_20um": 212.64921763187206,
+      "murakami_HV125_50um": 182.5326060913775,
+      "murakami_HV125_100um": 162.6180647856237
+    },
+    "amplitude": "3-sigma von Mises taken as a fully reversed amplitude (R = -1)",
+    "cases": {
+      "guided_rails|payload_1p0kg": {
+        "sigma_3sigma_mpa": {
+          "wall_rve_localization_max": 13.999433951217654,
+          "wall_rve_localization_p99": 7.88178630268225,
+          "wall_bound_kt5_over_rho": 23.52012334528892,
+          "macro": 1.7232802940709946
+        },
+        "ms": {
+          "wall_rve_localization_max": {
+            "endurance_1e7_machined": 4.357359466200174,
+            "endurance_1e7_as_built_marin": 2.26644724892021,
+            "murakami_HV100_20um": 12.639859907114968,
+            "murakami_HV100_50um": 10.70810409411931,
+            "murakami_HV100_100um": 9.43073492930455,
+            "murakami_HV115_20um": 13.569850355327354,
+            "murakami_HV115_50um": 11.506383918718356,
+            "murakami_HV115_100um": 10.141921401757136,
+            "murakami_HV125_20um": 14.189843987468942,
+            "murakami_HV125_50um": 12.038570468451049,
+            "murakami_HV125_100um": 10.616045716725523
+          },
+          "wall_rve_localization_p99": {
+            "endurance_1e7_machined": 8.515609421493293,
+            "endurance_1e7_as_built_marin": 4.801782839612545,
+            "murakami_HV100_20um": 23.22678191725846,
+            "murakami_HV100_50um": 19.79564500547613,
+            "murakami_HV100_100um": 17.52681347828023,
+            "murakami_HV115_20um": 24.87860795707154,
+            "murakami_HV115_50um": 21.21352989221314,
+            "murakami_HV115_100um": 18.790005306344792,
+            "murakami_HV125_20um": 25.979825316946926,
+            "murakami_HV125_50um": 22.15878648337114,
+            "murakami_HV125_100um": 19.632133191721167
+          },
+          "wall_bound_kt5_over_rho": {
+            "endurance_1e7_machined": 2.1887587874841015,
+            "endurance_1e7_as_built_marin": 0.9442250299913708,
+            "murakami_HV100_20um": 7.118593387894162,
+            "murakami_HV100_50um": 5.968791258164674,
+            "murakami_HV100_100um": 5.20848719888651,
+            "murakami_HV115_20um": 7.672133846159676,
+            "murakami_HV115_50um": 6.443936116675903,
+            "murakami_HV115_100um": 5.631793144265136,
+            "murakami_HV125_20um": 8.041160818336682,
+            "murakami_HV125_50um": 6.7606993556833865,
+            "murakami_HV125_100um": 5.913997107850886
+          },
+          "macro": {
+            "endurance_1e7_machined": 42.52164894941357,
+            "endurance_1e7_as_built_marin": 25.535678887366885,
+            "murakami_HV100_20um": 109.80630268360227,
+            "murakami_HV100_50um": 94.1132735188416,
+            "murakami_HV100_100um": 83.73629345606744,
+            "murakami_HV115_20um": 117.36127786657516,
+            "murakami_HV115_50um": 100.59826944058081,
+            "murakami_HV115_100um": 89.51376800989024,
+            "murakami_HV125_20um": 122.39792798855709,
+            "murakami_HV125_50um": 104.92160005507358,
+            "murakami_HV125_100um": 93.36541771243874
+          }
+        }
+      },
+      "guided_rails|total_2p00kg": {
+        "sigma_3sigma_mpa": {
+          "wall_rve_localization_max": 13.991882993226907,
+          "wall_rve_localization_p99": 7.877849332791088,
+          "wall_bound_kt5_over_rho": 23.508204936067287,
+          "macro": 3.281783599061506
+        },
+        "ms": {
+          "wall_rve_localization_max": {
+            "endurance_1e7_machined": 4.36025065649173,
+            "endurance_1e7_as_built_marin": 2.2682100428177523,
+            "murakami_HV100_20um": 12.64722088985104,
+            "murakami_HV100_50um": 10.714422571925963,
+            "murakami_HV100_100um": 9.436364053083096,
+            "murakami_HV115_20um": 13.577713223249978,
+            "murakami_HV115_50um": 11.513133201830007,
+            "murakami_HV115_100um": 10.147934329429672,
+            "murakami_HV125_20um": 14.198041445515933,
+            "murakami_HV125_50um": 12.045606955099366,
+            "murakami_HV125_100um": 10.62231451366072
+          },
+          "wall_rve_localization_p99": {
+            "endurance_1e7_machined": 8.520364865042147,
+            "endurance_1e7_as_built_marin": 4.804682291403219,
+            "murakami_HV100_20um": 23.238889296688907,
+            "murakami_HV100_50um": 19.80603766783806,
+            "murakami_HV100_100um": 17.536072287856538,
+            "murakami_HV115_20um": 24.89154083964497,
+            "murakami_HV115_50um": 21.224631145190653,
+            "murakami_HV115_100um": 18.799895398392213,
+            "murakami_HV125_20um": 25.993308534949012,
+            "murakami_HV125_50um": 22.17036013009238,
+            "murakami_HV125_100um": 19.642444138749326
+          },
+          "wall_bound_kt5_over_rho": {
+            "endurance_1e7_machined": 2.190375454185862,
+            "endurance_1e7_as_built_marin": 0.9452107313492326,
+            "murakami_HV100_20um": 7.122709428168786,
+            "murakami_HV100_50um": 5.972324361020499,
+            "murakami_HV100_100um": 5.2116348356918225,
+            "murakami_HV115_20um": 7.676530525543933,
+            "murakami_HV115_50um": 6.447710112908261,
+            "murakami_HV115_100um": 5.635155392670811,
+            "murakami_HV125_20um": 8.045744590460695,
+            "murakami_HV125_50um": 6.7646339475001005,
+            "murakami_HV125_100um": 5.917502430656802
+          },
+          "macro": {
+            "endurance_1e7_machined": 21.853426417710114,
+            "endurance_1e7_as_built_marin": 12.934012141895058,
+            "murakami_HV100_20um": 57.18492051947726,
+            "murakami_HV100_50um": 48.944435704559204,
+            "murakami_HV100_100um": 43.49543374743438,
+            "murakami_HV115_20um": 61.15207419125981,
+            "murakami_HV115_50um": 52.34973813896097,
+            "murakami_HV115_100um": 46.529213321123095,
+            "murakami_HV125_20um": 63.79684330578149,
+            "murakami_HV125_50um": 54.61993976189547,
+            "murakami_HV125_100um": 48.551733036915564
+          }
+        }
+      },
+      "elastic_guides|payload_1p0kg": {
+        "sigma_3sigma_mpa": {
+          "wall_rve_localization_max": 7.239170541156998,
+          "wall_rve_localization_p99": 3.6969491649744732,
+          "wall_bound_kt5_over_rho": 11.432299401404698,
+          "macro": 3.0389517842682663
+        },
+        "ms": {
+          "wall_rve_localization_max": {
+            "endurance_1e7_machined": 9.36030296200387,
+            "endurance_1e7_as_built_marin": 5.316802768551238,
+            "murakami_HV100_20um": 25.377375251474483,
+            "murakami_HV100_50um": 21.641658878975374,
+            "murakami_HV100_100um": 19.171424871849986,
+            "murakami_HV115_20um": 27.175832654984113,
+            "murakami_HV115_50um": 23.18540834799642,
+            "murakami_HV115_100um": 20.54674929493067,
+            "murakami_HV125_20um": 28.37480425732386,
+            "murakami_HV125_50um": 24.214574660677116,
+            "murakami_HV125_100um": 21.463632243651123
+          },
+          "wall_rve_localization_p99": {
+            "endurance_1e7_machined": 19.286997914540667,
+            "endurance_1e7_as_built_marin": 11.3692294580715,
+            "murakami_HV100_20um": 50.65078267307909,
+            "murakami_HV100_50um": 43.33570023425952,
+            "murakami_HV100_100um": 38.49861850655614,
+            "murakami_HV115_20um": 54.17242694624359,
+            "murakami_HV115_50um": 46.3585888865954,
+            "murakami_HV115_100um": 41.191706132003155,
+            "murakami_HV125_20um": 56.52018979501991,
+            "murakami_HV125_50um": 48.37384798815264,
+            "murakami_HV125_100um": 42.98709788230116
+          },
+          "wall_bound_kt5_over_rho": {
+            "endurance_1e7_machined": 5.560360026154028,
+            "endurance_1e7_as_built_marin": 2.9999313270938646,
+            "murakami_HV100_20um": 15.702704431451078,
+            "murakami_HV100_50um": 13.337170870408178,
+            "murakami_HV100_100um": 11.772967150205657,
+            "murakami_HV115_20um": 16.841525188140928,
+            "murakami_HV115_50um": 14.31470524793601,
+            "murakami_HV115_100um": 12.643851274083316,
+            "murakami_HV125_20um": 17.600739025934157,
+            "murakami_HV125_50um": 14.96639483295456,
+            "murakami_HV125_100um": 13.224440690001755
+          },
+          "macro": {
+            "endurance_1e7_machined": 23.67956233733365,
+            "endurance_1e7_as_built_marin": 14.047429430475745,
+            "murakami_HV100_20um": 61.83427031057543,
+            "murakami_HV100_50um": 52.935317700037345,
+            "murakami_HV100_100um": 47.05090540145522,
+            "murakami_HV115_20um": 66.1184251044783,
+            "murakami_HV115_50um": 56.612725725039894,
+            "murakami_HV115_100um": 50.327103497008984,
+            "murakami_HV125_20um": 68.97452830041355,
+            "murakami_HV125_50um": 59.06433107504158,
+            "murakami_HV125_100um": 52.51123556071149
+          }
+        }
+      },
+      "elastic_guides|total_2p00kg": {
+        "sigma_3sigma_mpa": {
+          "wall_rve_localization_max": 6.904406153376643,
+          "wall_rve_localization_p99": 3.872992450701604,
+          "wall_bound_kt5_over_rho": 10.49043588264799,
+          "macro": 3.960081197294994
+        },
+        "ms": {
+          "wall_rve_localization_max": {
+            "endurance_1e7_machined": 9.86262863654404,
+            "endurance_1e7_as_built_marin": 5.62307684405723,
+            "murakami_HV100_20um": 26.656298547867483,
+            "murakami_HV100_50um": 22.739453664591363,
+            "murakami_HV100_100um": 20.149448839136422,
+            "murakami_HV115_20um": 28.54195526704027,
+            "murakami_HV115_50um": 24.35805277808623,
+            "murakami_HV115_100um": 21.59145671453209,
+            "murakami_HV125_20um": 29.79905974648879,
+            "murakami_HV125_50um": 25.437118853749467,
+            "murakami_HV125_100um": 22.552795298129197
+          },
+          "wall_rve_localization_p99": {
+            "endurance_1e7_machined": 18.36487120867316,
+            "endurance_1e7_as_built_marin": 10.80699758609425,
+            "murakami_HV100_20um": 48.303044171678295,
+            "murakami_HV100_50um": 41.320462031861716,
+            "murakami_HV100_100um": 36.7032453752925,
+            "murakami_HV115_20um": 51.664615365201826,
+            "murakami_HV115_50um": 44.20594807948865,
+            "murakami_HV115_100um": 39.27392119633517,
+            "murakami_HV125_20um": 53.905662827550834,
+            "murakami_HV125_50um": 46.12960544457327,
+            "murakami_HV125_100um": 40.98770507703028
+          },
+          "wall_bound_kt5_over_rho": {
+            "endurance_1e7_machined": 6.149369276833952,
+            "endurance_1e7_as_built_marin": 3.3590574336413894,
+            "murakami_HV100_20um": 17.202324480088063,
+            "murakami_HV100_50um": 14.624406058352555,
+            "murakami_HV100_100um": 12.919763329090442,
+            "murakami_HV115_20um": 18.44339205827589,
+            "murakami_HV115_50um": 15.689706471422049,
+            "murakami_HV115_100um": 13.868838101528427,
+            "murakami_HV125_20um": 19.27077044373444,
+            "murakami_HV125_50um": 16.399906746801708,
+            "murakami_HV125_100um": 14.501554616487082
+          },
+          "macro": {
+            "endurance_1e7_machined": 17.939005607064352,
+            "endurance_1e7_as_built_marin": 10.547342147335444,
+            "murakami_HV100_20um": 47.21878854503031,
+            "murakami_HV100_50um": 40.38976495521452,
+            "murakami_HV100_100um": 35.87408854273055,
+            "murakami_HV115_20um": 50.50643321855511,
+            "murakami_HV115_50um": 43.21179438397915,
+            "murakami_HV115_100um": 38.38823094337127,
+            "murakami_HV125_20um": 52.698196334238304,
+            "murakami_HV125_50um": 45.09314733648889,
+            "murakami_HV125_100um": 40.06432587713174
+          }
+        }
+      },
+      "clamped_feet|payload_1p0kg": {
+        "sigma_3sigma_mpa": {
+          "wall_rve_localization_max": 130.527732112663,
+          "wall_rve_localization_p99": 99.15289079337208,
+          "wall_bound_kt5_over_rho": 179.43978861571532,
+          "macro": 37.75724255259951
+        },
+        "ms": {
+          "wall_rve_localization_max": {
+            "endurance_1e7_machined": -0.42540946060975826,
+            "endurance_1e7_as_built_marin": -0.6496651571566009,
+            "murakami_HV100_20um": 0.4629099485824357,
+            "murakami_HV100_50um": 0.2557241844831155,
+            "murakami_HV100_100um": 0.11872306629383034,
+            "murakami_HV115_20um": 0.5626538087130566,
+            "murakami_HV115_50um": 0.3413417425160552,
+            "murakami_HV115_100um": 0.1949996389956825,
+            "murakami_HV125_20um": 0.6291497154668035,
+            "murakami_HV125_50um": 0.39842011453801485,
+            "murakami_HV125_100um": 0.24585068746358374
+          },
+          "wall_rve_localization_p99": {
+            "endurance_1e7_machined": -0.24359240159427198,
+            "endurance_1e7_as_built_marin": -0.5388090841275621,
+            "murakami_HV100_20um": 0.9258169514335723,
+            "murakami_HV100_50um": 0.653071621493871,
+            "murakami_HV100_100um": 0.4727193885830616,
+            "murakami_HV115_20um": 1.05712265266768,
+            "murakami_HV115_50um": 0.7657810502320894,
+            "murakami_HV115_100um": 0.5731320741682704,
+            "murakami_HV125_20um": 1.1446597868237514,
+            "murakami_HV125_50um": 0.8409206693909015,
+            "murakami_HV125_100um": 0.6400738645584094
+          },
+          "wall_bound_kt5_over_rho": {
+            "endurance_1e7_machined": -0.5820324991542511,
+            "endurance_1e7_as_built_marin": -0.7451601293717184,
+            "murakami_HV100_20um": 0.0641470286306074,
+            "murakami_HV100_50um": -0.0865636254698009,
+            "murakami_HV100_100um": -0.1862207048282869,
+            "murakami_HV115_20um": 0.13670250785542182,
+            "murakami_HV115_50um": -0.02428387266092369,
+            "murakami_HV115_100um": -0.13073575288476091,
+            "murakami_HV125_20um": 0.18507282733863106,
+            "murakami_HV125_50um": 0.017235962544994265,
+            "murakami_HV125_100um": -0.09374578492241037
+          },
+          "macro": {
+            "endurance_1e7_machined": 0.9863738697421485,
+            "endurance_1e7_as_built_marin": 0.21111631636476025,
+            "murakami_HV100_20um": 4.057316291238838,
+            "murakami_HV100_50um": 3.3410699213870334,
+            "murakami_HV100_100um": 2.867453628321291,
+            "murakami_HV115_20um": 4.402133311096032,
+            "murakami_HV115_50um": 3.637051961481604,
+            "murakami_HV115_100um": 3.131143648434107,
+            "murakami_HV125_20um": 4.632011324334161,
+            "murakami_HV125_50um": 3.83437332154465,
+            "murakami_HV125_100um": 3.306936995175983
+          }
+        }
+      },
+      "clamped_feet|total_2p00kg": {
+        "sigma_3sigma_mpa": {
+          "wall_rve_localization_max": 200.46418698190683,
+          "wall_rve_localization_p99": 150.7390322352096,
+          "wall_bound_kt5_over_rho": 272.91953368822544,
+          "macro": 57.70356233782571
+        },
+        "ms": {
+          "wall_rve_localization_max": {
+            "endurance_1e7_machined": -0.6258683352415002,
+            "endurance_1e7_as_built_marin": -0.7718873719797025,
+            "murakami_HV100_20um": -0.04745919583754765,
+            "murakami_HV100_50um": -0.18236353122566518,
+            "murakami_HV100_100um": -0.2715687180641516,
+            "murakami_HV115_20um": 0.01748676808261984,
+            "murakami_HV115_50um": -0.1266155901728695,
+            "murakami_HV115_100um": -0.22190294884125272,
+            "murakami_HV125_20um": 0.06078407736273106,
+            "murakami_HV125_50um": -0.08945029613767264,
+            "murakami_HV125_100um": -0.18879243602598705
+          },
+          "wall_rve_localization_p99": {
+            "endurance_1e7_machined": -0.5024513632078267,
+            "endurance_1e7_as_built_marin": -0.696638542530633,
+            "murakami_HV100_20um": 0.2667609380400122,
+            "murakami_HV100_50um": 0.08735493076436884,
+            "murakami_HV100_100um": -0.03127688601844658,
+            "murakami_HV115_20um": 0.353131001997286,
+            "murakami_HV115_50um": 0.16149276695284853,
+            "murakami_HV115_100um": 0.03477241720756852,
+            "murakami_HV125_20um": 0.41071104463546826,
+            "murakami_HV125_50um": 0.2109179910785015,
+            "murakami_HV125_100um": 0.07880528602491177
+          },
+          "wall_bound_kt5_over_rho": {
+            "endurance_1e7_machined": -0.7251937265667557,
+            "endurance_1e7_as_built_marin": -0.8324472715513512,
+            "murakami_HV100_20um": -0.3003420631238023,
+            "murakami_HV100_50um": -0.39943166491392945,
+            "murakami_HV100_100um": -0.46495444011614206,
+            "murakami_HV115_20um": -0.25263811288224325,
+            "murakami_HV115_50um": -0.35848382388533373,
+            "murakami_HV115_100um": -0.42847406103315167,
+            "murakami_HV125_20um": -0.22083547938787063,
+            "murakami_HV125_50um": -0.3311852631996034,
+            "murakami_HV125_100um": -0.4041538083111582
+          },
+          "macro": {
+            "endurance_1e7_machined": 0.2997464447846778,
+            "endurance_1e7_as_built_marin": -0.20752877874891096,
+            "murakami_HV100_20um": 2.3091599571547845,
+            "murakami_HV100_50um": 1.8404975935456322,
+            "murakami_HV100_100um": 1.5305956649705217,
+            "murakami_HV115_20um": 2.5347844996880657,
+            "murakami_HV115_50um": 2.0341678840146526,
+            "murakami_HV115_100um": 1.7031362784912396,
+            "murakami_HV125_20um": 2.685200861376919,
+            "murakami_HV125_50um": 2.163281410993999,
+            "murakami_HV125_100um": 1.8181633541717175
+          }
+        }
+      }
+    },
+    "min_ms": {
+      "case": "clamped_feet|total_2p00kg",
+      "stress": "wall_bound_kt5_over_rho",
+      "limit": "endurance_1e7_as_built_marin",
+      "ms": -0.8324472715513512
+    },
+    "primary_metric": "stress ratio vs. surface-reduced endurance limit and Murakami; spectral damage is secondary"
+  },
+  "helicoil_m3": {
+    "d_sti_mm": 3.65,
+    "engagement_mm": 4.5,
+    "shear_area_factor": 0.5,
+    "n_bosses": 4,
+    "load_sharing_bosses": 2,
+    "screw_tensile_area_mm2": 5.03,
+    "screw_proof_mpa": 450.0,
+    "tau_ult_mpa": 265.5811238272279,
+    "pullout_capacity_n": 6852.080548235816,
+    "applied_per_boss_n": 147.09975,
+    "ms_pullout_ultimate_1.4": 32.27227441746073,
+    "screw_proof_load_n": 2263.5,
+    "strip_to_screw_ratio": 3.027205897166254
+  }
+}

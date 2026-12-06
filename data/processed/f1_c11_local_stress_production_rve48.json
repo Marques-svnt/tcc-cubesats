@@ -1,0 +1,185 @@
+{
+  "kt": 5.0,
+  "rve_meshes": [
+    96,
+    192
+  ],
+  "rve_voxel_sampling": "stratified jitter, seed 0, epsilon 1e-3",
+  "rve_solid_voxels": {
+    "96": {
+      "n": 2168,
+      "rho_voxel": 0.2215184899405578
+    },
+    "192": {
+      "n": 9360,
+      "rho_voxel": 0.22141861523581957
+    }
+  },
+  "chassis": "16x32 P2, production C^H (RVE 48 regular sub-grid), guided rails, zeta 2%",
+  "axes": {
+    "x": {
+      "axis": "x",
+      "f1_hz": 868.7881570978443,
+      "panel_relative_density_chassis": 0.23079561042524002,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.5405309732126626,
+        "frame": 1.136327779729714,
+        "panel_x": 1.0941955468306226,
+        "panel_y": 0.027468065945144775
+      },
+      "panel_macro_sigma_3sigma_mpa": 1.0941955468306217,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.704860435052698,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 7.901620145017568,
+        "d_dirlik": 1.114062319314605e-07,
+        "d_tovo_benasciutti": 1.0829898025548068e-07,
+        "d_narrowband": 1.1610874616169894e-07,
+        "d_steinberg": 1.1600090695647631e-07
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 12.345500061599004,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.414838548996686,
+          "localization_factor_vs_panel_macro": 11.28271824662256,
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.115166687199668,
+            "nu0_hz": 852.0803634914191,
+            "alpha2": 0.9793263222573186,
+            "d_dirlik": 1.3155169467273286e-09,
+            "d_tovo_benasciutti": 1.27860765904823e-09,
+            "d_narrowband": 1.3730553369988462e-09,
+            "d_steinberg": 1.3717800739272555e-09
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 13.358689412321443,
+          "region": "panel_x",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.543409514151871,
+          "localization_factor_vs_panel_macro": 12.208685596478057,
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.452896470773815,
+            "nu0_hz": 852.1155455499377,
+            "alpha2": 0.9793294925226067,
+            "d_dirlik": 2.249419599260519e-09,
+            "d_tovo_benasciutti": 2.1863235083623673e-09,
+            "d_narrowband": 2.34769192218514e-09,
+            "d_steinberg": 2.345511438463063e-09
+          }
+        }
+      }
+    },
+    "y": {
+      "axis": "y",
+      "f1_hz": 868.7881570978443,
+      "panel_relative_density_chassis": 0.23079561042524002,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 0.5405309733393173,
+        "frame": 1.1363277801287723,
+        "panel_x": 0.02746806595129784,
+        "panel_y": 1.0941955473045977
+      },
+      "panel_macro_sigma_3sigma_mpa": 1.0941955473045986,
+      "panel_macro_critical_region": "panel_y",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 23.704860445321025,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 7.901620148440344,
+        "d_dirlik": 1.114062322420591e-07,
+        "d_tovo_benasciutti": 1.0829898055797282e-07,
+        "d_narrowband": 1.1610874648410465e-07,
+        "d_steinberg": 1.1600090727858263e-07
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 12.345500063126156,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.414838549917391,
+          "localization_factor_vs_panel_macro": 11.282718243130866,
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.11516668770872,
+            "nu0_hz": 852.0803634507844,
+            "alpha2": 0.9793263222584643,
+            "d_dirlik": 1.3155169477758516e-09,
+            "d_tovo_benasciutti": 1.27860766006943e-09,
+            "d_narrowband": 1.3730553380883376e-09,
+            "d_steinberg": 1.3717800750157357e-09
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 13.35868941397235,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 7.543409515088711,
+          "localization_factor_vs_panel_macro": 12.20868559269836,
+          "fatigue_120s": {
+            "sigma_rms_mpa": 4.4528964713241175,
+            "nu0_hz": 852.1155455092976,
+            "alpha2": 0.9793294925237497,
+            "d_dirlik": 2.2494196010515647e-09,
+            "d_tovo_benasciutti": 2.1863235101067535e-09,
+            "d_narrowband": 2.347691924046088e-09,
+            "d_steinberg": 2.345511440322286e-09
+          }
+        }
+      }
+    },
+    "z": {
+      "axis": "z",
+      "f1_hz": 868.7881570978443,
+      "panel_relative_density_chassis": 0.23079561042524002,
+      "sigma_3sigma_by_region_mpa": {
+        "rail": 1.7176497911640354,
+        "frame": 0.9679234404886794,
+        "panel_x": 0.2692771317398013,
+        "panel_y": 0.26927713173979895
+      },
+      "panel_macro_sigma_3sigma_mpa": 0.2692771317398013,
+      "panel_macro_critical_region": "panel_x",
+      "bound_kt_over_rho_sigma_3sigma_mpa": 5.833670996680985,
+      "fatigue_bound_120s": {
+        "sigma_rms_mpa": 1.944556998893662,
+        "d_dirlik": 7.267378024143931e-12,
+        "d_tovo_benasciutti": 6.5169315158005e-12,
+        "d_narrowband": 9.575884434407288e-12,
+        "d_steinberg": 9.566990567228056e-12
+      },
+      "rve_localization": {
+        "96": {
+          "local_sigma_3sigma_mpa": 3.2254903373424244,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 2.094553264474599,
+          "localization_factor_vs_panel_macro": 11.978329969955157,
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.0751634457808081,
+            "nu0_hz": 975.8657613654653,
+            "alpha2": 0.6797607870659463,
+            "d_dirlik": 1.2966840220258848e-13,
+            "d_tovo_benasciutti": 1.162432440630371e-13,
+            "d_narrowband": 1.7091869463456326e-13,
+            "d_steinberg": 1.7075994917570335e-13
+          }
+        },
+        "192": {
+          "local_sigma_3sigma_mpa": 3.241521043493165,
+          "region": "panel_y",
+          "local_sigma_3sigma_p99_voxels_mpa": 1.9532574424625553,
+          "localization_factor_vs_panel_macro": 12.037862341111838,
+          "fatigue_120s": {
+            "sigma_rms_mpa": 1.0805070144977216,
+            "nu0_hz": 976.171169928235,
+            "alpha2": 0.6794147424569209,
+            "d_dirlik": 1.3416416312360162e-13,
+            "d_tovo_benasciutti": 1.202838322019037e-13,
+            "d_narrowband": 1.7683431496571815e-13,
+            "d_steinberg": 1.7667007521107094e-13
+          }
+        }
+      }
+    }
+  },
+  "governing": {
+    "axis_bound": "y",
+    "bound_sigma_3sigma_mpa": 23.704860445321025,
+    "max_local_rve_sigma_3sigma_mpa": 13.35868941397235
+  }
+}

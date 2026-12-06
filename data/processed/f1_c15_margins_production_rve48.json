@@ -1,0 +1,122 @@
+{
+  "yield_mpa": 230.0,
+  "ultimate_mpa": 340.0,
+  "fs_sets_yield_ultimate": {
+    "nasa_std_5001b_protoflight": [
+      1.25,
+      1.4
+    ],
+    "nasa_std_5001b_prototype": [
+      1.0,
+      1.4
+    ],
+    "gsfc_std_7000b_random_test_verified": [
+      1.6,
+      1.8
+    ],
+    "gsfc_std_7000b_analysis_only_no_test": [
+      2.0,
+      2.6
+    ]
+  },
+  "sigma_3sigma_mpa": {
+    "macro_rails_z_fuv_v2": 1.7176497911640354,
+    "macro_max_3_axes_guided_rails_z": 1.7176497911640354,
+    "panel_local_bound_kt5_over_rho": 23.704860445321025,
+    "panel_local_rve_localization_max": 13.35868941397235,
+    "bc_sensitivity_clamped_feet_lateral_rails": 37.45324419963181
+  },
+  "margins": {
+    "macro_rails_z_fuv_v2": {
+      "nasa_std_5001b_protoflight": {
+        "ms_yield": 106.12311726554276,
+        "ms_ultimate": 140.38920757098035
+      },
+      "nasa_std_5001b_prototype": {
+        "ms_yield": 132.90389658192845,
+        "ms_ultimate": 140.38920757098035
+      },
+      "gsfc_std_7000b_random_test_verified": {
+        "ms_yield": 82.68993536370529,
+        "ms_ultimate": 108.96938366631805
+      },
+      "gsfc_std_7000b_analysis_only_no_test": {
+        "ms_yield": 65.95194829096422,
+        "ms_ultimate": 75.13265023052789
+      }
+    },
+    "macro_max_3_axes_guided_rails_z": {
+      "nasa_std_5001b_protoflight": {
+        "ms_yield": 106.12311726554276,
+        "ms_ultimate": 140.38920757098035
+      },
+      "nasa_std_5001b_prototype": {
+        "ms_yield": 132.90389658192845,
+        "ms_ultimate": 140.38920757098035
+      },
+      "gsfc_std_7000b_random_test_verified": {
+        "ms_yield": 82.68993536370529,
+        "ms_ultimate": 108.96938366631805
+      },
+      "gsfc_std_7000b_analysis_only_no_test": {
+        "ms_yield": 65.95194829096422,
+        "ms_ultimate": 75.13265023052789
+      }
+    },
+    "panel_local_bound_kt5_over_rho": {
+      "nasa_std_5001b_protoflight": {
+        "ms_yield": 6.762121208197991,
+        "ms_ultimate": 9.245035756161945
+      },
+      "nasa_std_5001b_prototype": {
+        "ms_yield": 8.702651510247488,
+        "ms_ultimate": 9.245035756161945
+      },
+      "gsfc_std_7000b_random_test_verified": {
+        "ms_yield": 5.0641571939046806,
+        "ms_ultimate": 6.968361143681512
+      },
+      "gsfc_std_7000b_analysis_only_no_test": {
+        "ms_yield": 3.851325755123744,
+        "ms_ultimate": 4.5165577148564315
+      }
+    },
+    "panel_local_rve_localization_max": {
+      "nasa_std_5001b_protoflight": {
+        "ms_yield": 12.773806269314681,
+        "ms_ultimate": 17.179713243660682
+      },
+      "nasa_std_5001b_prototype": {
+        "ms_yield": 16.21725783664335,
+        "ms_ultimate": 17.179713243660682
+      },
+      "gsfc_std_7000b_random_test_verified": {
+        "ms_yield": 9.760786147902092,
+        "ms_ultimate": 13.13977696729164
+      },
+      "gsfc_std_7000b_analysis_only_no_test": {
+        "ms_yield": 7.608628918321674,
+        "ms_ultimate": 8.789076361971135
+      }
+    },
+    "bc_sensitivity_clamped_feet_lateral_rails": {
+      "nasa_std_5001b_protoflight": {
+        "ms_yield": 3.9127920406373997,
+        "ms_ultimate": 5.484275208915822
+      },
+      "nasa_std_5001b_prototype": {
+        "ms_yield": 5.1409900507967485,
+        "ms_ultimate": 5.484275208915822
+      },
+      "gsfc_std_7000b_random_test_verified": {
+        "ms_yield": 2.838118781747968,
+        "ms_ultimate": 4.043325162490084
+      },
+      "gsfc_std_7000b_analysis_only_no_test": {
+        "ms_yield": 2.0704950253983743,
+        "ms_ultimate": 2.4915328048008267
+      }
+    }
+  },
+  "min_margin_design_case": 3.851325755123744
+}

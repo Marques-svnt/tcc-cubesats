@@ -1,0 +1,208 @@
+{
+  "x_star": {
+    "theta_deg": 48.556339263916016,
+    "thickness_t_mm": 0.615922212600708,
+    "length_l_mm": 9.246587753295898,
+    "height_h_mm": 13.83396053314209
+  },
+  "overhang_deg": {
+    "upright": {
+      "panel_y": {
+        "inclined_plus_axis_deg": 48.556339263916016,
+        "inclined_minus_axis_deg": 48.556339263916016,
+        "vertical_axis_deg": 90.0,
+        "inclined_plus_surface_deg": 48.556339263916016,
+        "inclined_minus_surface_deg": 48.556339263916016,
+        "vertical_surface_deg": 90.0,
+        "inclined_axis_min_deg": 48.556339263916016,
+        "inclined_surface_min_deg": 48.556339263916016
+      },
+      "panel_x": {
+        "inclined_plus_axis_deg": 48.556339263916016,
+        "inclined_minus_axis_deg": 48.556339263916016,
+        "vertical_axis_deg": 90.0,
+        "inclined_plus_surface_deg": 48.556339263916016,
+        "inclined_minus_surface_deg": 48.556339263916016,
+        "vertical_surface_deg": 90.0,
+        "inclined_axis_min_deg": 48.556339263916016,
+        "inclined_surface_min_deg": 48.556339263916016
+      }
+    },
+    "tilt45_about_y": {
+      "panel_y": {
+        "inclined_plus_axis_deg": 86.44366073608404,
+        "inclined_minus_axis_deg": 3.556339263916021,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 86.44366073608398,
+        "inclined_minus_surface_deg": 3.556339263916068,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 3.556339263916021,
+        "inclined_surface_min_deg": 3.556339263916068
+      },
+      "panel_x": {
+        "inclined_plus_axis_deg": 32.00897737840043,
+        "inclined_minus_axis_deg": 32.00897737840043,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 45.00000000000001,
+        "inclined_minus_surface_deg": 45.00000000000001,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 32.00897737840043,
+        "inclined_surface_min_deg": 45.00000000000001
+      }
+    },
+    "x0_tilt45_about_y": {
+      "panel_y": {
+        "inclined_plus_axis_deg": 69.25,
+        "inclined_minus_axis_deg": 20.75000000000001,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 69.25,
+        "inclined_minus_surface_deg": 20.749999999999996,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 20.75000000000001,
+        "inclined_surface_min_deg": 20.749999999999996
+      },
+      "panel_x": {
+        "inclined_plus_axis_deg": 40.144169888166346,
+        "inclined_minus_axis_deg": 40.144169888166346,
+        "vertical_axis_deg": 45.00000000000001,
+        "inclined_plus_surface_deg": 45.00000000000001,
+        "inclined_minus_surface_deg": 45.00000000000001,
+        "vertical_surface_deg": 45.00000000000001,
+        "inclined_axis_min_deg": 40.144169888166346,
+        "inclined_surface_min_deg": 45.00000000000001
+      }
+    },
+    "limit_deg": 45.0
+  },
+  "buckling_free_length_mm": {
+    "inclined_strut_free_length": 9.208365404106683,
+    "l": 9.246587753295898,
+    "h_over_l": 1.4961152051156434,
+    "two_sin_theta": 1.4992138332893101
+  },
+  "quasi_static_analytic": {
+    "preload_40N_K1": {
+      "axial_force_n": 334.1995,
+      "rail_stress_mpa": 1.1563996539792387,
+      "rail_yield_safety_factor": 198.89317608195105,
+      "rail_buckling_safety_factor": 67.81185052389861,
+      "panel_axial_strain": 1.700587726440057e-05,
+      "strut_axial_force_n": 0.6403552474671927,
+      "strut_critical_load_n": 246.58116828526695,
+      "strut_buckling_safety_factor": 385.06933340606383,
+      "strut_slenderness": 51.790165732866626,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 250.2154119877486,
+      "vertical_wall_axial_force_n": 1.1396035736473373,
+      "vertical_wall_critical_load_n": 109.25263751947008,
+      "vertical_wall_buckling_safety_factor": 95.86898465911577
+    },
+    "preload_40N_K0.5": {
+      "axial_force_n": 334.1995,
+      "rail_stress_mpa": 1.1563996539792387,
+      "rail_yield_safety_factor": 198.89317608195105,
+      "rail_buckling_safety_factor": 67.81185052389861,
+      "panel_axial_strain": 1.700587726440057e-05,
+      "strut_axial_force_n": 0.6403552474671927,
+      "strut_critical_load_n": 986.3246731410678,
+      "strut_buckling_safety_factor": 1540.2773336242553,
+      "strut_slenderness": 25.895082866433313,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 1000.8616479509944,
+      "vertical_wall_axial_force_n": 1.1396035736473373,
+      "vertical_wall_critical_load_n": 437.01055007788034,
+      "vertical_wall_buckling_safety_factor": 383.47593863646307
+    },
+    "preload_55.6N_K1": {
+      "axial_force_n": 349.7995,
+      "rail_stress_mpa": 1.2103788927335641,
+      "rail_yield_safety_factor": 190.02314182839024,
+      "rail_buckling_safety_factor": 64.78764703540644,
+      "panel_axial_strain": 1.7799689599023003e-05,
+      "strut_axial_force_n": 0.6702462014048505,
+      "strut_critical_load_n": 246.58116828526695,
+      "strut_buckling_safety_factor": 367.8964054826831,
+      "strut_slenderness": 51.790165732866626,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 250.2154119877486,
+      "vertical_wall_axial_force_n": 1.192798793116243,
+      "vertical_wall_critical_load_n": 109.25263751947008,
+      "vertical_wall_buckling_safety_factor": 91.59351782545188
+    },
+    "preload_55.6N_K0.5": {
+      "axial_force_n": 349.7995,
+      "rail_stress_mpa": 1.2103788927335641,
+      "rail_yield_safety_factor": 190.02314182839024,
+      "rail_buckling_safety_factor": 64.78764703540644,
+      "panel_axial_strain": 1.7799689599023003e-05,
+      "strut_axial_force_n": 0.6702462014048505,
+      "strut_critical_load_n": 986.3246731410678,
+      "strut_buckling_safety_factor": 1471.5856219307325,
+      "strut_slenderness": 25.895082866433313,
+      "transition_slenderness": 54.01823763178331,
+      "strut_critical_stress_mpa": 1000.8616479509944,
+      "vertical_wall_axial_force_n": 1.192798793116243,
+      "vertical_wall_critical_load_n": 437.01055007788034,
+      "vertical_wall_buckling_safety_factor": 366.37407130180753
+    }
+  },
+  "quasi_static_fea_15g": {
+    "x": {
+      "payload_mass_kg": 1.8313935551989027,
+      "rigid_body_mass_kg": 1.999999999999995,
+      "static_reaction_check_kg": 1.9999999999997733,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.1310126761318474,
+        "frame": 0.19811142198142603,
+        "panel_x": 0.0828397575004408,
+        "panel_y": 0.006966590484174214
+      },
+      "panel_macro_vm_mpa": 0.0828397575004408,
+      "panel_local_bound_kt_over_rho_mpa": 1.7946562620452111,
+      "panel_local_rve_mpa": 0.9605428946623481
+    },
+    "y": {
+      "payload_mass_kg": 1.8313935551989027,
+      "rigid_body_mass_kg": 1.9999999999999944,
+      "static_reaction_check_kg": 2.0000000000016325,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.131012676140545,
+        "frame": 0.19811142200137463,
+        "panel_x": 0.006966590484707016,
+        "panel_y": 0.08283975752977446
+      },
+      "panel_macro_vm_mpa": 0.08283975752977446,
+      "panel_local_bound_kt_over_rho_mpa": 1.794656262680701,
+      "panel_local_rve_mpa": 0.9605428947557363
+    },
+    "z": {
+      "payload_mass_kg": 1.8313935551989027,
+      "rigid_body_mass_kg": 1.9999999999999944,
+      "static_reaction_check_kg": 1.9999999999989193,
+      "von_mises_max_by_region_mpa": {
+        "rail": 0.9676908788146301,
+        "frame": 0.5488132022473113,
+        "panel_x": 0.14726890681713659,
+        "panel_y": 0.14726890681712665
+      },
+      "panel_macro_vm_mpa": 0.14726890681713659,
+      "panel_local_bound_kt_over_rho_mpa": 3.1904616068259313,
+      "panel_local_rve_mpa": 1.7187976766134643
+    }
+  },
+  "helicoil_m3": {
+    "d_sti_mm": 3.65,
+    "engagement_mm": 4.5,
+    "shear_area_factor": 0.5,
+    "n_bosses": 4,
+    "load_sharing_bosses": 2,
+    "screw_tensile_area_mm2": 5.03,
+    "screw_proof_mpa": 450.0,
+    "tau_ult_mpa": 196.29909152447277,
+    "pullout_capacity_n": 5064.581274782995,
+    "applied_per_boss_n": 147.09975,
+    "ms_pullout_ultimate_1.4": 23.59255065638402,
+    "screw_proof_load_n": 2263.5,
+    "strip_to_screw_ratio": 2.2375000109489704
+  }
+}

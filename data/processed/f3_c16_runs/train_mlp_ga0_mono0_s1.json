@@ -1,0 +1,24 @@
+{
+  "variant": "mlp_ga0_mono0",
+  "seed": 1,
+  "best_epoch": 372,
+  "effective_lambda_ga": 0.0,
+  "lambda_mono": 0.0,
+  "test_metrics": {
+    "r2_mean": 0.9361865296822746,
+    "nrmse_mean_percent": 5.016371600267832,
+    "mae_mean": 5.785710204656121,
+    "r2_f1": 0.9750532252484658,
+    "nrmse_f1_percent": 3.756007369677725,
+    "mae_f1": 23.053989955357142,
+    "r2_stress": 0.9897022214783496,
+    "nrmse_stress_percent": 3.4829262454330037,
+    "mae_stress": 0.06630142756870815,
+    "r2_grms": 0.8899952825530117,
+    "nrmse_grms_percent": 6.413280611147131,
+    "mae_grms": 0.02105609348842076,
+    "r2_transmissibility": 0.8899953894492715,
+    "nrmse_transmissibility_percent": 6.413272174813469,
+    "mae_transmissibility": 0.001493342210215046
+  }
+}

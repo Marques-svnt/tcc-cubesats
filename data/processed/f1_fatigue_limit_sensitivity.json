@@ -1,0 +1,518 @@
+{
+  "inputs": {
+    "strauss_nominal_amplitude_mpa": {
+      "value": 115.0,
+      "source": "L. Strauss, G. Loewisch, Prediction of fatigue lifetime and fatigue limit of aluminum parts produced by PBF-LB/M using a statistical defect distribution, Prog. Addit. Manuf. 9 (2024) 1299-1308, doi:10.1007/s40964-024-00577-1; Sect. 4.1, tension-compression R = -1, includes +44 MPa residual stress as mean stress"
+    },
+    "strauss_equivalent_10pct_mpa": {
+      "value": 116.9,
+      "source": "L. Strauss, G. Loewisch, Prediction of fatigue lifetime and fatigue limit of aluminum parts produced by PBF-LB/M using a statistical defect distribution, Prog. Addit. Manuf. 9 (2024) 1299-1308, doi:10.1007/s40964-024-00577-1; Table 3, experimental equivalent fatigue limit at 10 % crack probability"
+    },
+    "strauss_equivalent_50pct_mpa": {
+      "value": 136.3,
+      "source": "L. Strauss, G. Loewisch, Prediction of fatigue lifetime and fatigue limit of aluminum parts produced by PBF-LB/M using a statistical defect distribution, Prog. Addit. Manuf. 9 (2024) 1299-1308, doi:10.1007/s40964-024-00577-1; Table 3, experimental equivalent fatigue limit at 50 % crack probability"
+    },
+    "strauss_haigh_m": {
+      "value": 0.4872,
+      "source": "L. Strauss, G. Loewisch, Prediction of fatigue lifetime and fatigue limit of aluminum parts produced by PBF-LB/M using a statistical defect distribution, Prog. Addit. Manuf. 9 (2024) 1299-1308, doi:10.1007/s40964-024-00577-1; Sect. 4.1, mean-stress sensitivity"
+    },
+    "strauss_residual_stress_mpa": {
+      "value": 44.0,
+      "source": "L. Strauss, G. Loewisch, Prediction of fatigue lifetime and fatigue limit of aluminum parts produced by PBF-LB/M using a statistical defect distribution, Prog. Addit. Manuf. 9 (2024) 1299-1308, doi:10.1007/s40964-024-00577-1; Sect. 3, surface residual stress in the build direction"
+    },
+    "eos_density_min_g_cm3": {
+      "value": 2.67,
+      "source": "EOS GmbH, EOS Aluminium AlSi10Mg, Material Data Sheet, status 01/2022, section EOS M 290 | 30 um; density, minimum average (34 samples), as manufactured"
+    },
+    "eos_sr_yield_mpa": {
+      "value": 200.0,
+      "source": "EOS GmbH, EOS Aluminium AlSi10Mg, Material Data Sheet, status 01/2022, section EOS M 290 | 30 um; typical properties after the recommended stress relief (90 min at 270 C): YS 200 MPa"
+    },
+    "eos_sr_uts_mpa": {
+      "value": 310.0,
+      "source": "EOS GmbH, EOS Aluminium AlSi10Mg, Material Data Sheet, status 01/2022, section EOS M 290 | 30 um; typical properties after the recommended stress relief (90 min at 270 C): TS 310 MPa"
+    },
+    "eos_typical_lower_limit_mpa": {
+      "value": 110.0,
+      "source": "EOS GmbH, EOS Aluminium AlSi10Mg, Material Data Sheet, status 01/2022, section EOS M 290 | 30 um; typical lower limit of fatigue strength, as manufactured, machined, HCF ASTM E466-15, 20 million cycles"
+    }
+  },
+  "derived": {
+    "strauss_10pct_nominal_mpa": {
+      "value": 95.4632,
+      "formula": "equivalent_10pct - m * residual_stress (Strauss Eq. 5, sigma_m = 0); computed here"
+    }
+  },
+  "k_a": 0.6097121668852679,
+  "marin_a_b": [
+    272.0,
+    -0.995
+  ],
+  "machined_limits_mpa": {
+    "design_75": 75.0,
+    "alt_strauss_10pct_nominal": 95.4632,
+    "alt_eos_110": 110.0,
+    "alt_strauss_nominal_115": 115.0,
+    "alt_strauss_10pct_equivalent": 116.9,
+    "alt_strauss_50pct_equivalent": 136.3
+  },
+  "as_built_limits_mpa": {
+    "design_75": 45.72841251639509,
+    "alt_strauss_10pct_nominal": 58.205074529801706,
+    "alt_eos_110": 67.06833835737946,
+    "alt_strauss_nominal_115": 70.1168991918058,
+    "alt_strauss_10pct_equivalent": 71.27535230888782,
+    "alt_strauss_50pct_equivalent": 83.10376834646202
+  },
+  "murakami_HV100_sqrt_area": {
+    "100um": 146.024384705458,
+    "129um": 139.9567234438088
+  },
+  "cases": {
+    "guided_rails|payload_1p0kg": {
+      "wall_bound_kt5_over_rho": {
+        "design_75": {
+          "machined": 2.1887587874841015,
+          "as_built_marin": 0.9442250299913708
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 3.05878823841803,
+          "as_built_marin": 1.4746925717742965
+        },
+        "alt_eos_110": {
+          "machined": 3.6768462216433484,
+          "as_built_marin": 1.8515300439873434
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 3.8894301408089555,
+          "as_built_marin": 1.9811450459867683
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 3.9702120300918864,
+          "as_built_marin": 2.0303987467465503
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 4.795037636454441,
+          "as_built_marin": 2.5333049545043185
+        }
+      },
+      "wall_rve_localization_max": {
+        "design_75": {
+          "machined": 4.357359466200174,
+          "as_built_marin": 2.26644724892021
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 5.819075709250139,
+          "as_built_marin": 3.1576734268415976
+        },
+        "alt_eos_110": {
+          "machined": 6.8574605504269215,
+          "as_built_marin": 3.790789298416308
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 7.214617848173599,
+          "as_built_marin": 4.008552448344322
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 7.350337621317339,
+          "as_built_marin": 4.091302445316968
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 8.73610793657445,
+          "as_built_marin": 4.936223467037662
+        }
+      }
+    },
+    "guided_rails|total_2p00kg": {
+      "wall_bound_kt5_over_rho": {
+        "design_75": {
+          "machined": 2.190375454185862,
+          "as_built_marin": 0.9452107313492326
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 3.060846000773811,
+          "as_built_marin": 1.4759472145191745
+        },
+        "alt_eos_110": {
+          "machined": 3.6792173328059317,
+          "as_built_marin": 1.8529757393122077
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 3.8919090297516554,
+          "as_built_marin": 1.9826564547354901
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 3.972731874591031,
+          "as_built_marin": 2.0319351265963377
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 4.797975658740441,
+          "as_built_marin": 2.5350963024386726
+        }
+      },
+      "wall_rve_localization_max": {
+        "design_75": {
+          "machined": 4.36025065649173,
+          "as_built_marin": 2.2682100428177523
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 5.822755739610684,
+          "as_built_marin": 3.159917186126929
+        },
+        "alt_eos_110": {
+          "machined": 6.861700962854537,
+          "as_built_marin": 3.793374729466036
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 7.219051006620653,
+          "as_built_marin": 4.0112553989872195
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 7.354844023251777,
+          "as_built_marin": 4.09405005340527
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 8.741362193064305,
+          "as_built_marin": 4.9394270511474625
+        }
+      }
+    },
+    "elastic_guides|payload_1p0kg": {
+      "wall_bound_kt5_over_rho": {
+        "design_75": {
+          "machined": 5.560360026154028,
+          "as_built_marin": 2.9999313270938646
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 7.350306149983295,
+          "as_built_marin": 4.0912832568616935
+        },
+        "alt_eos_110": {
+          "machined": 8.621861371692574,
+          "as_built_marin": 4.866565946404334
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 9.059218706769508,
+          "as_built_marin": 5.133228034877259
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 9.225414494098745,
+          "as_built_marin": 5.234559628496971
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 10.922360954197254,
+          "as_built_marin": 6.269208531771918
+        }
+      },
+      "wall_rve_localization_max": {
+        "design_75": {
+          "machined": 9.36030296200387,
+          "as_built_marin": 5.316802768551238
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 12.18703564963157,
+          "as_built_marin": 7.0402960807301405
+        },
+        "alt_eos_110": {
+          "machined": 14.195111010939009,
+          "as_built_marin": 8.264644060541816
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 14.8857978750726,
+          "as_built_marin": 8.685764245111898
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 15.148258883443365,
+          "as_built_marin": 8.845789915248531
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 17.8281239162817,
+          "as_built_marin": 10.479736231380452
+        }
+      }
+    },
+    "elastic_guides|total_2p00kg": {
+      "wall_bound_kt5_over_rho": {
+        "design_75": {
+          "machined": 6.149369276833952,
+          "as_built_marin": 3.3590574336413894
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 8.100022255310066,
+          "as_built_marin": 4.548394287989263
+        },
+        "alt_eos_110": {
+          "machined": 9.48574160602313,
+          "as_built_marin": 5.3932842360073705
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 9.962366224478727,
+          "as_built_marin": 5.683888064916797
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 10.143483579491853,
+          "as_built_marin": 5.794317519902379
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 11.99278709909957,
+          "as_built_marin": 6.921860376070953
+        }
+      },
+      "wall_rve_localization_max": {
+        "design_75": {
+          "machined": 9.86262863654404,
+          "as_built_marin": 5.62307684405723
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": 12.826417200748413,
+          "as_built_marin": 7.4301347917280545
+        },
+        "alt_eos_110": {
+          "machined": 14.931855333597925,
+          "as_built_marin": 8.713846037950603
+        },
+        "alt_strauss_nominal_115": {
+          "machined": 15.656030576034194,
+          "as_built_marin": 9.155384494221085
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": 15.931217168159979,
+          "as_built_marin": 9.323169107603869
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 18.741017108812702,
+          "as_built_marin": 11.036338317933339
+        }
+      }
+    },
+    "clamped_feet|payload_1p0kg": {
+      "wall_bound_kt5_over_rho": {
+        "design_75": {
+          "machined": -0.5820324991542511,
+          "as_built_marin": -0.7451601293717184
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": -0.46799313164349465,
+          "as_built_marin": -0.6756289394965097
+        },
+        "alt_eos_110": {
+          "machined": -0.38698099875956826,
+          "as_built_marin": -0.6262348564118536
+        },
+        "alt_strauss_nominal_115": {
+          "machined": -0.35911649870318496,
+          "as_built_marin": -0.6092455317033015
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": -0.34852798868175927,
+          "as_built_marin": -0.6027895883140517
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": -0.24041372846299225,
+          "as_built_marin": -0.5368710084448696
+        }
+      },
+      "wall_rve_localization_max": {
+        "design_75": {
+          "machined": -0.42540946060975826,
+          "as_built_marin": -0.6496651571566009
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": -0.26863664560108635,
+          "as_built_marin": -0.5540788644089603
+        },
+        "alt_eos_110": {
+          "machined": -0.15726720889431212,
+          "as_built_marin": -0.4861755638296813
+        },
+        "alt_strauss_nominal_115": {
+          "machined": -0.11896117293496267,
+          "as_built_marin": -0.4628199076401214
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": -0.10440487927040987,
+          "as_built_marin": -0.45394475828808856
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": 0.044222540251866116,
+          "as_built_marin": -0.36332481227259594
+        }
+      }
+    },
+    "clamped_feet|total_2p00kg": {
+      "wall_bound_kt5_over_rho": {
+        "design_75": {
+          "machined": -0.7251937265667557,
+          "as_built_marin": -0.8324472715513512
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": -0.6502148501065002,
+          "as_built_marin": -0.786731738314146
+        },
+        "alt_eos_110": {
+          "machined": -0.596950798964575,
+          "as_built_marin": -0.7542559982753152
+        },
+        "alt_strauss_nominal_115": {
+          "machined": -0.5786303807356921,
+          "as_built_marin": -0.7430858163787386
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": -0.5716686218087166,
+          "as_built_marin": -0.7388411472580394
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": -0.5005853990806507,
+          "as_built_marin": -0.6955008414993222
+        }
+      },
+      "wall_rve_localization_max": {
+        "design_75": {
+          "machined": -0.6258683352415002,
+          "as_built_marin": -0.7718873719797025
+        },
+        "alt_strauss_10pct_nominal": {
+          "machined": -0.5237892541443516,
+          "as_built_marin": -0.7096485142503031
+        },
+        "alt_eos_110": {
+          "machined": -0.45127355835420024,
+          "as_built_marin": -0.6654348122368969
+        },
+        "alt_strauss_nominal_115": {
+          "machined": -0.42633144737030026,
+          "as_built_marin": -0.6502273037022104
+        },
+        "alt_strauss_10pct_equivalent": {
+          "machined": -0.4168534451964182,
+          "as_built_marin": -0.6444484504590295
+        },
+        "alt_strauss_50pct_equivalent": {
+          "machined": -0.32007805457888616,
+          "as_built_marin": -0.5854433173444459
+        }
+      }
+    }
+  },
+  "sigma_u_sensitivity": {
+    "guided_rails|payload_1p0kg": {
+      "design": {
+        "k_a": 0.6097121668852679,
+        "se_as_built_mpa": 45.72841251639509,
+        "ms_wall_bound": 0.9442250299913708
+      },
+      "eos_t6_vertical": {
+        "k_a": 0.9029506576981716,
+        "se_as_built_mpa": 67.72129932736287,
+        "ms_wall_bound": 1.8792918443995936
+      },
+      "eos_as_manufactured_horizontal": {
+        "k_a": 0.6231928369000066,
+        "se_as_built_mpa": 46.7394627675005,
+        "ms_wall_bound": 0.9872116349620426
+      }
+    },
+    "guided_rails|total_2p00kg": {
+      "design": {
+        "k_a": 0.6097121668852679,
+        "se_as_built_mpa": 45.72841251639509,
+        "ms_wall_bound": 0.9452107313492326
+      },
+      "eos_t6_vertical": {
+        "k_a": 0.9029506576981716,
+        "se_as_built_mpa": 67.72129932736287,
+        "ms_wall_bound": 1.8807516146612273
+      },
+      "eos_as_manufactured_horizontal": {
+        "k_a": 0.6231928369000066,
+        "se_as_built_mpa": 46.7394627675005,
+        "ms_wall_bound": 0.9882191300702348
+      }
+    },
+    "elastic_guides|payload_1p0kg": {
+      "design": {
+        "k_a": 0.6097121668852679,
+        "se_as_built_mpa": 45.72841251639509,
+        "ms_wall_bound": 2.9999313270938646
+      },
+      "eos_t6_vertical": {
+        "k_a": 0.9029506576981716,
+        "se_as_built_mpa": 67.72129932736287,
+        "ms_wall_bound": 4.9236814003525735
+      },
+      "eos_as_manufactured_horizontal": {
+        "k_a": 0.6231928369000066,
+        "se_as_built_mpa": 46.7394627675005,
+        "ms_wall_bound": 3.08836937578433
+      }
+    },
+    "elastic_guides|total_2p00kg": {
+      "design": {
+        "k_a": 0.6097121668852679,
+        "se_as_built_mpa": 45.72841251639509,
+        "ms_wall_bound": 3.3590574336413894
+      },
+      "eos_t6_vertical": {
+        "k_a": 0.9029506576981716,
+        "se_as_built_mpa": 67.72129932736287,
+        "ms_wall_bound": 5.455527690644319
+      },
+      "eos_as_manufactured_horizontal": {
+        "k_a": 0.6231928369000066,
+        "se_as_built_mpa": 46.7394627675005,
+        "ms_wall_bound": 3.455435721675899
+      }
+    },
+    "clamped_feet|payload_1p0kg": {
+      "design": {
+        "k_a": 0.6097121668852679,
+        "se_as_built_mpa": 45.72841251639509,
+        "ms_wall_bound": -0.7451601293717184
+      },
+      "eos_t6_vertical": {
+        "k_a": 0.9029506576981716,
+        "se_as_built_mpa": 67.72129932736287,
+        "ms_wall_bound": -0.6225959702148699
+      },
+      "eos_as_manufactured_horizontal": {
+        "k_a": 0.6231928369000066,
+        "se_as_built_mpa": 46.7394627675005,
+        "ms_wall_bound": -0.7395256474159317
+      }
+    },
+    "clamped_feet|total_2p00kg": {
+      "design": {
+        "k_a": 0.6097121668852679,
+        "se_as_built_mpa": 45.72841251639509,
+        "ms_wall_bound": -0.8324472715513512
+      },
+      "eos_t6_vertical": {
+        "k_a": 0.9029506576981716,
+        "se_as_built_mpa": 67.72129932736287,
+        "ms_wall_bound": -0.7518634946638685
+      },
+      "eos_as_manufactured_horizontal": {
+        "k_a": 0.6231928369000066,
+        "se_as_built_mpa": 46.7394627675005,
+        "ms_wall_bound": -0.8287426988612175
+      }
+    }
+  },
+  "sigma_u_mpa": {
+    "design": 460.0,
+    "eos_t6_vertical": 310.0,
+    "eos_as_manufactured_horizontal": 450.0
+  },
+  "stress_relieved_scenario": {
+    "sigma_y_mpa": 200.0,
+    "sigma_u_mpa": 310.0,
+    "ms_wall_bound": {
+      "guided_rails|payload_1p0kg": 3.251678383312135,
+      "guided_rails|total_2p00kg": 3.2538339389144832,
+      "elastic_guides|payload_1p0kg": 7.747146701538703,
+      "elastic_guides|total_2p00kg": 8.532492369111935,
+      "clamped_feet|payload_1p0kg": -0.44270999887233475,
+      "clamped_feet|total_2p00kg": -0.633591635422341
+    }
+  }
+}

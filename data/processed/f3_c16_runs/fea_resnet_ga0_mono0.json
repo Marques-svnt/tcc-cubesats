@@ -1,0 +1,19 @@
+{
+  "variant": "resnet_ga0_mono0",
+  "fea_16x32_converged_c_h": {
+    "theta_deg": 45.352787017822266,
+    "thickness_t": 0.5410235524177551,
+    "length_l": 9.760568618774414,
+    "height_h": 10.371611595153809,
+    "relative_density": 0.34395949892756567,
+    "relative_density_voxel": 0.27298739711934156,
+    "is_dfam_valid": true,
+    "m_structural_kg": 0.17506342183127563,
+    "first_natural_freq_hz": 861.4434924600279,
+    "peak_3sigma_stress_mpa": 1.7453802532788714,
+    "payload_grms": 15.437918629652323,
+    "transmissibility_ratio": 1.094887846074633,
+    "effective_mass_z_captured": 0.8166410651891857,
+    "execution_mode": "scikit_fem_p2"
+  }
+}

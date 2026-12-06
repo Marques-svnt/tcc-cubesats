@@ -1,0 +1,25 @@
+{
+  "n_designs": 10,
+  "wall_time_s": [
+    140.40566659199976,
+    191.76917392700125,
+    70.34996416700051,
+    64.77110471299966,
+    193.89965551200112,
+    189.95365945699996,
+    67.43316915300056,
+    191.36317187500026,
+    189.2656938580003,
+    108.653139809001
+  ],
+  "mean_s": 140.78643990630044,
+  "std_s": 57.63769676145286,
+  "mesh": "chassis P2 16x32, C^H RVE 48 elements, modes to 4 kHz + static residual",
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logical_cores": 12,
+    "ram_gb": 33.3,
+    "os": "Linux-7.1.5-76070105-generic-x86_64-with-glibc2.39"
+  },
+  "execution": "serial, one process, default BLAS threads"
+}
