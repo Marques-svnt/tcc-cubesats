@@ -265,3 +265,35 @@ If you use this framework, computational models, or optimization pipeline in you
 ## 📄 License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+## Reproducibility (FUV v2)
+
+All numbers cited in the manuscripts are collected in `truth.json`, rebuilt from the artifacts below. Run from the repository root with `.venv/bin/python -m <module>`; Code_Aster runs need the `~/.local/bin/run_aster` wrapper (Docker image `simvia/code_aster:stable`).
+
+| Artifact | Command | Approx. time |
+|---|---|---|
+| RVE homogenization, convergence, gyroid comparison (`data/processed/homogenization_reentrant_vs_gyroid.json`) and 30-seed optimizer benchmark (`moo_benchmark_30runs.csv`) | `scripts.run_tcc_t01_artifacts` | 4–8 h (benchmark) |
+| Non-crossing cell, Bloch dispersion, quasi-static checks (`frente_a_engineering_checks.json`) | `scripts.export_frente_a_numbers` | 2 min |
+| Chassis FEA of x₀, mesh convergence, Code_Aster check (`chassis_fea_results.json`) | `scripts.run_chassis_fea` | 15 min |
+| Real-FEA DoE (`real_fea_chassis_doe.csv`) | `scripts.regenerate_real_fea_dataset 160 42 6 16 32 48`, then `scripts.refine_doe_near_front` (main and `extend_theta`) | 2–3 h (6 workers) |
+| Ensemble, NSGA-II/TOPSIS, x\* validation (`reports/surrogate_real_fea_metrics.json`, `t06_optimization_validation.json`) | `scripts.run_t06_retrain_and_optimize` | 15 min |
+| Spectral fatigue and Murakami at x\* (`spectral_fatigue_and_murakami_results.json`) | `scripts.run_spectral_fatigue_and_defects` | 5 min |
+| FEA wall time, C20 (`fea_walltime.json`) | `scripts.measure_fea_walltime` | 40 min |
+| Figures (parity, Pareto, PSD, fatigue) | `scripts.generate_real_fea_figures` (run **last**; see `docs/FIGURE_PROVENANCE.md`) | 1 min |
+| Bloch dispersion figure | `scripts.generate_real_dispersion_figure <out_dir> en` | 1 min |
+| Optimizer benchmark LaTeX table | `scripts.export_moo_benchmark_table <out.tex>` | seconds |
+| F1 C03/C02/C01: RVE convergence (Richardson), void-phase sensitivity, C^H(x\*) + ELAS_ORTH constants (`f1_rve_studies.json`) | `scripts.run_f1_rve_studies` | 15 min (6 workers) |
+| F1 C01/C12/C08: x\* chassis with converged C^H, mesh convergence, 3 axes × 2 supports (`f1_chassis_studies.json`) | `scripts.run_f1_chassis_studies [c01] [c12] [c08]` (after the RVE study) | 30–60 min (3 workers, ~10 GB each for 24×48) |
+| F1 C01: Code_Aster modal check of x\* with the converged C^H in the ELAS_ORTH deck (adds `code_aster_rve192`) | `scripts.run_f1_c01_code_aster` (after the c01 study) | 2 min |
+| FUV v2.1 x\* with the converged C^H (`x_star_fuv_v21.json`) | `scripts.run_f1_x_star_update` (after c01 and the Code_Aster check) | 3 min |
+| F1 C11: strut-level stresses and fatigue (`f1_c11_local_stress.json`) | `scripts.run_f1_c11_local_stress` | 10 min |
+| F1 C15: margins under NASA-STD-5001B / GSFC-STD-7000B factor sets (`f1_c15_margins.json`) | `scripts.run_f1_c15_margins` (after C08, C11) | seconds |
+| F1 C19: non-dominance of x\* and TOPSIS on the FEA data (`f1_c19_nondominance_topsis.json`) | `scripts.run_f1_c19_nondominance_topsis` | seconds |
+| F1 C21: overhang, quasi-static 2.0 kg ±15 g, buckling, Helicoil (`f1_c21_memorial.json`) | `scripts.run_f1_c21_memorial` | 5 min |
+| F3 C16: external test set, 40 new FEA (`f3_external_test_fea.csv`) | `scripts.run_f3_external_test_fea 40 6` | 30–45 min (6 workers) |
+| F3 C16: surrogate ablation (λ_GA, λ_mono, regime feature) + GP/RF/MLP/PRS baselines, own optima validated by FEA (`f3_c16_surrogate_ablation.json`) | `scripts.run_f3_c16_ablation [train] [optimize] [fea] [report] [workers]` (after the external set) | 30–60 min (5 workers) |
+| F3 C17: 30-seed benchmark on the current surrogate, normalized HV, anytime, Holm, A12 (`f3_c17_benchmark.json`) | `scripts.run_f3_c17_benchmark 6 30` | 2–3 h (6 workers) |
+| F3 C18: qLogNEHVI on the FEA (100 FEA) vs surrogate NSGA-II at equal cost (`f3_c18_fea_bo.json`) | `scripts.run_f3_c18_fea_bo [bo] [surrogate] [report] [workers]` | 2–4 h (4 workers) |
+| Single Source of Truth | `scripts.build_truth_json` | seconds |
+| F6 SpringerBriefs book: macros (`springer_brief_numbers.tex`), tables, listings, schematics and data figures | `scripts.export_springer_brief_artifacts`, then `scripts.generate_real_fea_figures Entregas-finais/04-Monografia-SpringerBriefs/figures en` | 1 min |
+| Legacy-string scan | `python tools/scan_legacy.py <dirs>` | seconds |

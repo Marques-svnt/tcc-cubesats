@@ -1,7 +1,7 @@
 ---
 title: Relatório Executivo de Quantificação de Incerteza (UQ) e Tolerâncias LPBF
 domain: Aerospace Structural Optimization & Metamaterials
-date_synced: 2026-10-18
+date_synced: 2026-12-06
 author: Gabriel Marques de Andrade
 institution: Universidade Estadual de Santa Cruz (UESC 2026)
 project: CubeSat 1U Auxetic Chassis Optimization & NASA GEVS Qualification
@@ -27,7 +27,7 @@ Este relatório formaliza a verificação de conformidade segundo a norma **NASA
 * **Comprimento da Costela ($l$):** $\Delta l \sim \mathcal{N}(0, (20\ \mu	ext{m})^2)$
 * **Altura Vertical ($h$):** $\Delta h \sim \mathcal{N}(0, (20\ \mu	ext{m})^2)$
 * **Amostras de Monte Carlo:** $N = 10,000$ realizações vetorizadas via rede neural *Physics-Guided ResNet*.
-* **Tempo de Inferência:** 0.0058 s
+* **Tempo de Inferência:** 0.0098 s
 
 ---
 
@@ -35,11 +35,11 @@ Este relatório formaliza a verificação de conformidade segundo a norma **NASA
 
 | Resposta Estrutural | Média ($\mu$) | Desvio ($\sigma$) | Percentil 2.5% | Mediana (P50) | Percentil 97.5% | Margem / Limite NASA |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Frequência Fundamental ($f_1$)** | 676.11 Hz | 2.40 Hz | 671.33 Hz | 676.10 Hz | 680.74 Hz | $\ge 100.0	ext{ Hz}$ |
-| **Tensão de Pico ($3\sigma$)** | 1.73 MPa | 0.00 MPa | 1.73 MPa | 1.73 MPa | 1.73 MPa | $\le 242.9	ext{ MPa}$ |
-| **Margem Última ($MS_{\text{ult}}$)** | +139.608 | 0.077 | +139.458 | +139.608 | +139.760 | $> 0.00$ |
-| **Aceleração RMS Payload** | 15.43 G$_{\text{rms}}$ | 0.002 G$_{\text{rms}}$ | 15.43 G$_{\text{rms}}$ | 15.43 G$_{\text{rms}}$ | 15.43 G$_{\text{rms}}$ | $< 14.1	ext{ G}_{\text{rms}}$ |
-| **Transmissibilidade ($T$)** | 1.094 | 0.000 | 1.094 | 1.094 | 1.095 | $< 1.00$ ($-13.8	ext{ dB}$) |
+| **Frequência Fundamental ($f_1$)** | 649.98 Hz | 2.30 Hz | 645.47 Hz | 650.00 Hz | 654.50 Hz | $\ge 100.0	ext{ Hz}$ |
+| **Tensão de Pico ($3\sigma$)** | 1.75 MPa | 0.00 MPa | 1.75 MPa | 1.75 MPa | 1.76 MPa | $\le 242.9	ext{ MPa}$ |
+| **Margem Última ($MS_{\text{ult}}$)** | +186.446 | 0.337 | +185.785 | +186.445 | +187.113 | $> 0.00$ |
+| **Aceleração RMS Payload** | 15.44 G$_{\text{rms}}$ | 0.002 G$_{\text{rms}}$ | 15.44 G$_{\text{rms}}$ | 15.44 G$_{\text{rms}}$ | 15.44 G$_{\text{rms}}$ | $< 14.1	ext{ G}_{\text{rms}}$ |
+| **Transmissibilidade ($T$)** | 1.095 | 0.000 | 1.095 | 1.095 | 1.095 | $< 1.00$ ($-13.8	ext{ dB}$) |
 | **Dano de Fadiga Steinberg ($D$)**| 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | $\le 0.250$ |
 
 ---

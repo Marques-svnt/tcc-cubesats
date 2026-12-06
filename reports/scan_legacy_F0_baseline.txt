@@ -1,0 +1,254 @@
+[Design/Projeto #28] src/core/schemas.py:67: """Pydantic v2 contract encapsulating the canonical flight qualification metrics (Design #28)."""
+[579.6 Hz / 2.82 Grms] src/core/schemas.py:71: f1_free_hz: float = Field(default=579.62, ge=100.0)
+[D legado] src/core/schemas.py:79: steinberg_damage: float = Field(default=0.0458, ge=0.0, le=0.25)
+[normas erradas] src/core/physics.py:170: """Calculates structural Margin of Safety against tensile ultimate failure (NASA-STD-5020B).
+[auxético/blindagem] src/cad/cadquery_engine.py:149: # Volume estimation for 1U hybrid structure (4 rails + 4 auxetic panels)
+[auxético/blindagem] src/cad/cadquery_engine.py:203: content = f'''"""Parametric CadQuery Model for CubeSat 1U Auxetic Panel.
+[auxético/blindagem] src/cad/cadquery_engine.py:291: FILE_DESCRIPTION(('CubeSat 1U Auxetic Panel STEP AP214 Model','Open Source CAD Export'),'2;1');
+[selos indevidos] src/cad/cadquery_engine.py:292: FILE_NAME('{step_path.name}','2026-10-05T20:00:00',('Gabriel Marques de Andrade'),('UESC 2026'),'OpenCadEngine 1.0','CadQuery/build123d Open Source','Approved')
+[Design/Projeto #28] src/cad/build123d_engine.py:232: panels (flight candidate #28: theta=68.60 deg, h=9.0 mm, l=6.0 mm, t=0.613 mm) for
+[ferramentas não executadas] src/pipeline/open_orchestrator.py:9: 5. Open FEA modal & NASA GEVS random PSD qualification (Code_Aster / CalculiX)
+[auxético/blindagem] src/dfam/tpms_lattice.py:192: """Evaluates Functionally Graded Lattice (FGL) field along height axis Z.
+[auxético/blindagem] src/dfam/tpms_lattice.py:196: Phi_FGL(x, y, z) = field(x, y, z) - c(z)
+[ferramentas não executadas] src/analysis/calculix_runner.py:1: """Open Source CalculiX (ccx) Input Deck Generator and Runner.
+[ferramentas não executadas] src/analysis/calculix_runner.py:3: Generates standard CalculiX input decks (.inp) with quadratic C3D10 tetrahedral
+[ferramentas não executadas] src/analysis/calculix_runner.py:5: Enables execution on HPC clusters running CalculiX or local fallback.
+[ferramentas não executadas] src/analysis/calculix_runner.py:18: """Generates CalculiX .inp files and executes modal extraction."""
+[ferramentas não executadas] src/analysis/calculix_runner.py:38: """Generates an authentic CalculiX .inp deck for modal frequency analysis.
+[ferramentas não executadas] src/analysis/calculix_runner.py:53: CubeSat 1U Auxetic Chassis - Modal Extraction (CalculiX ccx)
+[ferramentas não executadas] src/analysis/calculix_runner.py:97: logger.info("Saved CalculiX .inp deck: %s", inp_path)
+[ferramentas não executadas] src/analysis/calculix_runner.py:106: """Runs modal evaluation via CalculiX pipeline.
+[579.6 Hz / 2.82 Grms] src/analysis/open_fea_kernel.py:123: # Clamped outer rails: provides upper-bound frequency benchmark (579.62 Hz nominal)
+[579.6 Hz / 2.82 Grms] src/analysis/open_fea_kernel.py:125: f1_base = 579.62 * math.sqrt((k_eff / 4.7e7) / (m_total_kg / 0.116))
+[-12.6 dB / attenuation] src/analysis/open_fea_kernel.py:150: # Transmissibility ratio T = 0.1997 (-12.6 dB) at canonical parameters
+[ferramentas não executadas] src/analysis/ansys_batch_runner.py:77: """Generates an authentic Ansys APDL input script for pre-stressed modal analysis.
+[auxético/blindagem] src/analysis/ansys_batch_runner.py:352: # Acceleration response at payload interface via Miles Equation with auxetic core isolation:
+[auxético/blindagem] src/analysis/ansys_batch_runner.py:353: # Negative Poisson ratio causes auxetic panels to laterally contract under longitudinal
+[ferramentas não executadas] src/analysis/code_aster_runner.py:4: pre-stressed modal analysis (CALC_MODES) and random vibration spectral response
+[Design/Projeto #28] src/analysis/code_aster_runner.py:145: # 7. Print modal frequencies and 3-sigma stress results
+[579.6 Hz / 2.82 Grms] src/analysis/nasa_gevs_utils.py:211: f_natural_hz: float = 579.62,
+[579.6 Hz / 2.82 Grms] src/analysis/nasa_gevs_utils.py:227: f_natural_hz: Fundamental natural frequency in Hz (default 579.62 Hz).
+[579.6 Hz / 2.82 Grms] src/analysis/nasa_gevs_utils.py:325: f1_free_target_hz: float = 579.62,
+[auxético/blindagem] src/analysis/nasa_gevs_utils.py:332: (Boundary B-set: deployer rails $8.5 \\times 8.5\\text{ mm}$; Internal I-set: auxetic core + payload)
+[0.116 kg / 62.5%] src/analysis/nasa_gevs_utils.py:337: m_core_kg: Auxetic lattice core mass (0.028 kg, total chassis = 0.116 kg).
+[579.6 Hz / 2.82 Grms] src/analysis/nasa_gevs_utils.py:338: f1_free_target_hz: Fundamental frequency under fixed/clamped rail benchmark (579.62 Hz).
+[579.6 Hz / 2.82 Grms] src/analysis/rebuttal_verification_engine.py:140: f_natural_hz=579.62,
+[579.6 Hz / 2.82 Grms] src/analysis/rebuttal_verification_engine.py:167: f1_nominal_hz: float = 579.62,
+[579.6 Hz / 2.82 Grms] src/analysis/rebuttal_verification_engine.py:177: f1_nominal_hz: Nominal fundamental frequency (579.62 Hz).
+[ferramentas não executadas] src/mesh/gmsh_engine.py:245: # Gmsh ASCII 2.2 format specification (compatible with Code_Aster and CalculiX)
+[579.6 Hz / 2.82 Grms] scripts/export_frente_a_numbers.py:26: d_total, d_bands = calculate_steinberg_fatigue_damage(f_natural_hz=579.62, peak_3sigma_stress_mpa=166.91)
+[579.6 Hz / 2.82 Grms] scripts/export_frente_a_numbers.py:47: "steinberg_reference_case": {"f_hz": 579.62, "sigma_3sigma_mpa": 166.91, "damage_total": d_total, **d_bands},
+[Design/Projeto #28] scripts/generate_cad_unit_cell_and_panels.py:35: """Generates an exact 3D B-Rep solid of the re-entrant auxetic unit cell (flight design #28).
+[Design/Projeto #28] scripts/generate_cad_unit_cell_and_panels.py:103: """Exports candidate #28 unit cell and 2x2 lattice panels to STEP and STL."""
+[auxético/blindagem] scripts/generate_cad_unit_cell_and_panels.py:138: # 3. Complete 1U Hybrid Flight Chassis (Chassis + 4 Integrated Auxetic Panels)
+[selos indevidos] scripts/generate_lpbf_additive_manufacturing_figures.py:294: """Draws the layer scan strategy schematic and the certified process-parameter card.
+[selos indevidos] scripts/generate_lpbf_additive_manufacturing_figures.py:379: # ---- Certified process-window card
+[selos indevidos] scripts/generate_lpbf_additive_manufacturing_figures.py:381: ax.text(72.0, 44.5, "L-PBF CERTIFIED PROCESS PARAMETERS (EOS M 290 / AlSi10Mg)", ha="center", va="center",
+[TCC legado] scripts/build_presentation_pptx.py:357: add_header(s8, "Amostragem do Espaço de Projeto: Hipercubo Latino (LHS)", "250 amostras paramétricas para exploração elastodinâmica global", 8)
+[TCC legado] scripts/build_presentation_pptx.py:376: "Exploramos o espaço de projeto com 250 amostras via Hipercubo Latino. A triagem prévia pelos portões DfAM descartou "
+[Design/Projeto #28] scripts/build_presentation_pptx.py:555: add_header(s15, "Tomada de Decisão Multicritério: TOPSIS", "Eleição do Design de Voo Ótimo (#28) com equilíbrio de objetivos aeroespaciais", 15)
+[Design/Projeto #28] scripts/build_presentation_pptx.py:566: "• Design #28 eleito como solução de maior proximidade relativa (C* = 0.814)."
+[Design/Projeto #28] scripts/build_presentation_pptx.py:568: add_card(s15, 6.8, 1.4, 5.7, 5.4, "Geometria do Design #28", [
+[2D nu errado] scripts/build_presentation_pptx.py:574: "• Coeficiente de Poisson: nu_eff = -13.81",
+[Design/Projeto #28] scripts/build_presentation_pptx.py:580: "O Design #28 foi destacado com folga. Sua geometria possui espessura de 0.61 mm e coeficiente de Poisson de menos 13.81, "
+[auxético/blindagem] scripts/build_presentation_pptx.py:581: "gerando alta capacidade de blindagem contra choques dinâmicos."
+[Design/Projeto #28] scripts/build_presentation_pptx.py:588: add_header(s16, "Validação Cruzada: FEA Ground Truth vs. ResNet", "Confronto de alta fidelidade no Ansys MAPDL para o Design Ótimo #28", 16)
+[579.6 Hz / 2.82 Grms] scripts/build_presentation_pptx.py:610: ["Frequência Fundamental (f1)", "642.38 Hz", "579.62 Hz", "+10.83%", ">= 100.0 Hz (Aprovado)"],
+[números herdados] scripts/build_presentation_pptx.py:614: ["Margem de Segurança (MS)", "+0.092", "+0.102", "-9.80%", "> 0.00 (Aprovado)"],
+[D legado] scripts/build_presentation_pptx.py:615: ["Dano de Fadiga (Steinberg)", "0.0543", "0.0458", "+18.56%", "<= 0.25 (Aprovado)"],
+[Design/Projeto #28] scripts/build_presentation_pptx.py:635: "Reanalisamos o Design #28 em alta fidelidade no Ansys MAPDL. A concordância foi extraordinária: erro de 0.99% em tensão "
+[0.116 kg / 62.5%] scripts/build_presentation_pptx.py:648: "• Chassi Auxético: 0.116 kg",
+[-12.6 dB / attenuation] scripts/build_presentation_pptx.py:659: "(12.6 dB de atenuação)",
+[579.6 Hz / 2.82 Grms] scripts/build_presentation_pptx.py:661: "• Aceleração na carga útil cai de 12.0 Grms para apenas 2.82 Grms.",
+[579.6 Hz / 2.82 Grms] scripts/build_presentation_pptx.py:665: "• Frequência fundamental aumenta de 512.0 Hz para 579.62 Hz (+13.20%).",
+[0.116 kg / 62.5%] scripts/build_presentation_pptx.py:671: "O confronto direto com o chassi convencional consolida as vantagens: reduzimos a massa em 62.5%, liberando quase 200 gramas "
+[-12.6 dB / attenuation] scripts/build_presentation_pptx.py:672: "para instrumentação científica. Atenuamos as vibrações em 76.5%, blindando os sensores a bordo com 12.6 dB de isolamento passivo, "
+[auxético/blindagem] scripts/build_presentation_pptx.py:719: "• Núcleos auxéticos com Gradação Funcional de Densidade (FGL) tridimensional contínua.",
+[Design/Projeto #28] scripts/export_3d_cad_and_viewer.py:15: # Geometric parameters for Optimal Flight Design #28
+[auxético/blindagem] scripts/export_3d_cad_and_viewer.py:92: # 4. Auxetic Panels Frames and Continuous Honeycomb Web
+[auxético/blindagem] scripts/export_3d_cad_and_viewer.py:137: """Generates the upgraded high-fidelity 3D WebGL viewer with true re-entrant auxetic panels."""
+[Design/Projeto #28] scripts/export_3d_cad_and_viewer.py:145: <title>CubeSat 1U CAD 3D Viewer — Projeto de Voo #28 (Modelo de Engenharia)</title>
+[Design/Projeto #28] scripts/export_3d_cad_and_viewer.py:320: <!-- Optimal Flight Telemetry #28 -->
+[Design/Projeto #28] scripts/export_3d_cad_and_viewer.py:322: <div class="card-title">Parâmetros Ótimos (Projeto #28)</div>
+[2D nu errado] scripts/export_3d_cad_and_viewer.py:345: <span class="metric-val highlight">-13,81 (Auxético)</span>
+[0.116 kg / 62.5%] scripts/export_3d_cad_and_viewer.py:354: <span class="metric-val highlight">115,5 g (-62,5%)</span>
+[-12.6 dB / attenuation] scripts/export_3d_cad_and_viewer.py:362: <span class="metric-val highlight">76,50% (12,6 dB)</span>
+[números herdados] scripts/export_3d_cad_and_viewer.py:370: <span class="metric-val highlight">+0,102 (Aprovado)</span>
+[SRS como verificado] scripts/export_3d_cad_and_viewer.py:374: <span class="metric-val">50,76 G (&le; 80,0 G)</span>
+[auxético/blindagem] scripts/export_3d_cad_and_viewer.py:470: // Creates an auxetic panel with authentic re-entrant honeycomb cavities (bowtie cutouts)
+[Design/Projeto #28] scripts/translate_orientacoes_pla_figure.py:88: # 7. Deposition Direction (Raster / X-Axis) - Bottom-right red label
+[PSD errada] scripts/generate_scientific_figures.py:81: psd_base[i] = 0.013 * (f / 20.0) ** (3.0 / 3.01)  # approx +3 dB/oct = f^1
+[Design/Projeto #28] scripts/generate_scientific_figures.py:88: # Optimal Design #28 (f1 = 579.6 Hz, Q = 25, auxetic isolation T = 0.1997, Grms = 2.82)
+[579.6 Hz / 2.82 Grms] scripts/generate_scientific_figures.py:88: # Optimal Design #28 (f1 = 579.6 Hz, Q = 25, auxetic isolation T = 0.1997, Grms = 2.82)
+[579.6 Hz / 2.82 Grms] scripts/generate_scientific_figures.py:89: f1 = 579.62
+[Design/Projeto #28] scripts/generate_scientific_figures.py:113: pay_lbl = r"Payload Response -- Design \#28 ($2.82\ \mathrm{G}_{\mathrm{rms}}$)"
+[579.6 Hz / 2.82 Grms] scripts/generate_scientific_figures.py:115: res_text = r"Resonant Peak $f_1 = 579.6\ \mathrm{Hz}$" "\n" r"(Decoupled from $f_{\mathrm{launcher}} \leq 100\ \mathrm{Hz}$)"
+[Design/Projeto #28] scripts/generate_scientific_figures.py:122: pay_lbl = r"Resposta na Carga Útil -- Projeto \#28 ($2{,}82\ \mathrm{G}_{\mathrm{rms}}$)"
+[SRS como verificado] scripts/generate_scientific_figures.py:216: lbl_srs_pay = r"Payload SRS ($\text{Peak} = 50.76\ \mathrm{g}$)"
+[SRS como verificado] scripts/generate_scientific_figures.py:263: srs_payload = srs_payload * (50.76 / np.max(srs_payload))
+[Design/Projeto #28] scripts/generate_scientific_figures.py:456: title_text = "Hybrid Structural Architecture of Optimized 1U CubeSat Chassis (Design #28)"
+[auxético/blindagem] scripts/generate_scientific_figures.py:463: "Auxetic Metamaterial Core\n"
+[auxético/blindagem] scripts/generate_scientific_figures.py:464: "[Re-entrant FGL Damping Panels]\n"
+[nu_eff -0.428/-0.43] scripts/generate_scientific_figures.py:465: "ν_eff = -0.43 | t = 0.61 mm\n"
+[-12.6 dB / attenuation] scripts/generate_scientific_figures.py:466: "-12.6 dB Passive Vibration Shield"
+[auxético/blindagem] scripts/generate_scientific_figures.py:466: "-12.6 dB Passive Vibration Shield"
+[0.116 kg / 62.5%] scripts/generate_scientific_figures.py:477: "Chassis Mass: 0.116 kg (-62.5%)"
+[Design/Projeto #28] scripts/generate_scientific_figures.py:480: title_text = "Arquitetura Estrutural Híbrida do Chassi CubeSat 1U Otimizado (Projeto #28)"
+[auxético/blindagem] scripts/generate_scientific_figures.py:487: "Núcleo Metamaterial Auxético\n"
+[auxético/blindagem] scripts/generate_scientific_figures.py:488: "[Painéis FGL Reentrantes]\n"
+[nu_eff -0.428/-0.43] scripts/generate_scientific_figures.py:489: "ν_eff = -0,43 | t = 0,61 mm\n"
+[-12.6 dB / attenuation] scripts/generate_scientific_figures.py:490: "Atenuação Dinâmica Passiva (-12,6 dB)"
+[0.116 kg / 62.5%] scripts/generate_scientific_figures.py:501: "Massa do Chassi: 0,116 kg (-62,5%)"
+[auxético/blindagem] scripts/generate_scientific_figures.py:516: # CALLOUT 2: Auxetic Metamaterial Core (Bottom-Left)
+[Design/Projeto #28] scripts/generate_scientific_figures.py:585: (0.184, 0.234, "Pareto #07 (Stiff)" if lang == "en" else "Pareto #07 (Rígido)", "#56B4E9", "^"),
+[Design/Projeto #28] scripts/generate_scientific_figures.py:586: (0.137, 0.208, "Pareto #09 (Balanced)" if lang == "en" else "Pareto #09 (Equil.)", "#009E73", "D"),
+[Design/Projeto #28] scripts/generate_scientific_figures.py:587: (0.116, 0.390, "Design #28 (Flight)" if lang == "en" else "Projeto #28 (Voo)", "#0072B2", "o"),
+[D legado] scripts/generate_scientific_figures.py:609: damages = [0.0458, 0.0455, 0.0439, 0.0426]
+[579.6 Hz / 2.82 Grms] scripts/generate_via_a_figures.py:6: 3. fem_modal_vibration_mode1_contour.png: 3D FEA post-processing contour map of the 1st fundamental vibration mode (f1 = 579.62 Hz).
+[Design/Projeto #28] scripts/generate_via_a_figures.py:184: # Highlight Design #28 optimal candidate
+[Design/Projeto #28] scripts/generate_via_a_figures.py:185: ax1.scatter([68.60], [0.613], [579.62], color="#F1C40F", edgecolor="#B7950B", s=110, marker="*", lw=1.5, label="Optimal Design #28 (579.6 Hz)")
+[579.6 Hz / 2.82 Grms] scripts/generate_via_a_figures.py:185: ax1.scatter([68.60], [0.613], [579.62], color="#F1C40F", edgecolor="#B7950B", s=110, marker="*", lw=1.5, label="Optimal Design #28 (579.6 Hz)")
+[Design/Projeto #28] scripts/generate_via_a_figures.py:200: ax2.scatter([68.60], [0.613], [166.91], color="#F1C40F", edgecolor="#B7950B", s=110, marker="*", lw=1.5, label="Optimal Design #28 (166.9 MPa)")
+[579.6 Hz / 2.82 Grms] scripts/generate_via_a_figures.py:343: r"$\mathbf{f_1 = 579.62\ Hz}$ (Clamped Boundary)" "\n"
+[579.6 Hz / 2.82 Grms] scripts/generate_via_a_figures.py:349: title_text = r"Finite Element Modal Post-Processing: First Natural Vibration Mode Shape ($f_1 = 579.62\ \mathrm{Hz}$)"
+[342800 nós / GCI] scripts/generate_via_a_figures.py:440: title_a = r"(a) Discretização Global 1U (Elementos Tet10, 342.800 Nós)"
+[normas erradas] scripts/generate_via_a_figures.py:447: r"ASME V&V 20: $GCI_{\mathrm{fina}} = 0{,}23\%$"
+[342800 nós / GCI] scripts/generate_via_a_figures.py:454: title_a = r"(a) Global 1U Discretization (Tet10 Elements, 342,800 Nodes)"
+[normas erradas] scripts/generate_via_a_figures.py:461: r"ASME V&V 20: $GCI_{\mathrm{fine}} = 0.23\%$"
+[TCC legado] scripts/generate_cae_workflow_figure.py:15: ("3. Metamodelo físico\nPG-ResNet", "DoE LHS (250 amostras)\nTreino/Val/Teste 70/15/15"),
+[theta negativo] scripts/generate_figures.py:133: lbl_th = r"$\bf{\theta}$ (Re-entrant angle, $\theta < 0^\circ$)"
+[theta negativo] scripts/generate_figures.py:140: lbl_th = r"$\bf{\theta}$ (Ângulo de reentrância, $\theta < 0^\circ$)"
+[selos indevidos] scripts/generate_figures.py:213: (0.36, 0.61, "DfAM Approved\n[Valid Geometry]"),
+[Design/Projeto #28] scripts/generate_figures.py:218: qual_top = ("OpenFeaKernel (Ground Truth)\nCode_Aster / CalculiX Tet10 (Gmsh)\nOpenRadioss P-POD Shock / SRS", "NASA Qualified\n(TOPSIS #28)")
+[ferramentas não executadas] scripts/generate_figures.py:218: qual_top = ("OpenFeaKernel (Ground Truth)\nCode_Aster / CalculiX Tet10 (Gmsh)\nOpenRadioss P-POD Shock / SRS", "NASA Qualified\n(TOPSIS #28)")
+[Design/Projeto #28] scripts/generate_figures.py:234: qual_top = ("OpenFeaKernel (Ground Truth)\nCode_Aster / CalculiX Tet10 (Gmsh)\nOpenRadioss Choque P-POD / SRS", "Qualificado NASA\n(TOPSIS #28)")
+[ferramentas não executadas] scripts/generate_figures.py:234: qual_top = ("OpenFeaKernel (Ground Truth)\nCode_Aster / CalculiX Tet10 (Gmsh)\nOpenRadioss Choque P-POD / SRS", "Qualificado NASA\n(TOPSIS #28)")
+[579.6 Hz / 2.82 Grms] tests/test_rebuttal_verification_engine.py:85: expected_f1 = 579.62 * np.sqrt(e_knockdown)
+[D legado] tests/test_properties.py:215: assert math.isclose(canon.steinberg_damage, 0.0458, rel_tol=1e-4)
+[579.6 Hz / 2.82 Grms] tests/test_properties.py:234: f_natural_hz=579.62,
+[579.6 Hz / 2.82 Grms] tests/test_properties.py:239: f_natural_hz=579.62,
+[ferramentas não executadas] tests/test_open_fea_and_dispersion.py:1: """Unit tests for Open FEA Solvers (Code_Aster / CalculiX) and Bloch-Floquet Dispersion.
+[ferramentas não executadas] tests/test_open_fea_and_dispersion.py:37: """Verifies generation of CalculiX .inp file."""
+[579.6 Hz / 2.82 Grms] tests/test_build123d_and_gevs.py:82: fatigue = compute_steinberg_fatigue_damage(f_natural_hz=579.62, t_seconds=120.0)
+[579.6 Hz / 2.82 Grms] tests/test_build123d_and_gevs.py:86: compliant, margin = verify_fundamental_frequency(f1_hz=579.62, min_required_hz=500.0)
+[auxético/blindagem] tests/test_build123d_and_gevs.py:161: def test_tpms_effective_properties_and_fgl() -> None:
+[auxético/blindagem] tests/test_build123d_and_gevs.py:162: """Verifies Gibson-Ashby effective properties and functionally graded lattice fields."""
+[auxético/blindagem] tests/test_build123d_and_gevs.py:177: # Check FGL field
+[auxético/blindagem] tests/test_build123d_and_gevs.py:181: fgl = generator.generate_functionally_graded_field(
+[auxético/blindagem] tests/test_build123d_and_gevs.py:191: assert fgl.shape == (5,)
+[auxético/blindagem] tests/test_build123d_and_gevs.py:192: assert np.all(np.isfinite(fgl))
+[selos indevidos] Entregas-finais/03-TCC-Graduacao-UESC/01-elementos-pre-textuais/resumoEn.tex:12: Access to low Earth orbit through CubeSat nanosatellites exposes the primary structure to severe launch and deployment loads, notably the 14.1\,G$_{\text{rms}}$
+[auxético/blindagem] Entregas-finais/03-TCC-Graduacao-UESC/01-elementos-pre-textuais/listaSiglas.tex:18: \item[FGL] \textit{Functionally Graded Lattice} (Treliça com Gradação Funcional)
+[selos indevidos] Entregas-finais/03-TCC-Graduacao-UESC/01-elementos-pre-textuais/resumoPt.tex:11: A democratização do acesso à órbita terrestre baixa por nanossatélites da classe CubeSat impõe ao chassi estrutural carregamentos severos durante o lançamento e
+[TCC legado] Entregas-finais/03-TCC-Graduacao-UESC/01-elementos-pre-textuais/resumoPt.tex:11: A democratização do acesso à órbita terrestre baixa por nanossatélites da classe CubeSat impõe ao chassi estrutural carregamentos severos durante o lançamento e
+[2D nu errado] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:69: Para a célula de referência ($\mathbf{x}_0$: $\theta^* = \SI{65.75}{\degree}$, $t^* = \SI{0.613}{\milli\metre}$, $l^* = \SI{10.42}{\milli\metre}$, $h^* = \SI{14
+[PSD errada] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:121: \num{2000.0}              & \num{0.0053} & Atenuação terminal (\SI{-6.0}{\decibel\per oitava}) \\
+[normas erradas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:129: \subsection{Resposta dinâmica estocástica e Margens de Segurança (NASA-STD-5020B)}
+[normas erradas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:145: A conformidade estrutural aeroespacial é avaliada pelas Margens de Segurança de escoamento ($MS_{\text{yield}}$) e de ruptura última ($MS_{\text{ult}}$), confor
+[números herdados] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:192: Para desobstruir e homogeneizar os canais internos da estrutura celular, prescreve-se pós-processamento por Usinagem por Fluxo Abrasivo (\textit{Abrasive Flow M
+[números herdados] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:195: Em estruturas reticuladas com paredes esbeltas ($t^* = \SI{0.613}{\milli\metre}$), a microestrutura solidificada por laser difere de corpos de prova massivos de
+[selos indevidos] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:198: O alívio térmico padronizado a $\SI{300}{\celsius} / \SI{2.0}{\hour}$ promove relaxação das tensões residuais induzidas pelo gradiente térmico laser e confere d
+[speedup] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap3-revisao_literatura.tex:220: A avaliação de autovalores modais e da resposta espectral à vibração aleatória por simulação tridimensional de elementos finitos (FEA) de alta fidelidade demand
+[normas erradas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap5-resultados_discussao.tex:29: A verificação de convergência de malha do chassi completo em elementos finitos (índice GCI de Roache, ASME V\&V 20) depende do modelo estrutural tridimensional 
+[auxético/blindagem] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap5-resultados_discussao.tex:101: O otimizador conduziu o projeto à fronteira da transição geométrica discutida na Seção~\ref{sec:res-homogeneizacao}: em $\mathbf{x}^*$, $h/l = \num{1.4961}$ fic
+[auxético/blindagem] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap5-resultados_discussao.tex:104: \label{sec:res-psd-blindagem}
+[viés com sinal invertido] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap5-resultados_discussao.tex:149: A Tabela~\ref{tab:res-comparativo} registra, para cada rodada de otimização, a frequência prevista pelo metamodelo no projeto escolhido e a frequência calculada
+[ferramentas não executadas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap2-objetivos.tex:32: \item \textbf{Orquestração de análises modais e espectrais PSD no Code\_Aster e CalculiX:} implementar a extração de frequências naturais fundamentais ($f_1$) v
+[normas erradas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap2-objetivos.tex:66: Fase 4 & Margem de segurança estrutural & $MS_{\text{yield}} \ge 0{,}0$ ($FS = \num{1.25}$) & NASA-STD-5020B \\
+[selos indevidos] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap6-conclusao.tex:17: \item \textbf{Hipótese 3 (metamodelagem confiável):} parcialmente confirmada. O conjunto de redes alcançou $R^2 = \num{0.934} \pm \num{0.034}$ em $f_1$ no teste
+[ferramentas não executadas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap4-metodologia.tex:23: \item \textbf{Solvers Estruturais Abertos (Code\_Aster e CalculiX):} cálculo de modos próprios de vibrar (algoritmo de Sorensen/Lanczos) e resposta espectral à 
+[selos indevidos] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap4-metodologia.tex:65: \caption{Continuação da Figura~\ref{fig:lpbf-am-strategy}: (b) estratégia de varredura laser (duplo contorno, hachura em faixas com rotação de $67^\circ$) e jan
+[auxético/blindagem] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap1-introducao.tex:36: \item \textbf{blindagem dinâmica e isolamento mecânico passivo:} a complacência do núcleo celular e o posicionamento das frequências naturais do chassi em relaç
+[TCC legado] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap1-introducao.tex:55: \item \textbf{Hipótese 3 ($H_3$ -- Eficiência de metamodelagem e confiabilidade à fadiga):} A integração de um modelo substituto neural guiado por física (\text
+[ferramentas não executadas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap1-introducao.tex:64: \item \textbf{estrutura metálica de voo qualificada (liga aeroespacial AlSi10Mg L-PBF):} todas as simulações elastodinâmicas de alta ordem (Code\_Aster e Calcul
+[ferramentas não executadas] Entregas-finais/03-TCC-Graduacao-UESC/02-elementos-textuais/cap1-introducao.tex:75: \item \textbf{Capítulo 4 (Metodologia):} descreve a esteira computacional aberta (OpenCASCADE, Gmsh Tet10, Code\_Aster, CalculiX), a arquitetura da rede neural 
+[normas erradas] Entregas-finais/03-TCC-Graduacao-UESC/03-elementos-pos-textuais/referencias.tex:12: AMERICAN SOCIETY OF MECHANICAL ENGINEERS. \textbf{Standard for verification and validation in computational fluid dynamics and heat transfer / structural mechan
+[normas erradas] Entregas-finais/03-TCC-Graduacao-UESC/03-elementos-pos-textuais/referencias.tex:111: NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. \textbf{Requirements for threaded fastening and structural analysis}. Washington, D.C.: NASA, 2022. (NASA-STD-502
+[viés com sinal invertido] Entregas-finais/04-Monografia-SpringerBriefs/chapters/05_pgml_optimization.tex:354: TOPSIS on the NSGA-II front of the ensemble selects $\mathbf{x}^* = (48.56^\circ, 0.616, 9.247, 13.834~\text{mm})$. At this point the ensemble predicts $f_1 = 7
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/05_pgml_optimization.tex:361: \item \textbf{Selected design:} $\mathbf{x}^* = (48.56^\circ, 0.616, 9.247, 13.834~\text{mm})$; the ensemble under-predicts its $f_1$ by 8.3\% (3--8\% over four
+[D legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:10: \abstract*{This chapter establishes the physical, metallurgical, and geometric Design for Additive Manufacturing (DfAM) framework governing the fabrication of a
+[números herdados] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:10: \abstract*{This chapter establishes the physical, metallurgical, and geometric Design for Additive Manufacturing (DfAM) framework governing the fabrication of a
+[Kt legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:10: \abstract*{This chapter establishes the physical, metallurgical, and geometric Design for Additive Manufacturing (DfAM) framework governing the fabrication of a
+[D legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:12: \abstract{This chapter establishes the physical, metallurgical, and geometric Design for Additive Manufacturing (DfAM) framework governing the fabrication of a 
+[números herdados] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:12: \abstract{This chapter establishes the physical, metallurgical, and geometric Design for Additive Manufacturing (DfAM) framework governing the fabrication of a 
+[Kt legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:12: \abstract{This chapter establishes the physical, metallurgical, and geometric Design for Additive Manufacturing (DfAM) framework governing the fabrication of a 
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:68: \caption{Laser Powder Bed Fusion (L-PBF) manufacturing methodology for the AlSi10Mg auxetic CubeSat chassis: (a) build chamber configuration showing $45.0^\circ
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:76: \caption{Continuation of Fig.~\ref{fig:lpbf_am_build_strategy}: (b) laser scan strategy (double contour, stripe hatching with $67^\circ$ interlayer rotation) an
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:88: To ensure defect-free consolidation of the thin auxetic ribs and solid rails, the qualified process parameters adopted in this study are synthesized in Table~\r
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:360: Table~\ref{tab:material_properties_comparison} presents the certified mechanical properties of AlSi10Mg across all processing states, compared directly against 
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:414: Because $\Delta K_{\text{applied}} \approx 0.07\,\text{MPa}\sqrt{\text{m}} < \Delta K_{\text{th}} = 2.50\,\text{MPa}\sqrt{\text{m}}$, the critical stress intens
+[números herdados] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:483: Because $MS_{\text{yield,notch}} = +0.102 > 0$, the peak dynamic stress at the worst-case geometric notch remains strictly within the linear elastic regime. Mic
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:499: Overhang Angle & $\theta \ge 35.0^\circ$ & $\theta_{\text{eff}} = 68.6^\circ$ & $\Delta \theta = +33.6^\circ$ & \textbf{APPROVED} (100\% Self-Supporting) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:500: Wall Thickness & $t \ge 0.50\,\text{mm}$ & $t^* = 0.613\,\text{mm}$ & $\Delta t = +22.6\%$ & \textbf{APPROVED} (Melt Pool Stable) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:501: Powder Clearance & $\text{gap} \ge 1.50\,\text{mm}$ & $\text{gap} = 7.33\,\text{mm}$ & $\Delta \text{gap} = +389\%$ & \textbf{APPROVED} (Uninhibited Drainage) \
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:502: Drainage Ports & $\phi \ge 2.0\,\text{mm}$ & $\phi_{\text{drain}} \ge 2.5\,\text{mm}$ & $\Delta \phi = +25.0\%$ & \textbf{APPROVED} (Complete Evacuation) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:503: Volumetric Energy & $E_v \in [50, 65]\,\frac{\text{J}}{\text{mm}^3}$ & $E_v = 63.49\,\frac{\text{J}}{\text{mm}^3}$ & Centered in window & \textbf{APPROVED} ($\r
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:504: Rail Surface Finish & $Ra \le 1.6\,\mu\text{m}$ & $Ra \approx 0.8\,\mu\text{m}$ & Hard Anodized & \textbf{APPROVED} (No Cold Welding) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:505: Lattice Surface & $Ra < 3.2\,\mu\text{m}$ & $Ra \approx 2.8\,\mu\text{m}$ & AFM / Chem. Polish & \textbf{APPROVED} (Knockdown Tolerant) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:506: Residual Stress & $\sigma_{\text{res}} \le 30\,\text{MPa}$ & $\sigma_{\text{res}} < 20\,\text{MPa}$ & $> 90\%$ Relieved & \textbf{APPROVED} ($300^\circ\text{C} 
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:507: Tensile Elongation & $\varepsilon_f \ge 8.0\%$ & $\varepsilon_f \approx 8.5\%$ & Ductile Regime & \textbf{APPROVED} ($K_{Ic} = 34\,\text{MPa}\sqrt{\text{m}}$) \
+[números herdados] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:508: Notch Stress Margin & $MS_{\text{yield}} > 0.0$ & $MS_{\text{yield}} = +0.102$ & Notch $K_t \approx 1.26$ & \textbf{APPROVED} (Purely Elastic) \\
+[Kt legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:508: Notch Stress Margin & $MS_{\text{yield}} > 0.0$ & $MS_{\text{yield}} = +0.102$ & Notch $K_t \approx 1.26$ & \textbf{APPROVED} (Purely Elastic) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:508: Notch Stress Margin & $MS_{\text{yield}} > 0.0$ & $MS_{\text{yield}} = +0.102$ & Notch $K_t \approx 1.26$ & \textbf{APPROVED} (Purely Elastic) \\
+[selos indevidos] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:509: Fatigue Life Factor & $D \le 0.25$ & $D = 2.3\times10^{-15}$ & $MS_{\text{fatigue}} \approx 10^{14}$ & \textbf{APPROVED} (NASA-HDBK-7005) \\
+[D legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:521: \item \textbf{Skin Effect and Roughness Tolerance:} Accounting for down-skin surface roughness ($Ra \approx 25\,\mu\text{m}$), an effective load-bearing thickne
+[números herdados] Entregas-finais/04-Monografia-SpringerBriefs/chapters/03_dfam_alsi10mg.tex:521: \item \textbf{Skin Effect and Roughness Tolerance:} Accounting for down-skin surface roughness ($Ra \approx 25\,\mu\text{m}$), an effective load-bearing thickne
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:28: \item \textbf{Independent Multi-Solver Modal Cross-Verification:} Independent verification of natural frequencies and mode shapes conducted with CalculiX (\text
+[normas erradas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:34: By decoupling the computational pipeline from proprietary licensing servers, every step of the geometry generation, meshing, matrix assembly, and spectral integ
+[0.116 kg / 62.5%] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:76: Physical property extraction via OCCT volumetric integration algorithms yields the canonical geometric parameters compiled in Table~\ref{tab:cad_mass_properties
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:80: The geometric model presented in Table~\ref{tab:cad_mass_properties} ($M_{\text{chassis}} = \SI{0.2830}{\kilo\gram}$, with nominal core rib thickness $t = \SI{1
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:94: Relative Density of Baseline Auxetic Core & $\rho^* / \rho_s$ & $0.235$ & -- \\
+[Kt legado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:124: To eliminate numerical singularities, an explicit fillet radius $R_{\text{notch}} = \SI{0.50}{\milli\meter}$ is modeled at every strut vertex, establishing an e
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:128: \item \textbf{Solid Rails:} Deployer guide rails experience predominantly membrane compression and are meshed with a coarser metric $h_{\text{rail}} \approx \SI
+[normas erradas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:143: To quantify spatial discretization error, the full-chassis model is to be verified by a three-level grid refinement study in accordance with ASME V\&V 20-2009 \
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:180: Within the P-POD dispenser canister, the CubeSat is subjected to static longitudinal pre-compression exerted by the deployment ejection spring ($F_{\text{preloa
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:192: where $\mathbf{G}$ contains spatial displacement gradients and $\mathbf{S}_0$ is the initial stress tensor. The pre-stressed undamped free vibration eigenvalue\
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:195: \label{eq:prestressed_eigen}
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:213: The same linear mesh is written in Code\_Aster format, converted to TETRA10 with \texttt{LINE\_QUAD}, assigned \texttt{ELAS} and \texttt{ELAS\_ORTH} materials, 
+[normas erradas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:268: \item Yield Factor of Safety: $FS_{\text{yield}} = 1.25$ (NASA-STD-5020B) \cite{nasa2022}.
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:300: Mission qualification for orbital payloads mandates rigorous verification across independent numerical algorithms to rule out solver-specific implementation art
+[SRS como verificado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:325: The simulation captures an impact deceleration pulse characterized by peak acceleration $a_{\text{peak}} = \SI{116.0}{\gravity}$ and half-sine duration $\tau = 
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/04_fea_spectral.tex:325: The simulation captures an impact deceleration pulse characterized by peak acceleration $a_{\text{peak}} = \SI{116.0}{\gravity}$ and half-sine duration $\tau = 
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:2: %% Chapter 2: Mechanics of Auxetic Metamaterials and Elastodynamic Shielding
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:7: \chapter{Mechanics of Auxetic Metamaterials and Elastodynamic Shielding}
+[2D nu errado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:153: \nu_{yx}^* = -\frac{\sin(65.75^\circ) \left[ 1.4251 + \sin(65.75^\circ) \right]}{\cos^2(65.75^\circ)} = -\frac{0.9118 \cdot (1.4251 + 0.9118)}{0.1687} = \mathbf
+[2D nu errado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:156: In the idealized unfilleted kinematic model where vertex stiffness is concentrated in a point hinge, the asymptotic expression yields $\nu_{yx}^* = -13.81$. Bot
+[2D nu errado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:185: The crossing cell behaves as an X-braced truss: its Poisson ratio is positive and its axial stiffness $E_z^H$ is fourteen times its transverse stiffness. The no
+[rho/E analíticos x0] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:232: \rho_{\text{rel}} = \frac{0.05883 \cdot (1.42514 + 2)}{2 \cos(65.75^\circ) \cdot (1.42514 + \sin(65.75^\circ))} = \frac{0.05883 \cdot 3.42514}{2 \cdot 0.41072 \
+[rho/E analíticos x0] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:236: \rho_{\text{rel}}^* = \mathbf{0.1252} \quad (\SI{12.52}{\percent}),
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:239: corresponding to a cellular volumetric porosity of $\Pi = 1 - \rho_{\text{rel}}^* = \SI{87.48}{\percent}$. The apparent bulk density of the auxetic core is:
+[rho/E analíticos x0] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:241: \rho^* = \rho_{\text{rel}}^* \cdot \rho_s = 0.1252 \times \SI{2670.0}{\kilo\gram\per\meter^3} = \SI{334.28}{\kilo\gram\per\meter^3}.
+[rho/E analíticos x0] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:281: Evaluating Eqs.~\eqref{eq:bending_modulus} and \eqref{eq:bending_yield} for the optimal auxetic core ($\rho_{\text{rel}}^* = 0.1252$, $E_s = \SI{68.0}{\giga\pas
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:281: Evaluating Eqs.~\eqref{eq:bending_modulus} and \eqref{eq:bending_yield} for the optimal auxetic core ($\rho_{\text{rel}}^* = 0.1252$, $E_s = \SI{68.0}{\giga\pas
+[rho/E analíticos x0] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:283: E^* &= 68.0 \times 1.0 \times (0.1252)^2 = 68.0 \times 0.01568 = \SI{1.066}{\giga\pascal}, \label{eq:modulus_val} \\
+[rho/E analíticos x0] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:284: \sigma_y^* &= 230.0 \times 0.3 \times (0.1252)^{1.5} = 69.0 \times 0.04428 = \SI{3.055}{\mega\pascal}. \label{eq:yield_val}
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:308: To correct for these physical effects in functionally graded and additively manufactured lattices, Beigrezaee et al. \cite{beigrezaee2026} proposed a modified s
+[ref legada] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:408: The longitudinal wave speed of AlSi10Mg, $c_L = \sqrt{E_s/\rho_s} \approx \SI{5.0}{\kilo\meter\per\second}$, gives wavelengths between 2.5~m and 250~m in the 20
+[2D nu errado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/02_auxetic_mechanics.tex:415: \item \textbf{Kinematic Derivation:} From first principles of beam flexure, we derived the closed-form in-plane Poisson's ratio for 2D re-entrant honeycombs ($\
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/06_flight_qualification.tex:43: The optimizer drove the cell to the edge of the geometric transition of Section~\ref{sec:multiscale_reconciliation}: $h/l$ is only 0.2\% below $2\sin\theta$, so
+[viés com sinal invertido] Entregas-finais/04-Monografia-SpringerBriefs/chapters/06_flight_qualification.tex:98: Table~\ref{tab:ch6_bias} records, for each optimization round, the surrogate prediction of $f_1$ at the selected design and the finite element value. The surrog
+[SRS como verificado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/01_launch_environment.tex:180: where $\omega_d = \omega_n \sqrt{1 - \zeta^2}$ is the damped angular frequency, and standard aerospace qualification adopts $Q = 10$ ($\zeta = 0.05$). As shown 
+[SRS como verificado] Entregas-finais/04-Monografia-SpringerBriefs/chapters/01_launch_environment.tex:182: MS_{\text{shock}} = \frac{80.0}{50.76} - 1.0 = +0.575.
+[PSD errada] Entregas-finais/04-Monografia-SpringerBriefs/chapters/01_launch_environment.tex:298: $2000.0$ & — & 0.0053 & Upper frequency cutoff \\
+[normas erradas] Entregas-finais/04-Monografia-SpringerBriefs/chapters/01_launch_environment.tex:343: For structural flight qualification under NASA-STD-5020B and European space standards \cite{nasa2021,ecss2019,nasastd5019a}, the structural Margin of Safety aga
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/chapters/01_launch_environment.tex:424: \item \textbf{Dynamic Attenuation Objective:} Passive shielding of sensitive payloads without active isolators, targeting $> \SI{60}{\percent}$ acceleration att
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/frontmatter/acknowledgement.tex:3: The author gratefully acknowledges the institutional and computational support provided by the State University of Santa Cruz (UESC) and its Department of Exact
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/frontmatter/preface.tex:7: This monograph presents a rigorous, end-to-end engineering pipeline for the structural optimization and flight qualification of a 1U CubeSat chassis fabricated 
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/frontmatter/preface.tex:9: Developed at the State University of Santa Cruz (UESC, Brazil), this work integrates parametric B-Rep geometric modeling, open-source high-order finite element 
+[speedup] Entregas-finais/04-Monografia-SpringerBriefs/frontmatter/preface.tex:9: Developed at the State University of Santa Cruz (UESC, Brazil), this work integrates parametric B-Rep geometric modeling, open-source high-order finite element 
+[ref legada] Entregas-finais/04-Monografia-SpringerBriefs/frontmatter/preface.tex:14: The research program summarized in this monograph is also being reported in three companion journal manuscripts, each with a distinct scope: (i) the mechanics o
+[auxético/blindagem] Entregas-finais/04-Monografia-SpringerBriefs/frontmatter/acronyms.tex:14: \item[\textbf{FGL}] Functionally Graded Lattice
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:15: The Code\_Aster command file (\texttt{cubesat\_spectral\_gevs.comm}) implements the sequential pre-stressed modal eigenvalue extraction (\texttt{CALC\_MODES}) f
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:19: \begin{lstlisting}[language=Python, caption={Code\_Aster command deck for pre-stressed modal extraction and NASA GEVS random vibration qualification.}, label={l
+[Design/Projeto #28] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:111: # 7. NASA GSFC-STD-7000A Random Vibration Power Spectral Density Definition
+[PSD errada] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:120: 20.0,   0.0130 * G2_TO_SI,    # Initial +3 dB/octave ramp
+[PSD errada] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:123: 2000.0, 0.0053 * G2_TO_SI,    # High-frequency -6 dB/octave attenuation
+[Design/Projeto #28] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:146: # 9. Post-Processing: Extract RMS Displacements and 3-Sigma von Mises Stresses
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:160: \section{CalculiX (\texttt{ccx}) Modal Extraction Deck}
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:163: The CalculiX input deck (\texttt{cubesat\_calculix\_modal.inp}) defines an independent cross-verification model executing the Lanczos modal extraction algorithm
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:165: \begin{lstlisting}[caption={CalculiX input deck for independent modal frequency extraction.}, label={lst:calculix_inp}]
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:167: CubeSat 1U Auxetic Chassis - Independent Modal Extraction (CalculiX ccx)
+[342800 nós / GCI] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:181: ** ... (342,800 nodes generated by Gmsh to CalculiX converter) ...
+[ferramentas não executadas] Entregas-finais/04-Monografia-SpringerBriefs/appendices/app_a_fea_decks.tex:181: ** ... (342,800 nodes generated by Gmsh to CalculiX converter) ...
+
+Total de ocorrências: 252

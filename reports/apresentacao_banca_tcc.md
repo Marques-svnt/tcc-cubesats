@@ -26,7 +26,7 @@
 - **Título do Slide:** Otimização de Volume e Geometria de Chassi CubeSat 1U via Metamateriais Auxéticos e Deep Learning Guiado por Física
 - **Tempo Estimado:** 00:30 (00:00 – 00:30)
 - **Conteúdo Visual:**
-  - Logotipos da UESC e do Departamento de Ciências Exatas e Tecnológicas;
+  - Logotipos da UESC e do Departamento de Engenharia e Computação (DEC);
   - Identificação do autor e da orientadora Prof.ª Dr.ª Nila Cecília de Faria Lopes Medeiros;
   - Renderização 3D do chassi CubeSat 1U com painéis auxéticos reentrantes em liga AlSi10Mg e arestas sólidas para P-POD.
 - **Roteiro de Fala:**

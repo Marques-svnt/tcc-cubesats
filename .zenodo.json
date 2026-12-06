@@ -1,0 +1,37 @@
+{
+  "title": "tcc-cubesats: structural optimization, finite-element qualification, and physics-guided surrogate modeling of a 1U CubeSat AlSi10Mg re-entrant cellular chassis",
+  "upload_type": "software",
+  "version": "v3.0",
+  "license": "MIT",
+  "description": "Open-source computational framework, finite-element homogenization and random-vibration qualification scripts (scikit-fem, Code_Aster, Gmsh), Bloch-Floquet dispersion solver, physics-guided residual neural network (PG-ResNet) ensemble, Bayesian and evolutionary optimization benchmarks, CAD geometries, and canonical truth.json data artifacts for a 1U AlSi10Mg CubeSat chassis with re-entrant cellular side panels. See README.md for reproduction steps.",
+  "keywords": [
+    "CubeSat 1U",
+    "re-entrant honeycomb",
+    "periodic homogenization",
+    "random vibration",
+    "spectral fatigue",
+    "physics-guided neural network",
+    "multi-objective optimization",
+    "laser powder bed fusion",
+    "AlSi10Mg",
+    "reproducibility"
+  ],
+  "creators": [
+    {
+      "name": "Marques de Andrade, Gabriel",
+      "affiliation": "State University of Santa Cruz (UESC)",
+      "orcid": "0009-0008-8868-5100"
+    },
+    {
+      "name": "Medeiros, Nila C. F. L.",
+      "affiliation": "State University of Santa Cruz (UESC)"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Marques-svnt/tcc-cubesats",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

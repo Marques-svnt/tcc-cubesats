@@ -116,3 +116,7 @@ monografia/
 reports/apresentacao_banca_tcc.pdf
 reports/apresentacao_banca_tcc.pptx
 reports/apresentacao_banca_tcc.tex
+
+# --- Ablation Checkpoints & Local Backups (kept out of Git history) ---
+models/f3_c16/
+backups/
