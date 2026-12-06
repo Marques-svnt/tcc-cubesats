@@ -103,3 +103,61 @@ Inserir e referenciar as figuras na Tese Exaustiva (`Entregas-finais/01-Tese-Exa
 ### Critérios de Compilação
 - [ ] `main.pdf` dos três artigos Elsevier compila com sucesso.
 - [ ] `Main.pdf` da Tese Exaustiva (112 páginas) e do TCC UESC compila com sucesso.
+
+
+## 2026-12-06T12:54:40Z
+
+Organize the `tcc-cubesats` repository workspace to match the clean publication-ready layout used in the sibling `IC` repository (archiving local clutter to `../_arquivo_TCC/`), restore full `make check` synchronization (28/28 passing), add Zenodo/citation metadata (`CITATION.cff` and `.zenodo.json`), and publish clean atomic Conventional Commits to `origin/main` on GitHub without creating tag `v3.0` yet.
+
+Working directory: /home/marques/Área de trabalho/2026.2/TCC
+Integrity mode: benchmark
+Requested team: Full multi-agent team (splitting workspace cleanup, metadata/verification, and Git release)
+
+Strict operational guardrails (non-negotiable):
+- Never permanently delete any file (`rm`); archive local clutter strictly by moving it to `/home/marques/Área de trabalho/2026.2/_arquivo_TCC/`.
+- Never modify any manuscript prose or scientific numbers; only fix the single sync drift on `tab_uncertainty_quantification.tex` so `make check` passes.
+- Never force-push, never rewrite existing git commits, and never create or push tag `v3.0`.
+
+Reference material:
+- Sibling repository layout and metadata templates: `/home/marques/Área de trabalho/2026.2/IC/` (`CITATION.cff`, `.zenodo.json`, `.gitignore`) and `/home/marques/Área de trabalho/2026.2/_arquivo_IC/`
+
+## Requirements
+
+### R1. Local Workspace Cleanup via Non-Destructive Archiving
+Move all local-only clutter (~239 MB) out of the repository into a sibling archive directory `/home/marques/Área de trabalho/2026.2/_arquivo_TCC/` without deleting any files:
+- `backups_antigos/`: move `backups/`, `monografia/.backup_pre_sync_2026-10-18.tgz`, and old `*.tar.gz` archives inside `Entregas-finais/02-Artigos-Cientificos/`.
+- `pdfs_legados/`: move `monografia_tcc_final.pdf` and `monografia_tcc_v8.pdf` from the repository root.
+- `notas_revisao/`: move the six root session/audit notes (`CONFERENCIA_CITACOES_AST.md`, `CONFERENCIA_CITACOES_AST_resultado.md`, `CONFERENCIA_PENDENTE.md`, `PENDENCIAS_FECHAMENTO.md`, `RELATORIO_NOITE.md`, `RELATORIO_RODADA2.md`).
+- Keep `Entregas-finais/` and `monografia/` in place locally (they remain gitignored so local `make check` stays functional).
+
+### R2. Synchronization Fix, `.gitignore` Hygiene, and Zenodo Metadata
+- Resolve the single sync drift causing `make check` to fail (`monografia/04-figuras/tab_uncertainty_quantification.tex` vs. `Entregas-finais/03-TCC-Graduacao-UESC/04-figuras/tab_uncertainty_quantification.tex`) without modifying any manuscript prose or scientific numbers.
+- Update `.gitignore` to ignore `models/f3_c16/` (ablation checkpoints kept locally for Zenodo zip, excluded from Git history) and `backups/`. Keep the lightweight production ensemble `models/surrogate_ensemble/` and `models/physics_guided_surrogate.pt` tracked.
+- Create `CITATION.cff` and `.zenodo.json` at the repository root following the structure of `../IC/CITATION.cff` and `../IC/.zenodo.json`, adapted for `Marques-svnt/tcc-cubesats` (authors: Gabriel Marques de Andrade with ORCID `0009-0008-8868-5100`, and Nila C. F. L. Medeiros, State University of Santa Cruz (UESC); license matching `LICENSE`; placeholders for tag `v3.0` and Zenodo DOI; zero mention of funding or institutional grants/AEB).
+
+### R3. Atomic Conventional Commits and Safe GitHub Push
+- Group all pending repository changes on `fix/monografia-revisao` into clean, thematic Conventional Commits (`feat(core,analysis,cad)`, `feat(scripts)`, `data(processed,fea)`, `chore(models)`, `docs(repo)`).
+- Consolidate `fix/monografia-revisao` into `main` via fast-forward merge (`git merge --ff-only`) and push `main` to `origin` (`Marques-svnt/tcc-cubesats`).
+- Do **not** rewrite existing commits, do **not** force-push, and do **not** create or push tag `v3.0`.
+
+## Verification Resources
+
+- Existing verification command: `make check` (runs `export_fuv_macros`, `export_artigo_I_artifacts`, `export_eaai_artifacts`, `export_springer_brief_artifacts`, and 28 pytest sync/artifact tests).
+- Git and file-system checks (`git status --porcelain`, `git log`, `git ls-remote origin main`, `git tag -l`, YAML/JSON parsers for `CITATION.cff` and `.zenodo.json`).
+
+## Acceptance Criteria
+
+### Workspace Organization & Safety
+- [ ] `/home/marques/Área de trabalho/2026.2/_arquivo_TCC/` exists with `backups_antigos/`, `pdfs_legados/`, and `notas_revisao/` containing all moved items; zero files were permanently deleted.
+- [ ] Repository root contains none of the archived backups, legacy PDFs, or root audit `.md` notes, while `Entregas-finais/` and `monografia/` remain intact locally.
+
+### Build, Sync & Metadata Verification
+- [ ] `make check` exits with status `0` and all 28 tests pass (`28 passed`).
+- [ ] `CITATION.cff` parses as valid YAML and `.zenodo.json` parses as valid JSON; both list Gabriel Marques de Andrade (`0009-0008-8868-5100`) and Nila C. F. L. Medeiros, reference `https://github.com/Marques-svnt/tcc-cubesats`, and contain zero mentions of funding or AEB.
+- [ ] `models/f3_c16/` is ignored by `.gitignore` and not tracked in Git (`git ls-files models/f3_c16` returns empty).
+
+### Git History & Remote Integrity
+- [ ] `git status --porcelain` is completely empty (clean working tree, zero untracked or modified files).
+- [ ] All new commits follow Conventional Commits with logical domain separation (core/tests, scripts/Makefile, processed/FEA data, production models, docs/metadata).
+- [ ] `git rev-parse main` equals `git rev-parse origin/main` and `git rev-parse fix/monografia-revisao` via fast-forward without force-push.
+- [ ] `git tag -l v3.0` returns empty (tag `v3.0` not created).
