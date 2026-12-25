@@ -9,6 +9,7 @@ Tests cover:
 """
 
 from unittest.mock import MagicMock, patch
+
 import pytest
 
 from mcp_servers.cubesat_mcp import (
@@ -18,11 +19,6 @@ from mcp_servers.cubesat_mcp import (
     rebuild_cad_model,
     run_dynamic_fea_qualification,
 )
-from src.analysis.auxetic_analytics import (
-    calculate_gibson_ashby_properties as calc_ga_props,
-    calculate_steinberg_random_fatigue as calc_steinberg_fatigue,
-)
-
 
 # ============================================================================
 # Gibson-Ashby Analytics Tests
@@ -168,8 +164,10 @@ def test_steinberg_zero_stress_and_edge_cases() -> None:
 
 def test_rebuild_cad_model_simulated_fallback() -> None:
     """Verifies that rebuild_cad_model safely falls back when SolidWorks is absent."""
-    with patch("mcp_servers.cubesat_mcp._sw_connector.is_available", return_value=False), \
-         patch("mcp_servers.cubesat_mcp._sw_connector.connect", return_value=False):
+    with (
+        patch("mcp_servers.cubesat_mcp._sw_connector.is_available", return_value=False),
+        patch("mcp_servers.cubesat_mcp._sw_connector.connect", return_value=False),
+    ):
         res = rebuild_cad_model(
             cell_angle_deg=-20.0,
             strut_thickness_mm=1.2,
@@ -186,9 +184,13 @@ def test_rebuild_cad_model_simulated_fallback() -> None:
 def test_rebuild_cad_model_with_live_sw_mock() -> None:
     """Verifies that rebuild_cad_model interacts with live SolidWorks when connected."""
     mock_app = MagicMock()
-    with patch("mcp_servers.cubesat_mcp._sw_connector.is_available", return_value=True), \
-         patch("mcp_servers.cubesat_mcp._sw_connector.app", mock_app), \
-         patch("mcp_servers.cubesat_mcp._sw_connector.export_to_step", return_value=True) as mock_export:
+    with (
+        patch("mcp_servers.cubesat_mcp._sw_connector.is_available", return_value=True),
+        patch("mcp_servers.cubesat_mcp._sw_connector.app", mock_app),
+        patch(
+            "mcp_servers.cubesat_mcp._sw_connector.export_to_step", return_value=True
+        ) as mock_export,
+    ):
         res = rebuild_cad_model(
             cell_angle_deg=-15.0,
             strut_thickness_mm=1.0,
@@ -238,8 +240,16 @@ def test_run_dynamic_fea_qualification_non_compliant_mock() -> None:
         "transmissibility_ratio": 0.85,
     }
 
-    with patch("mcp_servers.cubesat_mcp._ansys_connector.run_modal_analysis_script", return_value=mock_modal), \
-         patch("mcp_servers.cubesat_mcp._ansys_connector.run_random_vibration_psd", return_value=mock_psd):
+    with (
+        patch(
+            "mcp_servers.cubesat_mcp._ansys_connector.run_modal_analysis_script",
+            return_value=mock_modal,
+        ),
+        patch(
+            "mcp_servers.cubesat_mcp._ansys_connector.run_random_vibration_psd",
+            return_value=mock_psd,
+        ),
+    ):
         res = run_dynamic_fea_qualification(
             apdl_script_path="scripts/suboptimal.mac",
         )

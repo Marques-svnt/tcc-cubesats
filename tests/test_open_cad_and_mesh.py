@@ -5,7 +5,6 @@ and quadratic Tet10 mesh convergence criteria (>= 3 elements across thickness).
 """
 
 from pathlib import Path
-import pytest
 
 from src.cad.cadquery_engine import OpenCadEngine
 from src.mesh.gmsh_engine import GmshMeshGenerator

@@ -7,12 +7,11 @@ Supports batch HPC submission via as_run or containerized Salome-Meca, with
 seamless fallback to OpenElastodynamicsKernel for local execution and CI/CD.
 """
 
-from dataclasses import dataclass
 import logging
 import os
-from pathlib import Path
 import subprocess
-from typing import Any, Dict, List, Optional
+from pathlib import Path
+from typing import Any
 
 from src.analysis.open_fea_kernel import OpenElastodynamicsKernel, OpenFEAResult
 
@@ -22,7 +21,7 @@ logger = logging.getLogger(__name__)
 class CodeAsterRunner:
     """Automates Code_Aster command (.comm) synthesis and modal/PSD execution."""
 
-    def __init__(self, output_dir: Optional[str | Path] = None) -> None:
+    def __init__(self, output_dir: str | Path | None = None) -> None:
         """Initializes CodeAsterRunner.
 
         Args:
@@ -108,7 +107,7 @@ BLOCAGE = AFFE_CHAR_MECA(
 """
 
         comm_content += f"""
-# 5. Pre-stressed Modal Eigenvalue Extraction (Lanczos Algorithm)
+# 5. Modal Eigenvalue Extraction (SORENSEN Algorithm)
 NUMOD = CALC_MODES(
     MATR_RIGI=ASSEMBLAGE(MODELE=MO, CHAM_MATER=CHMAT, CHARGE=BLOCAGE, OPTION='RIGI_MECA'),
     MATR_MASS=ASSEMBLAGE(MODELE=MO, CHAM_MATER=CHMAT, CHARGE=BLOCAGE, OPTION='MASS_MECA'),
@@ -117,7 +116,7 @@ NUMOD = CALC_MODES(
     SOLVEUR_MODAL=_F(METHODE='SORENSEN'),
 )
 
-# 6. NASA GSFC-STD-7000A Random Vibration Spectral PSD (14.1 Grms)
+# 6. NASA GSFC-STD-7000B Random Vibration Spectral PSD (14.1 Grms)
 # Damping: Modal critical damping ratio zeta = {damping_zeta:.3f} (Q = {1.0 / (2.0 * damping_zeta):.0f})
 AMORT = DEFI_LIST_REEL(VALE=({damping_zeta:.3f},) * {num_modes})
 
@@ -202,7 +201,7 @@ FIN()
 RUN_ASTER = os.path.expanduser("~/.local/bin/run_aster")
 
 
-def orth_constants(c: Any) -> Dict[str, float]:
+def orth_constants(c: Any) -> dict[str, float]:
     """ELAS_ORTH constants (L, T, N = global X, Y, Z) of an orthotropic 6x6 stiffness in MPa.
 
     Also returns Lempriere's determinant ``1 - nu_LT nu_TL - nu_TN nu_NT - nu_NL nu_LN - 2 nu_TL nu_NT nu_LN``,
@@ -212,27 +211,41 @@ def orth_constants(c: Any) -> Dict[str, float]:
 
     s = np.linalg.inv(np.asarray(c, dtype=float))
     o = {
-        "E_L": 1 / s[0, 0], "E_T": 1 / s[1, 1], "E_N": 1 / s[2, 2],
-        "NU_LT": -s[0, 1] / s[0, 0], "NU_LN": -s[0, 2] / s[0, 0], "NU_TN": -s[1, 2] / s[1, 1],
-        "G_LT": 1 / s[5, 5], "G_LN": 1 / s[4, 4], "G_TN": 1 / s[3, 3],
+        "E_L": 1 / s[0, 0],
+        "E_T": 1 / s[1, 1],
+        "E_N": 1 / s[2, 2],
+        "NU_LT": -s[0, 1] / s[0, 0],
+        "NU_LN": -s[0, 2] / s[0, 0],
+        "NU_TN": -s[1, 2] / s[1, 1],
+        "G_LT": 1 / s[5, 5],
+        "G_LN": 1 / s[4, 4],
+        "G_TN": 1 / s[3, 3],
     }
     nu_tl, nu_nl, nu_nt = -s[0, 1] / s[1, 1], -s[0, 2] / s[2, 2], -s[1, 2] / s[2, 2]
-    o["lempriere_delta"] = float(1 - o["NU_LT"] * nu_tl - o["NU_TN"] * nu_nt - nu_nl * o["NU_LN"] - 2 * nu_tl * nu_nt * o["NU_LN"])
+    o["lempriere_delta"] = float(
+        1
+        - o["NU_LT"] * nu_tl
+        - o["NU_TN"] * nu_nt
+        - nu_nl * o["NU_LN"]
+        - 2 * nu_tl * nu_nt * o["NU_LN"]
+    )
     return o
 
 
-def orth_stiffness(o: Dict[str, float]) -> Any:
+def orth_stiffness(o: dict[str, float]) -> Any:
     """6x6 stiffness (Voigt xx, yy, zz, yz, xz, xy) that Code_Aster builds from the ELAS_ORTH constants."""
     import numpy as np
 
-    s = np.diag([1 / o["E_L"], 1 / o["E_T"], 1 / o["E_N"], 1 / o["G_TN"], 1 / o["G_LN"], 1 / o["G_LT"]])
+    s = np.diag(
+        [1 / o["E_L"], 1 / o["E_T"], 1 / o["E_N"], 1 / o["G_TN"], 1 / o["G_LN"], 1 / o["G_LT"]]
+    )
     s[0, 1] = s[1, 0] = -o["NU_LT"] / o["E_L"]
     s[0, 2] = s[2, 0] = -o["NU_LN"] / o["E_L"]
     s[1, 2] = s[2, 1] = -o["NU_TN"] / o["E_T"]
     return np.linalg.inv(s)
 
 
-def write_chassis_aster_mesh(cfg: Any, path: Path) -> Dict[str, Any]:
+def write_chassis_aster_mesh(cfg: Any, path: Path) -> dict[str, Any]:
     """Writes the chassis mesh in Code_Aster native format with element and face groups.
 
     Args:
@@ -263,10 +276,13 @@ def write_chassis_aster_mesh(cfg: Any, path: Path) -> Dict[str, Any]:
     lines += ["FINSF", "TETRA4"]
     lines += [f"M{e + 1} " + " ".join(f"N{n + 1}" for n in t[:, e]) for e in range(t.shape[1])]
     lines.append("FINSF")
-    faces = {"BASE": face_group(cm.base_nodes), "GUIDE_X": face_group(cm.guide_x_nodes),
-             "GUIDE_Y": face_group(cm.guide_y_nodes)}
+    faces = {
+        "BASE": face_group(cm.base_nodes),
+        "GUIDE_X": face_group(cm.guide_x_nodes),
+        "GUIDE_Y": face_group(cm.guide_y_nodes),
+    }
     lines.append("TRIA3")
-    face_ids: Dict[str, List[str]] = {}
+    face_ids: dict[str, list[str]] = {}
     k = 0
     for name, fac in faces.items():
         face_ids[name] = []
@@ -275,9 +291,15 @@ def write_chassis_aster_mesh(cfg: Any, path: Path) -> Dict[str, Any]:
             face_ids[name].append(f"F{k}")
             lines.append(f"F{k} " + " ".join(f"N{n + 1}" for n in col))
     lines.append("FINSF")
-    for name, ids in [(n.upper(), [f"M{e + 1}" for e in idx]) for n, idx in cm.regions.items() if len(idx)] + list(face_ids.items()):
+    for name, ids in [
+        (n.upper(), [f"M{e + 1}" for e in idx]) for n, idx in cm.regions.items() if len(idx)
+    ] + list(face_ids.items()):
         # .mail lines are limited to 80 characters: 6 ids per line
-        lines += ["GROUP_MA", name] + [" ".join(ids[i:i + 6]) for i in range(0, len(ids), 6)] + ["FINSF"]
+        lines += (
+            ["GROUP_MA", name]
+            + [" ".join(ids[i : i + 6]) for i in range(0, len(ids), 6)]
+            + ["FINSF"]
+        )
     lines.append("FIN")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return {"mesh": cm, "materials": mat}
@@ -295,12 +317,20 @@ def write_chassis_aster_comm(cfg: Any, mat: Any, path: Path, n_modes: int) -> No
     if cfg.support != "guided_rails":
         raise NotImplementedError("The Code_Aster deck models the guided-rail P-POD supports only.")
     e, nu = cfg.solid_young_modulus_mpa, cfg.solid_poisson_ratio
-    ox, oy = ({k: v for k, v in orth_constants(c).items() if k != "lempriere_delta"} for c in (mat.c_panel_x, mat.c_panel_y))
+    ox, oy = (
+        {k: v for k, v in orth_constants(c).items() if k != "lempriere_delta"}
+        for c in (mat.c_panel_x, mat.c_panel_y)
+    )
 
-    def orth(o: Dict[str, float], rho: float) -> str:
-        return "ELAS_ORTH=_F(" + ", ".join(f"{k}={v:.10g}" for k, v in o.items()) + f", RHO={rho:.10g})"
+    def orth(o: dict[str, float], rho: float) -> str:
+        return (
+            "ELAS_ORTH=_F("
+            + ", ".join(f"{k}={v:.10g}" for k, v in o.items())
+            + f", RHO={rho:.10g})"
+        )
 
-    path.write_text(f"""DEBUT(LANG='EN')
+    path.write_text(
+        f"""DEBUT(LANG='EN')
 mesh0 = LIRE_MAILLAGE(FORMAT='ASTER', UNITE=20)
 mesh = CREA_MAILLAGE(MAILLAGE=mesh0, LINE_QUAD=_F(TOUT='OUI'))
 model = AFFE_MODELE(MAILLAGE=mesh, AFFE=_F(GROUP_MA=('RAIL', 'FRAME', 'PANEL_X', 'PANEL_Y'), PHENOMENE='MECANIQUE', MODELISATION='3D'))
@@ -320,10 +350,14 @@ modes = CALC_MODES(MATR_RIGI=K, MATR_MASS=M, OPTION='PLUS_PETITE', CALC_FREQ=_F(
 tab = RECU_TABLE(CO=modes, NOM_PARA=('NUME_MODE', 'FREQ'))
 IMPR_TABLE(TABLE=tab, UNITE=30, FORMAT='TABLEAU')
 FIN()
-""", encoding="utf-8")
+""",
+        encoding="utf-8",
+    )
 
 
-def run_chassis_modal_aster(cfg: Any, n_modes: int = 10, workdir: Optional[str | Path] = None) -> List[float]:
+def run_chassis_modal_aster(
+    cfg: Any, n_modes: int = 10, workdir: str | Path | None = None
+) -> list[float]:
     """Runs the chassis modal analysis in Code_Aster and returns the natural frequencies (Hz).
 
     Raises:
@@ -342,10 +376,15 @@ def run_chassis_modal_aster(cfg: Any, n_modes: int = 10, workdir: Optional[str |
         "F comm chassis.comm D 1\nF mail chassis.mail D 20\nF mess chassis.mess R 6\nF libr freq.txt R 30\n",
         encoding="utf-8",
     )
-    proc = subprocess.run([RUN_ASTER, "chassis.export"], cwd=wd, capture_output=True, text=True, check=False)
+    proc = subprocess.run(
+        [RUN_ASTER, "chassis.export"], cwd=wd, capture_output=True, text=True, check=False
+    )
     if "DIAGNOSTIC JOB : OK" not in proc.stdout or not (wd / "freq.txt").exists():
         raise RuntimeError(f"Code_Aster failed (see {wd / 'chassis.mess'}): {proc.stdout[-2000:]}")
-    freqs = [float(line.split()[2]) for line in (wd / "freq.txt").read_text().splitlines()
-             if len(line.split()) == 3 and line.split()[0].isdigit()]
+    freqs = [
+        float(line.split()[2])
+        for line in (wd / "freq.txt").read_text().splitlines()
+        if len(line.split()) == 3 and line.split()[0].isdigit()
+    ]
     logger.info("Code_Aster chassis modes: %s Hz", [round(f, 2) for f in freqs])
     return freqs

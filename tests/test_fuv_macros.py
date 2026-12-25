@@ -18,7 +18,9 @@ def test_macros_are_rounded_truth_values() -> None:
     assert m["fuvXzNuTwoD"] == f"{T['reference_cell_x0']['nu_2d_beam_theory']:.2f}"
     assert m["fuvMinMargin"] == f"{T['F1_C15_margins']['min_margin_design_case']:.2f}"
     assert all(re.fullmatch(r"fuv[A-Za-z]+", k) for k in m)
-    assert all(re.fullmatch(r"[+-]?\d+(\.\d+)?(e[+-]?\d+)?", v) for v in m.values()), "values must be plain numbers"
+    assert all(re.fullmatch(r"[+-]?\d+(\.\d+)?(e[+-]?\d+)?", v) for v in m.values()), (
+        "values must be plain numbers"
+    )
 
 
 def test_tex_file_is_in_sync_with_truth() -> None:
@@ -35,11 +37,31 @@ def test_v3_macros_reuse_the_book_numbers() -> None:
     from scripts.export_springer_brief_artifacts import macro_values as book_values
 
     m, b = macro_values(T), book_values(T)
-    for k in ("DoeShiftOpen", "ATrange", "BFront", "BRankFront", "ResHiFone", "FatKa", "FatSe", "BuckGd", "BuckCl",
-              "BndFbefore", "BndFafter", "ProdConfVal", "ProdConfCross", "SupClOneDispX", "ClearCold", "MsWallClTwo"):
+    for k in (
+        "DoeShiftOpen",
+        "ATrange",
+        "BFront",
+        "BRankFront",
+        "ResHiFone",
+        "FatKa",
+        "FatSe",
+        "BuckGd",
+        "BuckCl",
+        "BndFbefore",
+        "BndFafter",
+        "ProdConfVal",
+        "ProdConfCross",
+        "SupClOneDispX",
+        "ClearCold",
+        "MsWallClTwo",
+    ):
         assert m["fuv" + k] == b["sb" + k], k
     bs = T["F1_baselines"]["summary"]
-    red = 100 * (1 - bs["x_star"]["guided_rails"]["m_structural_kg"] / bs["solid_panel_1p6mm"]["guided_rails"]["m_structural_kg"])
+    red = 100 * (
+        1
+        - bs["x_star"]["guided_rails"]["m_structural_kg"]
+        / bs["solid_panel_1p6mm"]["guided_rails"]["m_structural_kg"]
+    )
     assert m["fuvBlMassRedPct"] == f"{red:.1f}"
 
 
@@ -48,7 +70,11 @@ def test_monografia_is_in_sync_with_the_tcc_deliverable() -> None:
     src, dst = Path("Entregas-finais/03-TCC-Graduacao-UESC"), Path("monografia")
     if not src.exists() or not dst.exists():
         pytest.skip("Entregas-finais/ or monografia/ is not present in this checkout")
-    files = [p.relative_to(src) for p in src.rglob("*") if p.is_file() and (p.suffix in {".tex", ".cls"} or p.name == "Main.pdf")]
+    files = [
+        p.relative_to(src)
+        for p in src.rglob("*")
+        if p.is_file() and (p.suffix in {".tex", ".cls"} or p.name == "Main.pdf")
+    ]
     assert any(f.name == "fuv-v21.tex" for f in files)
     for f in files:
         assert (dst / f).read_bytes() == (src / f).read_bytes(), f

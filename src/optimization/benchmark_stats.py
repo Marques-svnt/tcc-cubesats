@@ -21,7 +21,9 @@ def normalized_hv(f: np.ndarray, ideal: np.ndarray, ref: np.ndarray) -> float:
     return float(HV(ref_point=np.ones(z.shape[1]))(z)) if len(z) else 0.0
 
 
-def anytime_hv(f: np.ndarray, cv: np.ndarray, budgets: Sequence[int], ideal: np.ndarray, ref: np.ndarray) -> np.ndarray:
+def anytime_hv(
+    f: np.ndarray, cv: np.ndarray, budgets: Sequence[int], ideal: np.ndarray, ref: np.ndarray
+) -> np.ndarray:
     """Normalized HV of the feasible archive of the first b evaluations (in evaluation order), per budget b."""
     feas = np.asarray(cv) <= 0.0
     return np.array([normalized_hv(np.asarray(f)[:b][feas[:b]], ideal, ref) for b in budgets])
@@ -49,5 +51,9 @@ def geometric_violation(x: np.ndarray) -> np.ndarray:
     r = np.radians(theta)
     gap = h - (ln * np.sin(r) + t)
     powder = 2.0 * ln * np.cos(r) - 2.0 * t
-    return (np.where(gap <= 0.0, 1.0 - gap / h, 0.0) + np.maximum(45.0 - theta, 0.0) / 45.0
-            + np.maximum(0.50 - t, 0.0) / 0.50 + np.maximum(1.50 - powder, 0.0) / 1.50)
+    return (
+        np.where(gap <= 0.0, 1.0 - gap / h, 0.0)
+        + np.maximum(45.0 - theta, 0.0) / 45.0
+        + np.maximum(0.50 - t, 0.0) / 0.50
+        + np.maximum(1.50 - powder, 0.0) / 1.50
+    )

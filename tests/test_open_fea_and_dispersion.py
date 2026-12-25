@@ -5,8 +5,8 @@ stress under NASA GEVS, and phononic bandgap detection across Brillouin zone.
 """
 
 from pathlib import Path
+
 import numpy as np
-import pytest
 
 from src.analysis.bloch_floquet import BlochFloquetAnalyzer
 from src.analysis.calculix_runner import CalculixRunner
@@ -88,14 +88,18 @@ def test_bloch_floquet_dispersion_and_bandgaps() -> None:
 
     analyzer = BlochFloquetAnalyzer()
     geom = {"theta_deg": 65.75, "thickness_t": 0.613, "length_l": 6.0, "height_h": 9.0}
-    disp_res = analyzer.compute_dispersion_relation(**geom, num_k_samples=30, num_modes=6, mesh_subdivisions=8)
+    disp_res = analyzer.compute_dispersion_relation(
+        **geom, num_k_samples=30, num_modes=6, mesh_subdivisions=8
+    )
 
     bands = np.asarray(disp_res.dispersion_bands_hz)
     assert bands.shape == (6, len(disp_res.wave_vectors_k)) and bands.shape[1] > 20
     assert np.all(bands >= 0.0)
     assert np.all(np.diff(bands, axis=0) >= -1e-6)
     assert np.all(bands[:3, 0] < 1e-3 * bands.max())  # three acoustic branches start at Gamma
-    assert disp_res.has_target_bandgap == any(g.is_in_target_launch_spectrum for g in disp_res.bandgaps)
+    assert disp_res.has_target_bandgap == any(
+        g.is_in_target_launch_spectrum for g in disp_res.bandgaps
+    )
     assert all(g.f_upper_hz > g.f_lower_hz for g in disp_res.bandgaps)
 
     rve = analyzer.build_reentrant_rve(**geom, mesh_subdivisions=8)

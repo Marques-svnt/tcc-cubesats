@@ -10,7 +10,8 @@ import csv
 import logging
 import math
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 
 from src.core.geometry import (
@@ -30,11 +31,11 @@ logger = logging.getLogger(__name__)
 def generate_latin_hypercube_samples(
     num_samples: int = 250,
     random_seed: int = 42,
-    bounds: Optional[Dict[str, Tuple[float, float]]] = None,
+    bounds: dict[str, tuple[float, float]] | None = None,
     solid_modulus_gpa: float = 68.0,
     solid_yield_mpa: float = 230.0,
     allowable_stress_mpa: float = 184.0,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """Generates Latin Hypercube samples across the auxetic design space with physics evaluation.
 
     Args:
@@ -67,9 +68,9 @@ def generate_latin_hypercube_samples(
         offset = rng.uniform(0.0, 1.0, size=num_samples)
         intervals[:, j] = (perm + offset) / num_samples
 
-    samples: List[Dict[str, Any]] = []
+    samples: list[dict[str, Any]] = []
     for i in range(num_samples):
-        sample_dict: Dict[str, Any] = {}
+        sample_dict: dict[str, Any] = {}
         for j, name in enumerate(var_names):
             v_min, v_max = bounds[name]
             sample_dict[name] = float(v_min + intervals[i, j] * (v_max - v_min))
@@ -160,7 +161,7 @@ def generate_latin_hypercube_samples(
 
 
 def export_doe_dataset(
-    samples: List[Dict[str, Any]],
+    samples: list[dict[str, Any]],
     output_filepath: str | Path,
 ) -> Path:
     """Exports generated DoE samples to CSV format.
@@ -193,7 +194,7 @@ def export_doe_dataset(
     return target_path
 
 
-def compute_doe_statistics(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
+def compute_doe_statistics(samples: list[dict[str, Any]]) -> dict[str, Any]:
     """Computes summary descriptive statistics for the DoE dataset.
 
     Args:
@@ -214,7 +215,7 @@ def compute_doe_statistics(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
     stresses = [s["peak_3sigma_stress_mpa"] for s in samples]
     damages = [s["fatigue_damage_steinberg"] for s in samples]
 
-    stats: Dict[str, Any] = {
+    stats: dict[str, Any] = {
         "num_total_samples": num_total,
         "dfam_valid_count": dfam_valid_count,
         "dfam_valid_percentage": (dfam_valid_count / num_total) * 100.0,
@@ -234,8 +235,8 @@ def compute_doe_statistics(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def generate_sobol_doe_samples(
     num_base_samples: int = 32,
-    bounds: Optional[Dict[str, Tuple[float, float]]] = None,
-) -> List[Dict[str, float]]:
+    bounds: dict[str, tuple[float, float]] | None = None,
+) -> list[dict[str, float]]:
     """Generates Saltelli/Sobol quasi-Monte Carlo sequence samples via `SALib.sample.sobol`.
 
     Args:
@@ -264,9 +265,10 @@ def generate_sobol_doe_samples(
     return [{names[j]: float(row[j]) for j in range(len(names))} for row in mat]
 
 
-
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    )
     logger.info("Running Latin Hypercube Sampling DoE generation for Sprint 1...")
     generated_samples = generate_latin_hypercube_samples(num_samples=250, random_seed=42)
     output_csv = Path(__file__).resolve().parent.parent.parent / "data" / "doe_samples_input.csv"

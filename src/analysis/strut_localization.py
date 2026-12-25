@@ -21,14 +21,18 @@ def max_local_msq(cov: np.ndarray, forms: np.ndarray, chunk: int = 512) -> tuple
     flat_m = forms.reshape(len(forms), 36)
     best = (-np.inf, -1, -1)
     for i0 in range(0, len(cov), chunk):
-        msq = cov[i0:i0 + chunk].transpose(0, 2, 1).reshape(-1, 36) @ flat_m.T  # tr(M R) = sum M_ab R_ba
+        msq = (
+            cov[i0 : i0 + chunk].transpose(0, 2, 1).reshape(-1, 36) @ flat_m.T
+        )  # tr(M R) = sum M_ab R_ba
         e, v = np.unravel_index(int(np.argmax(msq)), msq.shape)
         if msq[e, v] > best[0]:
             best = (float(msq[e, v]), int(i0 + e), int(v))
     return best
 
 
-def family_axial_forms(a_loc: np.ndarray, c_solid: np.ndarray, family: np.ndarray, theta_deg: float) -> np.ndarray:
+def family_axial_forms(
+    a_loc: np.ndarray, c_solid: np.ndarray, family: np.ndarray, theta_deg: float
+) -> np.ndarray:
     """Mean axial wall stress per unit macro strain, ``w_k`` (3, 6), of each wall family (F7-T02, M5).
 
     ``w_k . E`` is the average over the solid voxels of family k (0 vertical, 1 upper and 2 lower inclined wall,
@@ -40,6 +44,15 @@ def family_axial_forms(a_loc: np.ndarray, c_solid: np.ndarray, family: np.ndarra
     c, s = math.cos(math.radians(theta_deg)), math.sin(math.radians(theta_deg))
     dirs = np.array([[0.0, 0.0, 1.0], [c, 0.0, -s], [c, 0.0, s]])
     proj = np.stack([d**2 for d in dirs.T], axis=1)  # (3, 3): n_x^2, n_y^2, n_z^2 per family
-    proj = np.column_stack([proj, 2 * dirs[:, 1] * dirs[:, 2], 2 * dirs[:, 0] * dirs[:, 2], 2 * dirs[:, 0] * dirs[:, 1]])
-    s_loc = np.einsum("ab,vbc->vac", c_solid, a_loc)  # (nv, 6, 6) local stress per unit macro strain
+    proj = np.column_stack(
+        [
+            proj,
+            2 * dirs[:, 1] * dirs[:, 2],
+            2 * dirs[:, 0] * dirs[:, 2],
+            2 * dirs[:, 0] * dirs[:, 1],
+        ]
+    )
+    s_loc = np.einsum(
+        "ab,vbc->vac", c_solid, a_loc
+    )  # (nv, 6, 6) local stress per unit macro strain
     return np.stack([proj[k] @ s_loc[family == k].mean(axis=0) for k in range(3)])

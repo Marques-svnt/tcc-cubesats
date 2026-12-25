@@ -71,7 +71,7 @@ def calculate_steinberg_fatigue_damage(
       - 3-sigma stress (4.33% of time): sigma_3 = peak_3sigma
 
     Palmgren-Miner cumulative damage D:
-      D = (n_1 / N_1) + (n_2 / N_2) + (n_3 / N_3) <= 0.25 (for factor of safety = 2.0 on life)
+      D = (n_1 / N_1) + (n_2 / N_2) + (n_3 / N_3) <= 0.25 (for factor of safety = 4.0 on life)
 
     Args:
         f_natural_hz: Resonant fundamental frequency in Hz.
@@ -167,7 +167,7 @@ def calculate_ultimate_margin_of_safety(
     ultimate_strength_mpa: float = 460.0,
     safety_factor_ultimate: float = 1.40,
 ) -> float:
-    """Calculates structural Margin of Safety against tensile ultimate failure (NASA-STD-5020B).
+    """Calculates structural Margin of Safety against tensile ultimate failure (NASA-STD-5001B / GSFC-STD-7000B).
 
     MS_ult = (sigma_ult / (FS_ult * sigma_3sigma)) - 1.0
 
@@ -196,4 +196,3 @@ def calculate_ultimate_margin_of_safety(
         applied_stress_mpa,
     )
     return margin_ult
-

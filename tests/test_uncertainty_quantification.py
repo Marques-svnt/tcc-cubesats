@@ -53,7 +53,9 @@ def test_propagate_canonical_flight_candidate(quantifier: UncertaintyQuantifier)
     assert res.prob_f1_compliant == 1.0
 
     # 3. Peak stress & Ultimate Margin of Safety
-    assert 0.0 < res.peak_stress_mpa.mean < 184.0  # below the yield allowable (real-FEA surrogate gives ~1.7 MPa)
+    assert (
+        0.0 < res.peak_stress_mpa.mean < 184.0
+    )  # below the yield allowable (real-FEA surrogate gives ~1.7 MPa)
     assert res.margin_of_safety_ultimate.mean > 0.15  # positive ultimate margin
     assert res.margin_of_safety_ultimate.p025 > 0.0  # 97.5% lower bound > 0
     assert res.prob_ms_ultimate_positive == 1.0
@@ -63,7 +65,9 @@ def test_propagate_canonical_flight_candidate(quantifier: UncertaintyQuantifier)
     assert res.prob_fatigue_qualified == 1.0
 
     # 5. Response positivity (the real-FEA chassis does not attenuate: G_rms ~ 15.4 g)
-    assert res.transmissibility.mean > 0.0  # real-FEA surrogate: T ~ 1.09 (no attenuation by the stiff chassis)
+    assert (
+        res.transmissibility.mean > 0.0
+    )  # real-FEA surrogate: T ~ 1.09 (no attenuation by the stiff chassis)
     assert res.payload_grms.mean > 0.0
 
 
@@ -121,6 +125,7 @@ def test_uncertainty_result_serialization(quantifier: UncertaintyQuantifier) -> 
 def test_run_full_uncertainty_pipeline_artifacts() -> None:
     """Verifies that run_full_uncertainty_pipeline executes and creates valid files."""
     from pathlib import Path
+
     from scripts.run_uncertainty_analysis import run_full_uncertainty_pipeline
 
     result = run_full_uncertainty_pipeline()
@@ -141,4 +146,3 @@ def test_run_full_uncertainty_pipeline_artifacts() -> None:
     tex_content = tex_path.read_text(encoding="utf-8")
     assert "\\begin{table}" in tex_content
     assert "\\label{tab:incerteza_monte_carlo_voo}" in tex_content
-

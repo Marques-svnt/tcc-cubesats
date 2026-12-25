@@ -6,11 +6,12 @@ Generates authentic OpenRadioss input decks (0000.rad / 0001.rad) and computes t
 Shock Response Spectrum (SRS) with Q = 10 (zeta = 5%) per NASA GSFC-STD-7000A.
 """
 
-from dataclasses import dataclass, field
 import logging
 import math
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -24,13 +25,13 @@ class ShockSpectrumResult:
     impact_velocity_m_s: float
     peak_shock_acceleration_g: float
     shock_duration_ms: float
-    srs_frequencies_hz: List[float]
-    srs_peak_accelerations_g: List[float]
+    srs_frequencies_hz: list[float]
+    srs_peak_accelerations_g: list[float]
     payload_max_srs_g: float
     srs_limit_threshold_g: float
     is_shock_qualified: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converts result object to dictionary."""
         return {
             "ejection_velocity_m_s": self.ejection_velocity_m_s,
@@ -56,7 +57,7 @@ class OpenRadiossShockRunner:
     CUBESAT_NOMINAL_MASS_KG: float = 1.330
     DEFAULT_SRS_LIMIT_G: float = 80.0  # Maximum allowable payload SRS shock limit
 
-    def __init__(self, output_dir: Optional[str | Path] = None) -> None:
+    def __init__(self, output_dir: str | Path | None = None) -> None:
         """Initializes OpenRadiossShockRunner.
 
         Args:
@@ -71,7 +72,7 @@ class OpenRadiossShockRunner:
         output_prefix: str = "CUBESAT_EJECTION",
         stroke_length_m: float = 0.100,
         spring_k_n_m: float = 556.0,
-    ) -> Tuple[Path, Path]:
+    ) -> tuple[Path, Path]:
         """Generates authentic Starter (0000.rad) and Engine (0001.rad) OpenRadioss files.
 
         Args:
@@ -179,7 +180,9 @@ Pusher_Plate_Impact_Acc
 
         # Work-energy theorem for separation velocity
         # W = P0 * stroke - 0.5 * k * stroke^2
-        work_spring = (spring_preload_n * stroke_length_m) - (0.5 * spring_k_n_m * (stroke_length_m**2))
+        work_spring = (spring_preload_n * stroke_length_m) - (
+            0.5 * spring_k_n_m * (stroke_length_m**2)
+        )
         ejection_vel = math.sqrt(max(0.01, (2.0 * work_spring) / m_total))
 
         # Pusher plate collision with cushioned mechanical stop

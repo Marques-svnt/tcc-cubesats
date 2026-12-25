@@ -33,7 +33,9 @@ EXT = {".tex", ".bib", ".py", ".md", ".json", ".yaml", ".yml", ".csv", ".txt"}
 def main(roots):
     hits = 0
     for root in roots:
-        for p in pathlib.Path(root).rglob("*"):
+        root_path = pathlib.Path(root)
+        candidates = [root_path] if root_path.is_file() else list(root_path.rglob("*"))
+        for p in candidates:
             if p.suffix.lower() not in EXT or not p.is_file():
                 continue
             try:

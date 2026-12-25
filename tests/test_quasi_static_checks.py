@@ -25,7 +25,9 @@ def test_property_strut_buckling_margin_independent_of_panel_depth(depth: float)
     """Invariant: P_cr / P_strut = pi^2 t^2 / (12 K^2 l^2 eps sin^2 theta) does not depend on depth b."""
     ref = evaluate_quasi_static_launch(QuasiStaticLaunchCase())
     res = evaluate_quasi_static_launch(QuasiStaticLaunchCase(panel_depth_mm=depth))
-    assert math.isclose(res.strut_buckling_safety_factor, ref.strut_buckling_safety_factor, rel_tol=1e-12)
+    assert math.isclose(
+        res.strut_buckling_safety_factor, ref.strut_buckling_safety_factor, rel_tol=1e-12
+    )
 
 
 def test_fixed_end_strut_has_four_times_pinned_buckling_load() -> None:

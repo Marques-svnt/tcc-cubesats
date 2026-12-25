@@ -7,7 +7,6 @@ Manufacturing (DfAM) constraints for CubeSat hybrid panels.
 
 import logging
 import math
-from typing import Dict, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +23,7 @@ def calculate_relative_density(
     for 2D/3D re-entrant auxetic cellular cores.
 
     Args:
-        theta_deg: Re-entrant angle in degrees (55 <= theta <= 80).
+        theta_deg: Re-entrant angle in degrees (45 <= theta <= 89).
         thickness_t: Strut wall thickness in mm (t > 0).
         length_l: Length of the inclined re-entrant strut in mm (l > 0).
         height_h: Height of the vertical strut in mm (h > 0).
@@ -57,6 +56,14 @@ def calculate_relative_density(
     # (Gibson & Ashby 1997 / Masters & Evans 1996)
     # Effective vertical unit cell height is 2*(h - l*sin(theta))
     reentrant_factor = ratio_h_l - sin_theta
+    if ratio_h_l <= 2.0 * sin_theta:
+        logger.warning(
+            "Re-entrant cell crossing detected: h/l=%.3f <= 2*sin(theta)=%.3f. "
+            "Analytical relative density double-counts overlapping inclined struts; "
+            "use voxel RVE relative density for accurate mass/homogenization.",
+            ratio_h_l,
+            2.0 * sin_theta,
+        )
     if reentrant_factor <= 1e-4:
         logger.warning(
             "Re-entrant cell geometry self-intersection: h/l=%.3f <= sin(theta)=%.3f. "
@@ -122,7 +129,7 @@ def validate_dfam_constraints(
     min_thickness_mm: float = 0.50,
     min_overhang_angle_deg: float = 45.0,
     min_powder_clearance_mm: float = 1.50,
-) -> Tuple[bool, Dict[str, str]]:
+) -> tuple[bool, dict[str, str]]:
     """Validates Design for Additive Manufacturing (DfAM) constraints for L-PBF printing.
 
     Checks self-supporting overhangs, minimum wall thickness, powder evacuation
@@ -141,7 +148,7 @@ def validate_dfam_constraints(
         Tuple (is_valid, validation_messages_dict).
     """
     is_valid = True
-    messages: Dict[str, str] = {}
+    messages: dict[str, str] = {}
 
     if thickness_t < min_thickness_mm:
         is_valid = False
@@ -175,7 +182,7 @@ def validate_dfam_constraints(
     return is_valid, messages
 
 
-def member_overhang_angles(theta_deg: float, build_tilt_deg: float) -> Dict[str, Dict[str, float]]:
+def member_overhang_angles(theta_deg: float, build_tilt_deg: float) -> dict[str, dict[str, float]]:
     """Overhang angles (from the build plate) of the panel members for a chassis tilted about its y axis.
 
     The build direction in chassis axes is ``b = (sin(phi), 0, cos(phi))`` (phi = tilt; z = launch axis),
@@ -194,25 +201,42 @@ def member_overhang_angles(theta_deg: float, build_tilt_deg: float) -> Dict[str,
 
     phi, th = math.radians(build_tilt_deg), math.radians(theta_deg)
     b = np.array([math.sin(phi), 0.0, math.cos(phi)])
-    out: Dict[str, Dict[str, float]] = {}
-    for panel, s_axis, p in (("panel_y", 0, np.array([0.0, 1.0, 0.0])), ("panel_x", 1, np.array([1.0, 0.0, 0.0]))):
-        def unit(sign: float) -> "np.ndarray":
+    out: dict[str, dict[str, float]] = {}
+    for panel, s_axis, p in (
+        ("panel_y", 0, np.array([0.0, 1.0, 0.0])),
+        ("panel_x", 1, np.array([1.0, 0.0, 0.0])),
+    ):
+
+        def unit(sign: float, axis: int = s_axis) -> "np.ndarray":
             d = np.zeros(3)
-            d[s_axis], d[2] = sign * math.cos(th), math.sin(th)
+            d[axis], d[2] = sign * math.cos(th), math.sin(th)
             return d
 
-        members = {"inclined_plus": unit(1.0), "inclined_minus": unit(-1.0), "vertical": np.array([0.0, 0.0, 1.0])}
+        members = {
+            "inclined_plus": unit(1.0),
+            "inclined_minus": unit(-1.0),
+            "vertical": np.array([0.0, 0.0, 1.0]),
+        }
         axis = {k: math.degrees(math.asin(min(1.0, abs(float(d @ b))))) for k, d in members.items()}
-        surf = {k: min(math.degrees(math.acos(min(1.0, abs(float(n @ b))))) for n in (np.cross(d, p), p))
-                for k, d in members.items()}
-        out[panel] = {**{f"{k}_axis_deg": v for k, v in axis.items()}, **{f"{k}_surface_deg": v for k, v in surf.items()},
-                      "inclined_axis_min_deg": min(axis["inclined_plus"], axis["inclined_minus"]),
-                      "inclined_surface_min_deg": min(surf["inclined_plus"], surf["inclined_minus"]),
-                      "vertical_axis_deg": axis["vertical"]}
+        surf = {
+            k: min(
+                math.degrees(math.acos(min(1.0, abs(float(n @ b))))) for n in (np.cross(d, p), p)
+            )
+            for k, d in members.items()
+        }
+        out[panel] = {
+            **{f"{k}_axis_deg": v for k, v in axis.items()},
+            **{f"{k}_surface_deg": v for k, v in surf.items()},
+            "inclined_axis_min_deg": min(axis["inclined_plus"], axis["inclined_minus"]),
+            "inclined_surface_min_deg": min(surf["inclined_plus"], surf["inclined_minus"]),
+            "vertical_axis_deg": axis["vertical"],
+        }
     return out
 
 
-def crossing_clearance_mm(theta_deg: float, thickness_t: float, length_l: float, height_h: float) -> float:
+def crossing_clearance_mm(
+    theta_deg: float, thickness_t: float, length_l: float, height_h: float
+) -> float:
     """Clearance at the waist of the tiled bow-tie: ``h - 2 l sin(theta) - t`` (mm).
 
     The two vertical walls that meet at ``s = l cos(theta)`` leave a mid-line gap ``h - 2 l sin(theta)``;
@@ -233,7 +257,11 @@ def inclined_strut_free_length(theta_deg: float, length_l: float, height_h: floa
 
     th = math.radians(theta_deg)
     lc, ls = length_l * math.cos(th), length_l * math.sin(th)
-    motif = [((0.0, 0.0), (0.0, height_h)), ((0.0, height_h), (lc, height_h - ls)), ((0.0, 0.0), (lc, ls))]
+    motif = [
+        ((0.0, 0.0), (0.0, height_h)),
+        ((0.0, height_h), (lc, height_h - ls)),
+        ((0.0, 0.0), (lc, ls)),
+    ]
     a1, a2 = np.array([lc, height_h - ls]), np.array([lc, ls - height_h])
     p0, d0 = np.array([0.0, 0.0]), np.array([lc, ls])
     params = [0.0, 1.0]
@@ -252,7 +280,7 @@ def inclined_strut_free_length(theta_deg: float, length_l: float, height_h: floa
     return float(length_l * np.max(np.diff(np.sort(params))))
 
 
-def maxwell_cell_count(theta_deg: float, length_l: float, height_h: float) -> Tuple[int, int]:
+def maxwell_cell_count(theta_deg: float, length_l: float, height_h: float) -> tuple[int, int]:
     """Bars and pin joints per primitive cell of the tiled bow-tie centerline frame (2D Maxwell counting).
 
     Same lattice as :func:`src.analysis.bloch_floquet.reentrant_wall_indicator`. Non-crossing cell
@@ -271,4 +299,6 @@ def maxwell_cell_count(theta_deg: float, length_l: float, height_h: float) -> Tu
         return 3, 2
     if 4.0 / 3.0 * ls < height_h < 2.0 * ls * (1.0 - 1e-9):
         return 8, 4
-    raise ValueError(f"h = {height_h} mm is at the crossing boundary or in the secondary-crossing range (l sin = {ls:.3f} mm)")
+    raise ValueError(
+        f"h = {height_h} mm is at the crossing boundary or in the secondary-crossing range (l sin = {ls:.3f} mm)"
+    )

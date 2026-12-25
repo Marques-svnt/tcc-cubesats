@@ -503,8 +503,8 @@ def v3_tables(t: dict) -> dict[str, str]:
     out["tab_margins.tex"] = _wrap(
         f"Yield margins of safety $MS = \\sigma_y/(FS\\,\\sigma_{{3\\sigma}}) - 1$ of $\\mathbf{{x}}^*$ for the three supports and "
         f"two mass cases, with the analysis-only factor of GSFC-STD-7000B ($FS_y = {fy:.2f}$, $FS_u = {fu:.2f}$; no structural "
-        "test): macro stress of rails, frames and panels, cell-wall bound and RVE-localized wall stress. "
-        "Margins above 100 are written as $> 100$." + ELASTIC_NOTE, "tab:margins",
+        "test): macro stress of rails, frames and panels, cell-wall bound and RVE-localized wall stress."
+        + ELASTIC_NOTE, "tab:margins",
         _tab("llrrrrrr", "Support & Mass & $\\sigma_\\mathrm{macro}$ & $MS$ & $\\sigma_\\mathrm{wall,bound}$ & $MS$ & "
                          "$\\sigma_\\mathrm{wall,RVE}$ & $MS$", rows))
 

@@ -64,7 +64,12 @@ class AuxeticCellParameters(BaseModel):
 
 
 class CanonicalFlightParameters(BaseModel):
-    """Pydantic v2 contract encapsulating the canonical flight qualification metrics (Design #28)."""
+    """DEPRECATED (pre-FUV v3.0 legacy Design #28 contract kept for backward compatibility only).
+
+    Do NOT use these defaults for FUV v3.0 reporting or qualification. The authoritative
+    FUV v3.0 values for ``x_star`` live in ``truth.json``. Kept because
+    ``tests/test_properties.py`` verifies the legacy schema contract.
+    """
 
     design_id: str = Field(default="Design_028")
     structural_mass_kg: float = Field(default=0.116, gt=0.05, le=0.35)

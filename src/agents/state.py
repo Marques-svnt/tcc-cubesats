@@ -4,7 +4,7 @@ Governs data contracts between CadDfamAgent, NeuralSurrogateAgent,
 GevsQualifierAgent, and GroundTruthFeaAgent.
 """
 
-from typing import Any, Dict, List, Optional, TypedDict
+from typing import Any, TypedDict
 
 
 class CubeSatState(TypedDict, total=False):
@@ -31,9 +31,9 @@ class CubeSatState(TypedDict, total=False):
     theta_deg: float
     h_vertical: float
     dfam_valid: bool
-    dfam_diagnostics: Dict[str, Any]
-    surrogate_predictions: Dict[str, float]
-    gevs_qualification: Dict[str, Any]
-    fea_ground_truth: Optional[Dict[str, Any]]
-    audit_trail: List[Dict[str, Any]]
+    dfam_diagnostics: dict[str, Any]
+    surrogate_predictions: dict[str, float]
+    gevs_qualification: dict[str, Any]
+    fea_ground_truth: dict[str, Any] | None
+    audit_trail: list[dict[str, Any]]
     status: str

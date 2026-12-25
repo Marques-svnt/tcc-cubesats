@@ -5,7 +5,7 @@ with strict conditional routing, audit logging, and closed-loop feedback.
 """
 
 import logging
-from typing import Any, Dict, Literal
+from typing import Literal
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
@@ -34,9 +34,7 @@ def route_after_dfam(state: CubeSatState) -> Literal["neural_surrogate", "__end_
         logger.info("Routing candidate %s to NeuralSurrogateAgent.", state.get("candidate_id"))
         return "neural_surrogate"
 
-    logger.warning(
-        "Candidate %s rejected at DfAM gate. Routing to END.", state.get("candidate_id")
-    )
+    logger.warning("Candidate %s rejected at DfAM gate. Routing to END.", state.get("candidate_id"))
     return END
 
 
@@ -51,7 +49,10 @@ def route_after_gevs(state: CubeSatState) -> Literal["ground_truth_fea", "__end_
     """
     gevs_info = state.get("gevs_qualification", {})
     if gevs_info.get("nasa_gevs_compliant", False):
-        logger.info("Routing candidate %s to GroundTruthFeaAgent for CAE confirmation.", state.get("candidate_id"))
+        logger.info(
+            "Routing candidate %s to GroundTruthFeaAgent for CAE confirmation.",
+            state.get("candidate_id"),
+        )
         return "ground_truth_fea"
 
     logger.warning(

@@ -7,12 +7,12 @@ The model incorporates physical regularization via a custom Physics-Guided Loss
 penalizing departures from Gibson-Ashby scaling and enforcing physical monotonicity.
 """
 
-from dataclasses import dataclass
 import json
 import logging
-import math
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Optional
+
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -23,10 +23,13 @@ try:
     import torch.nn as nn
     import torch.optim as optim
     from torch.utils.data import DataLoader, TensorDataset
+
     TORCH_AVAILABLE = True
 except ImportError:
     TORCH_AVAILABLE = False
-    logger.warning("PyTorch not yet found in environment; surrogate will operate in pure NumPy mode.")
+    logger.warning(
+        "PyTorch not yet found in environment; surrogate will operate in pure NumPy mode."
+    )
 
 
 class ResidualBlock(nn.Module if TORCH_AVAILABLE else object):  # type: ignore
@@ -84,19 +87,21 @@ class MLPSurrogate(nn.Module if TORCH_AVAILABLE else object):  # type: ignore
         self.hidden_dim = hidden_dim
 
         if TORCH_AVAILABLE:
-            layers: List[nn.Module] = [
+            layers: list[nn.Module] = [
                 nn.Linear(input_dim, hidden_dim),
                 nn.LayerNorm(hidden_dim),
                 nn.SiLU(),
                 nn.Dropout(dropout_rate),
             ]
             for _ in range(num_layers - 1):
-                layers.extend([
-                    nn.Linear(hidden_dim, hidden_dim),
-                    nn.LayerNorm(hidden_dim),
-                    nn.SiLU(),
-                    nn.Dropout(dropout_rate),
-                ])
+                layers.extend(
+                    [
+                        nn.Linear(hidden_dim, hidden_dim),
+                        nn.LayerNorm(hidden_dim),
+                        nn.SiLU(),
+                        nn.Dropout(dropout_rate),
+                    ]
+                )
             layers.append(nn.Linear(hidden_dim, output_dim))
             self.network = nn.Sequential(*layers)
 
@@ -184,8 +189,8 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         lambda_phys: float = 0.15,
         lambda_mono: float = 0.10,
         solid_modulus_gpa: float = 68.0,
-        rho_mean: Optional[float] = None,
-        rho_std: Optional[float] = None,
+        rho_mean: float | None = None,
+        rho_std: float | None = None,
         ga_weight: float = 0.05,
     ) -> None:
         """Initializes the physics-guided loss function.
@@ -231,7 +236,7 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         y_true: "torch.Tensor",
         x_inputs: "torch.Tensor",
         target_scaler: Optional["SurrogateDatasetScaler"] = None,
-    ) -> Tuple["torch.Tensor", Dict[str, float]]:
+    ) -> tuple["torch.Tensor", dict[str, float]]:
         """Computes total physics-guided loss: L_MSE + lambda_phys * L_GA + lambda_mono * L_mono.
 
         Args:
@@ -250,9 +255,13 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
 
         if target_scaler is not None:
             # Without explicit statistics, rho_rel (column 4) is unscaled with the training-set scaler
-            rho_mean = self.rho_mean if self.rho_mean is not None else float(target_scaler.x_mean[4])
+            rho_mean = (
+                self.rho_mean if self.rho_mean is not None else float(target_scaler.x_mean[4])
+            )
             rho_std = self.rho_std if self.rho_std is not None else float(target_scaler.x_std[4])
-            rho_rel_physical = torch.clamp(x_inputs[:, 4:5] * rho_std + rho_mean, min=0.05, max=0.95)
+            rho_rel_physical = torch.clamp(
+                x_inputs[:, 4:5] * rho_std + rho_mean, min=0.05, max=0.95
+            )
 
             if hasattr(target_scaler, "y_mean") and hasattr(target_scaler, "y_std"):
                 mean_f1 = float(target_scaler.y_mean[0])
@@ -285,7 +294,11 @@ class PhysicsGuidedLoss(nn.Module if TORCH_AVAILABLE else object):  # type: igno
             significant_step = diff_rho > 0.02
             if significant_step.any():
                 severe_drop = torch.relu(-(diff_f1[significant_step] + 0.10))
-                loss_mono = torch.mean(severe_drop**2) if severe_drop.numel() > 0 else torch.tensor(0.0, device=y_pred.device)
+                loss_mono = (
+                    torch.mean(severe_drop**2)
+                    if severe_drop.numel() > 0
+                    else torch.tensor(0.0, device=y_pred.device)
+                )
             else:
                 loss_mono = torch.tensor(0.0, device=y_pred.device)
         else:
@@ -311,8 +324,8 @@ class SurrogateDatasetScaler:
     x_std: np.ndarray
     y_mean: np.ndarray
     y_std: np.ndarray
-    input_names: List[str]
-    target_names: List[str]
+    input_names: list[str]
+    target_names: list[str]
 
     def transform_x(self, x: np.ndarray) -> np.ndarray:
         """Transforms raw inputs to normalized Z-scores."""
@@ -350,7 +363,7 @@ class SurrogateDatasetScaler:
     @classmethod
     def load_json(cls, filepath: str | Path) -> "SurrogateDatasetScaler":
         """Loads scaler parameters from a JSON file."""
-        with open(filepath, "r", encoding="utf-8") as f:
+        with open(filepath, encoding="utf-8") as f:
             data = json.load(f)
         return cls(
             x_mean=np.array(data["x_mean"], dtype=np.float32),
@@ -369,7 +382,9 @@ class SurrogateEnsemble(nn.Module if TORCH_AVAILABLE else object):  # type: igno
     units, so callers that scale inputs/outputs use :meth:`identity_scaler`.
     """
 
-    def __init__(self, members: List[Tuple["CubeSatSurrogateResNet", "SurrogateDatasetScaler"]]) -> None:
+    def __init__(
+        self, members: list[tuple["CubeSatSurrogateResNet", "SurrogateDatasetScaler"]]
+    ) -> None:
         """Initializes the ensemble from (model, scaler) pairs."""
         super().__init__()
         self.models = nn.ModuleList([m for m, _ in members])
@@ -387,17 +402,20 @@ class SurrogateEnsemble(nn.Module if TORCH_AVAILABLE else object):  # type: igno
         """Pass-through scaler (zero mean, unit std) matching the ensemble's raw-unit interface."""
         ref = self.scalers[0]
         return SurrogateDatasetScaler(
-            x_mean=np.zeros_like(ref.x_mean), x_std=np.ones_like(ref.x_std),
-            y_mean=np.zeros_like(ref.y_mean), y_std=np.ones_like(ref.y_std),
-            input_names=ref.input_names, target_names=ref.target_names,
+            x_mean=np.zeros_like(ref.x_mean),
+            x_std=np.ones_like(ref.x_std),
+            y_mean=np.zeros_like(ref.y_mean),
+            y_std=np.ones_like(ref.y_std),
+            input_names=ref.input_names,
+            target_names=ref.target_names,
         )
 
 
 def fit_scaler_from_data(
     x_raw: np.ndarray,
     y_raw: np.ndarray,
-    input_names: Optional[List[str]] = None,
-    target_names: Optional[List[str]] = None,
+    input_names: list[str] | None = None,
+    target_names: list[str] | None = None,
 ) -> SurrogateDatasetScaler:
     """Computes mean and standard deviation to initialize a dataset scaler.
 
@@ -410,12 +428,23 @@ def fit_scaler_from_data(
     Returns:
         Fitted SurrogateDatasetScaler instance.
     """
-    input_names = input_names or ["theta_deg", "thickness_t", "length_l", "height_h", "relative_density"]
+    input_names = input_names or [
+        "theta_deg",
+        "thickness_t",
+        "length_l",
+        "height_h",
+        "relative_density",
+    ]
     if target_names is None:
         if y_raw.shape[1] == 3:
             target_names = ["first_natural_freq_hz", "peak_3sigma_stress_mpa", "payload_grms"]
         else:
-            target_names = ["first_natural_freq_hz", "peak_3sigma_stress_mpa", "payload_grms", "transmissibility_ratio"]
+            target_names = [
+                "first_natural_freq_hz",
+                "peak_3sigma_stress_mpa",
+                "payload_grms",
+                "transmissibility_ratio",
+            ]
 
     x_mean = np.mean(x_raw, axis=0, dtype=np.float32)
     x_std = np.std(x_raw, axis=0, dtype=np.float32)
@@ -435,8 +464,8 @@ def fit_scaler_from_data(
 def compute_regression_metrics(
     y_true: np.ndarray,
     y_pred: np.ndarray,
-    target_names: Optional[List[str]] = None,
-) -> Dict[str, float]:
+    target_names: list[str] | None = None,
+) -> dict[str, float]:
     """Computes R^2 (coefficient of determination), NRMSE (%), and MAE per target and globally.
 
     Args:
@@ -464,7 +493,7 @@ def compute_regression_metrics(
         else:
             target_names = [f"dim_{i}" for i in range(y_true.shape[1])]
 
-    metrics: Dict[str, float] = {
+    metrics: dict[str, float] = {
         "r2_mean": float(np.mean(r2_per_dim)),
         "nrmse_mean_percent": float(np.mean(nrmse_per_dim)),
         "mae_mean": float(np.mean(mae_per_dim)),
@@ -488,12 +517,12 @@ def train_surrogate_model(
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
     random_seed: int = 42,
-    device: Optional[Any] = None,
+    device: Any | None = None,
     lambda_phys: float = 0.15,
     ga_weight: float = 0.05,
     lambda_mono: float = 0.10,
     architecture: str = "resnet",
-) -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetScaler, Dict[str, Any]]:
+) -> tuple[CubeSatSurrogateResNet, SurrogateDatasetScaler, dict[str, Any]]:
     """Trains the Physics-Guided ResNet surrogate with a leak-free Train/Val/Test protocol.
 
     The scaler is fitted on Train only, the checkpoint is selected on Val loss only, and
@@ -548,15 +577,21 @@ def train_surrogate_model(
     x_train = scaler.transform_x(x_train_raw)
     y_train = scaler.transform_y(y_train_raw)
 
-    train_dataset = TensorDataset(torch.from_numpy(x_train).float(), torch.from_numpy(y_train).float())
+    train_dataset = TensorDataset(
+        torch.from_numpy(x_train).float(), torch.from_numpy(y_train).float()
+    )
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
     out_dim = y_data.shape[1]
     in_dim = x_data.shape[1]
     if architecture == "mlp":
-        model: nn.Module = MLPSurrogate(input_dim=in_dim, output_dim=out_dim, hidden_dim=64, num_layers=3).to(target_device)
+        model: nn.Module = MLPSurrogate(
+            input_dim=in_dim, output_dim=out_dim, hidden_dim=64, num_layers=3
+        ).to(target_device)
     elif architecture == "resnet":
-        model = CubeSatSurrogateResNet(input_dim=in_dim, output_dim=out_dim, hidden_dim=64, num_blocks=2).to(target_device)
+        model = CubeSatSurrogateResNet(
+            input_dim=in_dim, output_dim=out_dim, hidden_dim=64, num_blocks=2
+        ).to(target_device)
     else:
         raise ValueError(f"Unknown architecture {architecture!r}.")
     criterion = PhysicsGuidedLoss(
@@ -569,7 +604,7 @@ def train_surrogate_model(
     optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
 
-    history: Dict[str, Any] = {
+    history: dict[str, Any] = {
         "train_loss": [],
         "val_loss": [],
         "mse_loss": [],
@@ -593,7 +628,7 @@ def train_surrogate_model(
     )
 
     best_val_loss = float("inf")
-    best_weights: Optional[Dict[str, Any]] = None
+    best_weights: dict[str, Any] | None = None
     best_epoch = 0
 
     x_val_tensor = torch.from_numpy(scaler.transform_x(x_val_raw)).float().to(target_device)
@@ -637,7 +672,13 @@ def train_surrogate_model(
             best_weights = {key: val.detach().clone() for key, val in model.state_dict().items()}
 
         if epoch % 50 == 0 or epoch == epochs:
-            logger.info("Epoch %03d/%03d | Train Loss: %.5f | Val Loss: %.5f", epoch, epochs, train_loss, val_loss_scalar)
+            logger.info(
+                "Epoch %03d/%03d | Train Loss: %.5f | Val Loss: %.5f",
+                epoch,
+                epochs,
+                train_loss,
+                val_loss_scalar,
+            )
 
     if best_weights is not None:
         model.load_state_dict(best_weights)
@@ -676,7 +717,7 @@ def k_fold_cross_validation(
     lambda_phys: float = 0.15,
     lambda_mono: float = 0.10,
     random_seed: int = 42,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Executes stratified k-fold cross-validation across the DoE dataset.
 
     Args:
@@ -712,7 +753,7 @@ def k_fold_cross_validation(
         current += f_size
 
     out_dim = y_data.shape[1]
-    fold_results: List[Dict[str, float]] = []
+    fold_results: list[dict[str, float]] = []
 
     logger.info(
         "Starting %d-Fold Cross-Validation: arch=%s, phys_loss=%s (%d samples)",
@@ -739,13 +780,19 @@ def k_fold_cross_validation(
         x_val = scaler.transform_x(x_data[val_idx])
         y_val = scaler.transform_y(y_data[val_idx])
 
-        train_dataset = TensorDataset(torch.from_numpy(x_train).float(), torch.from_numpy(y_train).float())
+        train_dataset = TensorDataset(
+            torch.from_numpy(x_train).float(), torch.from_numpy(y_train).float()
+        )
         train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
         if model_architecture == "mlp":
-            model: nn.Module = MLPSurrogate(input_dim=5, output_dim=out_dim, hidden_dim=64, num_layers=3)
+            model: nn.Module = MLPSurrogate(
+                input_dim=5, output_dim=out_dim, hidden_dim=64, num_layers=3
+            )
         else:
-            model = CubeSatSurrogateResNet(input_dim=5, output_dim=out_dim, hidden_dim=64, num_blocks=2)
+            model = CubeSatSurrogateResNet(
+                input_dim=5, output_dim=out_dim, hidden_dim=64, num_blocks=2
+            )
 
         criterion = (
             PhysicsGuidedLoss(lambda_phys=lambda_phys, lambda_mono=lambda_mono)
@@ -761,7 +808,7 @@ def k_fold_cross_validation(
         x_val_t = torch.from_numpy(x_val).float()
         y_val_t = torch.from_numpy(y_val).float()
 
-        for epoch in range(1, epochs + 1):
+        for _epoch in range(1, epochs + 1):
             model.train()
             for x_b, y_b in train_loader:
                 optimizer.zero_grad()
@@ -811,7 +858,7 @@ def k_fold_cross_validation(
         fold_results.append(m)
 
     # Compute mean and standard deviation across all folds
-    summary: Dict[str, Any] = {
+    summary: dict[str, Any] = {
         "k_folds": k,
         "model_architecture": model_architecture,
         "use_physics_loss": use_physics_loss,
@@ -840,7 +887,7 @@ def run_ablation_study(
     batch_size: int = 32,
     lr: float = 1e-3,
     random_seed: int = 42,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Runs full 4x4 systematic ablation matrix under identical k-fold CV.
 
     Models:
@@ -869,7 +916,7 @@ def run_ablation_study(
         ("M4_PG_ResNet", "resnet", True),
     ]
 
-    results: Dict[str, Any] = {}
+    results: dict[str, Any] = {}
     for name, arch, use_phys in configs:
         logger.info("Running ablation variant: %s", name)
         res = k_fold_cross_validation(

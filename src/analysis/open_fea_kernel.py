@@ -1,9 +1,11 @@
 """Open Source Matrix Elastodynamics Kernel for CubeSat 1U Chassis.
 
-Implements high-fidelity modal eigenvalue extraction via scipy.linalg.eigh and
-stochastic random vibration integration under NASA GSFC-STD-7000A PSD qualification.
-Operates natively in Python without requiring proprietary software licenses,
-providing instantaneous, reproducible CAE benchmarks for CI/CD and HPC pipelines.
+DEPRECATED (pre-FUV v3.0 proxy/stub kept for backward compatibility only).
+Not used in FUV v3.0 numerical results (``truth.json``); use
+``src.analysis.scikit_fem_chassis_solver`` and ``src.analysis.code_aster_runner`` instead.
+
+Implements a simplified modal eigenvalue proxy and stochastic random vibration
+integration under NASA GSFC-STD-7000A/B PSD shapes for legacy unit tests and demos.
 """
 
 import logging
@@ -227,4 +229,3 @@ class OpenElastodynamicsKernel:
             length_l=length_l,
             height_h=height_h,
         )
-

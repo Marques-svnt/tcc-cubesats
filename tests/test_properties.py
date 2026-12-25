@@ -186,11 +186,17 @@ def test_property_relative_density_raises_on_non_positive_dimensions(bad_dim: fl
 def test_property_ultimate_margin_of_safety_monotonicity_and_root(stress: float) -> None:
     """Invariant: Ultimate margin of safety decreases monotonically with stress and MS_ult(allowable) == 0."""
     allowable_ult = 340.0 / 1.40  # 242.857 MPa
-    ms1 = calculate_ultimate_margin_of_safety(stress, ultimate_strength_mpa=340.0, safety_factor_ultimate=1.40)
-    ms2 = calculate_ultimate_margin_of_safety(stress * 1.10, ultimate_strength_mpa=340.0, safety_factor_ultimate=1.40)
+    ms1 = calculate_ultimate_margin_of_safety(
+        stress, ultimate_strength_mpa=340.0, safety_factor_ultimate=1.40
+    )
+    ms2 = calculate_ultimate_margin_of_safety(
+        stress * 1.10, ultimate_strength_mpa=340.0, safety_factor_ultimate=1.40
+    )
     assert ms1 > ms2
     assert math.isclose(
-        calculate_ultimate_margin_of_safety(allowable_ult, ultimate_strength_mpa=340.0, safety_factor_ultimate=1.40),
+        calculate_ultimate_margin_of_safety(
+            allowable_ult, ultimate_strength_mpa=340.0, safety_factor_ultimate=1.40
+        ),
         0.0,
         abs_tol=1e-5,
     )
@@ -199,6 +205,7 @@ def test_property_ultimate_margin_of_safety_monotonicity_and_root(stress: float)
 def test_pandera_doe_and_pareto_schema_contracts() -> None:
     """Verifies strict Pandera DataFrameModel validation on DoE and Pareto CSV datasets."""
     from pathlib import Path
+
     from src.core.schemas import (
         AuxeticCellParameters,
         CanonicalFlightParameters,
@@ -251,6 +258,7 @@ def test_property_flife_spectral_fatigue_non_negative_and_monotonic(stress: floa
 def test_fully_solid_rve_recovers_isotropic_alsi10mg_stiffness() -> None:
     """Verification: homogenizing a fully solid periodic RVE returns the isotropic AlSi10Mg tensor."""
     import numpy as np
+
     from src.analysis.bloch_floquet import ALSI10MG_NU, build_voxel_rve, homogenize_voxel_rve
 
     rve = build_voxel_rve(lambda x, y, z: np.ones_like(x, dtype=bool), (3.0, 2.0, 4.0), (3, 2, 4))
@@ -275,12 +283,17 @@ def test_property_scikit_fem_homogenized_tensor_spd_bounded_and_auxetic(
     import math
 
     import numpy as np
+
     from src.analysis.bloch_floquet import E_VOID_RATIO, BlochFloquetAnalyzer
 
     length_l = 10.42
     height_h = 1.3 * 2.0 * length_l * math.sin(math.radians(theta)) + thickness_t
     res = BlochFloquetAnalyzer().compute_orthotropic_homogenized_tensor(
-        theta_deg=theta, thickness_t=thickness_t, length_l=length_l, height_h=height_h, mesh_subdivisions=24
+        theta_deg=theta,
+        thickness_t=thickness_t,
+        length_l=length_l,
+        height_h=height_h,
+        mesh_subdivisions=24,
     )
     c_mat = np.asarray(res["c_matrix_gpa"], dtype=float)
     assert c_mat.shape == (6, 6)
@@ -314,7 +327,12 @@ def test_reentrant_vs_gyroid_matched_density(tmp_path) -> None:
 
     out = tmp_path / "cmp.json"
     res = BlochFloquetAnalyzer().compare_reentrant_vs_tpms_gyroid(
-        rho_rel=0.30, length_l=10.42, height_h=25.0, mesh_subdivisions=24, gyroid_subdivisions=12, output_json=out
+        rho_rel=0.30,
+        length_l=10.42,
+        height_h=25.0,
+        mesh_subdivisions=24,
+        gyroid_subdivisions=12,
+        output_json=out,
     )
     for name in ("reentrant", "gyroid"):
         assert abs(res[name]["relative_density_voxel"] - 0.30) < 0.01
@@ -331,6 +349,7 @@ def test_reentrant_vs_gyroid_matched_density(tmp_path) -> None:
 def test_property_pymoo_hypervolume_pareto_dominance_monotonicity(delta_f1: float) -> None:
     """Invariant: Dominating a Pareto front strictly increases the pymoo Hypervolume indicator."""
     import numpy as np
+
     from src.optimization.nsga2_optimizer import CandidateIndividual, NSGA2Optimizer
 
     ind_base = CandidateIndividual(
@@ -365,5 +384,3 @@ def test_salib_sobol_sensitivity_and_pylife_neuber_invariants() -> None:
     assert neuber_res.neuber_local_stress_mpa <= neuber_res.linear_elastic_peak_mpa
     assert neuber_res.neuber_local_strain > 0.0
     assert neuber_res.is_fkm_compliant is True
-
-

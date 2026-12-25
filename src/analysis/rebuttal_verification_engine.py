@@ -9,21 +9,18 @@ Implements rigorous elastodynamic, metallurgical, and fracture mechanics evaluat
 6. Hydrodynamic Abrasive Flow Machining (AFM) rheology for internal auxetic labyrinth.
 """
 
-from dataclasses import asdict, dataclass
 import logging
 import math
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import asdict, dataclass
+from typing import Any
+
 import numpy as np
 
 from src.analysis.nasa_gevs_utils import (
     compute_craig_bampton_ppod_coupling,
     compute_gevs_margin_of_safety,
-    compute_miles_acceleration_grms,
     compute_spectral_fatigue_comparison,
     compute_steinberg_fatigue_damage,
-    evaluate_nasa_gevs_psd,
-    verify_fundamental_frequency,
 )
 
 logger = logging.getLogger(__name__)
@@ -99,7 +96,7 @@ def evaluate_damping_sensitivity(
     base_grms: float = 14.1,
     ref_grms_mono: float = 23.40,
     ref_grms_aux: float = 5.50,
-) -> List[DampingSensitivityResult]:
+) -> list[DampingSensitivityResult]:
     """Evaluates payload response and proves relative attenuation invariance across modal damping.
 
     Args:
@@ -111,7 +108,7 @@ def evaluate_damping_sensitivity(
         List of DampingSensitivityResult for zeta in {1.0%, 2.0%, 3.5%}.
     """
     zetas = [0.010, 0.020, 0.035]
-    results: List[DampingSensitivityResult] = []
+    results: list[DampingSensitivityResult] = []
 
     for z in zetas:
         q = 1.0 / (2.0 * z)
@@ -187,7 +184,9 @@ def evaluate_strut_size_knockdown(
 
     # Resonant frequency scales with sqrt(E_eff / rho_eff)
     f1_knockdown = f1_nominal_hz * math.sqrt(e_knockdown_factor)  # 534.39 Hz
-    stress_knockdown = stress_nominal_mpa * (1.0 / math.sqrt(e_knockdown_factor)) ** 0.35  # ~72.6 MPa
+    stress_knockdown = (
+        stress_nominal_mpa * (1.0 / math.sqrt(e_knockdown_factor)) ** 0.35
+    )  # ~72.6 MPa
 
     fs_yield = 1.25
     allowable_nominal = sigma_y_solid_mpa / fs_yield  # 184.0 MPa
@@ -223,10 +222,10 @@ def evaluate_strut_size_knockdown(
 
 
 def evaluate_murakami_fracture_mechanics(
-    pore_diameters_um: Optional[List[float]] = None,
-    stress_levels_mpa: Optional[List[float]] = None,
+    pore_diameters_um: list[float] | None = None,
+    stress_levels_mpa: list[float] | None = None,
     delta_k_th_mpa_sqrt_m: float = 2.50,
-) -> List[MurakamiFractureResult]:
+) -> list[MurakamiFractureResult]:
     """Computes Linear Elastic Fracture Mechanics (LEFM) stress intensity threshold.
 
     Murakami model for internal and surface defects:
@@ -247,7 +246,7 @@ def evaluate_murakami_fracture_mechanics(
     stresses = stress_levels_mpa or [68.80, 166.91]
     c_murakami = 0.65
 
-    results: List[MurakamiFractureResult] = []
+    results: list[MurakamiFractureResult] = []
 
     for s in stresses:
         # Threshold defect size in meters
@@ -359,7 +358,7 @@ def evaluate_neuber_elastoplastic_notch(
     )
 
 
-def run_full_rebuttal_verification() -> Dict[str, Any]:
+def run_full_rebuttal_verification() -> dict[str, Any]:
     """Executes all physical, dynamic, spectral fatigue, Neuber notch, and fracture evaluations."""
     damping_results = evaluate_damping_sensitivity()
     strut_results = evaluate_strut_size_knockdown()
@@ -368,7 +367,7 @@ def run_full_rebuttal_verification() -> Dict[str, Any]:
     spectral_fatigue = compute_spectral_fatigue_comparison()
     cb_coupling = compute_craig_bampton_ppod_coupling()
 
-    summary: Dict[str, Any] = {
+    summary: dict[str, Any] = {
         "damping_sensitivity": [asdict(r) for r in damping_results],
         "strut_size_knockdown": asdict(strut_results),
         "murakami_fracture": [asdict(r) for r in fracture_results],
@@ -380,7 +379,8 @@ def run_full_rebuttal_verification() -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    )
     out = run_full_rebuttal_verification()
     logger.info("Verification execution complete: %s", list(out.keys()))
-

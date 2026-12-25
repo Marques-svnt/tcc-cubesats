@@ -1,6 +1,7 @@
 """Unit tests for the geometry module (src/core/geometry.py)."""
 
 import pytest
+
 from src.core.geometry import (
     calculate_analytical_poisson_ratio,
     calculate_relative_density,
@@ -28,9 +29,10 @@ def test_calculate_relative_density_invalid_inputs() -> None:
         calculate_relative_density(theta_deg=30.0, thickness_t=0.8, length_l=6.0, height_h=9.0)
 
     # h/l = 5.0 / 10.0 = 0.5 <= sin(65) = 0.906 yields regularized high relative density (> 1.0)
-    rho_self_intersect = calculate_relative_density(theta_deg=65.0, thickness_t=0.5, length_l=10.0, height_h=5.0)
+    rho_self_intersect = calculate_relative_density(
+        theta_deg=65.0, thickness_t=0.5, length_l=10.0, height_h=5.0
+    )
     assert rho_self_intersect > 1.0
-
 
 
 def test_auxetic_poisson_ratio_is_negative() -> None:
@@ -81,15 +83,14 @@ def test_validate_dfam_powder_clearance() -> None:
     assert "powder_clearance" in msgs
 
 
-
 def test_reentrant_poisson_matches_gibson_hexagon_with_negative_angle() -> None:
     """V01: re-entrant nu* = hexagon nu21 = (h/l + sin(phi)) sin(phi) / cos^2(phi) with phi = -theta,
     i.e. -sin(theta)(h/l - sin(theta)) / cos^2(theta); -2.77 for the reference cell x0."""
     import math
 
-    th, l, h = 65.75, 10.42, 14.85
+    th, length_l, h = 65.75, 10.42, 14.85
     phi = -math.radians(th)
-    hexagon = (h / l + math.sin(phi)) * math.sin(phi) / math.cos(phi) ** 2
-    nu = calculate_analytical_poisson_ratio(theta_deg=th, height_h=h, length_l=l)
+    hexagon = (h / length_l + math.sin(phi)) * math.sin(phi) / math.cos(phi) ** 2
+    nu = calculate_analytical_poisson_ratio(theta_deg=th, height_h=h, length_l=length_l)
     assert math.isclose(nu, hexagon, rel_tol=1e-12)
     assert round(nu, 2) == -2.77

@@ -10,10 +10,9 @@ free length is the longest segment between crossings (``strut_free_length_mm``).
 full axial strain ``eps`` over their height ``h``.
 """
 
-from dataclasses import dataclass
 import logging
 import math
-from typing import Optional
+from dataclasses import dataclass
 
 from pydantic import BaseModel, Field
 
@@ -37,7 +36,7 @@ class QuasiStaticLaunchCase(BaseModel):
     thickness_t_mm: float = Field(default=0.613, gt=0.0)
     length_l_mm: float = Field(default=10.42, gt=0.0)
     height_h_mm: float = Field(default=14.85, gt=0.0)
-    strut_free_length_mm: Optional[float] = Field(default=None, gt=0.0)  # None = l (non-crossing cell)
+    strut_free_length_mm: float | None = Field(default=None, gt=0.0)  # None = l (non-crossing cell)
     panel_depth_mm: float = Field(default=1.60, gt=0.0)
     strut_effective_length_factor: float = Field(default=1.0, gt=0.0)
     young_modulus_mpa: float = Field(default=_MAT.material.young_modulus_gpa * 1e3, gt=0.0)
@@ -77,9 +76,12 @@ def evaluate_quasi_static_launch(case: QuasiStaticLaunchCase) -> QuasiStaticLaun
     force = case.load_factor_g * G0_M_S2 * case.cubesat_mass_kg + case.spring_preload_n
     a_rail = case.rail_side_mm**2
     sigma_rail = force / (4.0 * a_rail)
-    p_cr_rail = math.pi**2 * e_s * (case.rail_side_mm**4 / 12.0) / (
-        case.rail_effective_length_factor * case.rail_length_mm
-    ) ** 2
+    p_cr_rail = (
+        math.pi**2
+        * e_s
+        * (case.rail_side_mm**4 / 12.0)
+        / (case.rail_effective_length_factor * case.rail_length_mm) ** 2
+    )
 
     t, b = case.thickness_t_mm, case.panel_depth_mm
     eps = sigma_rail / e_s
@@ -88,7 +90,12 @@ def evaluate_quasi_static_launch(case: QuasiStaticLaunchCase) -> QuasiStaticLaun
     k_l = case.strut_effective_length_factor * (case.strut_free_length_mm or case.length_l_mm)
     p_cr_strut = math.pi**2 * e_s * (b * t**3 / 12.0) / k_l**2
 
-    p_cr_wall = math.pi**2 * e_s * (b * t**3 / 12.0) / (case.strut_effective_length_factor * case.height_h_mm) ** 2
+    p_cr_wall = (
+        math.pi**2
+        * e_s
+        * (b * t**3 / 12.0)
+        / (case.strut_effective_length_factor * case.height_h_mm) ** 2
+    )
     result = QuasiStaticLaunchResult(
         axial_force_n=force,
         rail_stress_mpa=sigma_rail,

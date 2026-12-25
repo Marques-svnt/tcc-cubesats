@@ -15,7 +15,9 @@ from hypothesis import strategies as st
     p=st.floats(0.5, 4.0),
     ratios=st.tuples(st.floats(1.3, 2.5), st.floats(1.3, 2.5)),
 )
-def test_richardson_recovers_order_and_limit_of_a_power_law(f_exact: float, coef: float, p: float, ratios: tuple) -> None:
+def test_richardson_recovers_order_and_limit_of_a_power_law(
+    f_exact: float, coef: float, p: float, ratios: tuple
+) -> None:
     """For f(h) = f_exact + c h^p (any refinement ratios) the observed order and the limit are exact."""
     from src.analysis.mesh_convergence import richardson_extrapolation
 
@@ -44,13 +46,18 @@ def test_void_ratio_one_gives_the_solid_isotropic_tensor() -> None:
     rve = BlochFloquetAnalyzer.build_reentrant_rve(65.75, 0.613, 10.42, 14.85, 8)
     c_mat, _ = homogenize_voxel_rve(rve, 68.0, void_ratio=1.0)
     np.testing.assert_allclose(c_mat, isotropic_c(68.0, 0.33), atol=1e-6)
-    soft = BlochFloquetAnalyzer().compute_orthotropic_homogenized_tensor(mesh_subdivisions=8, void_ratio=1e-5)
+    soft = BlochFloquetAnalyzer().compute_orthotropic_homogenized_tensor(
+        mesh_subdivisions=8, void_ratio=1e-5
+    )
     assert soft["void_ratio"] == 1e-5 and soft["is_symmetric_positive_definite"]
 
 
 @settings(max_examples=30, deadline=None)
-@given(e=st.tuples(*[st.floats(0.5, 50.0)] * 3), g=st.tuples(*[st.floats(0.2, 20.0)] * 3),
-       nu=st.tuples(*[st.floats(-0.3, 0.3)] * 3))
+@given(
+    e=st.tuples(*[st.floats(0.5, 50.0)] * 3),
+    g=st.tuples(*[st.floats(0.2, 20.0)] * 3),
+    nu=st.tuples(*[st.floats(-0.3, 0.3)] * 3),
+)
 def test_orthotropic_constants_round_trip(e: tuple, g: tuple, nu: tuple) -> None:
     """C01: the 9 ELAS_ORTH constants written to the Code_Aster deck rebuild the same C."""
     from src.analysis.code_aster_runner import orth_constants, orth_stiffness
@@ -87,11 +94,18 @@ def test_lateral_axes_are_symmetric_and_reactions_balance_inertia() -> None:
     """C08: x and y excitation of the square chassis give the same response; static reactions = m g."""
     from src.analysis.scikit_fem_chassis_solver import solve_chassis
 
-    res = {a: solve_chassis(_coarse(excitation_axis=a), n_modes=12, f_cut_hz=3000.0, keep_fields=True) for a in "xyz"}
+    res = {
+        a: solve_chassis(_coarse(excitation_axis=a), n_modes=12, f_cut_hz=3000.0, keep_fields=True)
+        for a in "xyz"
+    }
     assert res["x"].payload_grms == pytest.approx(res["y"].payload_grms, rel=1e-6)
-    assert res["x"].peak_3sigma_von_mises_mpa == pytest.approx(res["y"].peak_3sigma_von_mises_mpa, rel=1e-6)
+    assert res["x"].peak_3sigma_von_mises_mpa == pytest.approx(
+        res["y"].peak_3sigma_von_mises_mpa, rel=1e-6
+    )
     for a, r in res.items():
-        assert r.fields["static_reaction_per_unit_accel"] == pytest.approx(r.rigid_body_mass_kg * 1e-3, rel=1e-8), a
+        assert r.fields["static_reaction_per_unit_accel"] == pytest.approx(
+            r.rigid_body_mass_kg * 1e-3, rel=1e-8
+        ), a
         assert max(r.peak_3sigma_by_region.values()) == r.peak_3sigma_von_mises_mpa
 
 
@@ -99,7 +113,9 @@ def test_clamped_feet_cantilever_is_softer_than_guided_rails() -> None:
     from src.analysis.scikit_fem_chassis_solver import solve_chassis
 
     f_g = solve_chassis(_coarse(), n_modes=4, random_vibration=False).frequencies_hz[0]
-    f_c = solve_chassis(_coarse(support="clamped_feet"), n_modes=4, random_vibration=False).frequencies_hz[0]
+    f_c = solve_chassis(
+        _coarse(support="clamped_feet"), n_modes=4, random_vibration=False
+    ).frequencies_hz[0]
     assert 0.0 < f_c < f_g
 
 
@@ -124,9 +140,13 @@ def test_jittered_voxel_sampling_converges_to_the_exact_solid_fraction(n: int) -
     th = math.radians(x[0])
     ax, az = 2 * x[2] * math.cos(th), 2 * (x[3] - x[2] * math.sin(th))
     rng = np.random.default_rng(1)
-    exact = reentrant_wall_indicator(rng.random(4_000_000) * ax, rng.random(4_000_000) * az, *x).mean()
+    exact = reentrant_wall_indicator(
+        rng.random(4_000_000) * ax, rng.random(4_000_000) * az, *x
+    ).mean()
     rve = BlochFloquetAnalyzer.build_reentrant_rve(*x, n, jitter_seed=0)
-    assert rve.relative_density == pytest.approx(exact, rel=5e-3)  # regular sub-grid: +4.2% (48), -1.4% (96)
+    assert rve.relative_density == pytest.approx(
+        exact, rel=5e-3
+    )  # regular sub-grid: +4.2% (48), -1.4% (96)
 
 
 @settings(max_examples=40, deadline=None)
@@ -165,7 +185,9 @@ def test_free_length_of_crossing_struts() -> None:
     th, length = 65.75, 10.42
     assert inclined_strut_free_length(th, length, 25.0) == pytest.approx(length)
     s = 14.85 / 2 / (length * math.sin(math.radians(th)))
-    assert inclined_strut_free_length(th, length, 14.85) == pytest.approx(length * max(1 - s, 2 * s - 1))
+    assert inclined_strut_free_length(th, length, 14.85) == pytest.approx(
+        length * max(1 - s, 2 * s - 1)
+    )
 
 
 def test_vertical_wall_buckling_uses_full_strain_and_height() -> None:
@@ -174,7 +196,14 @@ def test_vertical_wall_buckling_uses_full_strain_and_height() -> None:
     c = QuasiStaticLaunchCase(height_h_mm=14.85)
     r = evaluate_quasi_static_launch(c)
     p = c.young_modulus_mpa * c.thickness_t_mm * c.panel_depth_mm * r.panel_axial_strain
-    p_cr = math.pi**2 * c.young_modulus_mpa * c.panel_depth_mm * c.thickness_t_mm**3 / 12 / (c.height_h_mm) ** 2
+    p_cr = (
+        math.pi**2
+        * c.young_modulus_mpa
+        * c.panel_depth_mm
+        * c.thickness_t_mm**3
+        / 12
+        / (c.height_h_mm) ** 2
+    )
     assert r.vertical_wall_buckling_safety_factor == pytest.approx(p_cr / p)
     shorter = evaluate_quasi_static_launch(c.model_copy(update={"strut_free_length_mm": 5.0}))
     assert shorter.strut_buckling_safety_factor > r.strut_buckling_safety_factor
@@ -211,8 +240,18 @@ def test_max_local_msq_matches_direct_quadratic_form() -> None:
     cov = np.einsum("eia,eib->eab", eps, eps)
     c = isotropic_c(68e3, 0.33)
     val, e, v = max_local_msq(cov, local_vm_forms(a, c), chunk=4)
-    direct = np.array([[sum((c @ a[j] @ eps[i, k]) @ _VM_Q @ (c @ a[j] @ eps[i, k]) for k in range(5)) for j in range(7)] for i in range(11)])
-    assert val == pytest.approx(direct.max(), rel=1e-10) and (e, v) == np.unravel_index(direct.argmax(), direct.shape)
+    direct = np.array(
+        [
+            [
+                sum((c @ a[j] @ eps[i, k]) @ _VM_Q @ (c @ a[j] @ eps[i, k]) for k in range(5))
+                for j in range(7)
+            ]
+            for i in range(11)
+        ]
+    )
+    assert val == pytest.approx(direct.max(), rel=1e-10) and (e, v) == np.unravel_index(
+        direct.argmax(), direct.shape
+    )
 
 
 def test_direct_cell_solve_matches_preconditioned_cg() -> None:
@@ -227,8 +266,15 @@ def test_direct_cell_solve_matches_preconditioned_cg() -> None:
     k_red = (p_map.T @ k_mat @ p_map).tocsr()
     rhs = -(p_map.T @ (k_mat @ u_macro))
     precond = LinearOperator(k_red.shape, matvec=lambda v: v / k_red.diagonal())
-    chi = np.column_stack([cg(k_red, rhs[:, j], rtol=1e-13, maxiter=100 * k_red.shape[0], M=precond)[0] for j in range(6)])
-    c_lu, c_cg = ((u.T @ (k_mat @ u_macro)) / np.prod(rve.dims_mm) for u in (u_lu, u_macro + p_map @ chi))
+    chi = np.column_stack(
+        [
+            cg(k_red, rhs[:, j], rtol=1e-13, maxiter=100 * k_red.shape[0], M=precond)[0]
+            for j in range(6)
+        ]
+    )
+    c_lu, c_cg = (
+        (u.T @ (k_mat @ u_macro)) / np.prod(rve.dims_mm) for u in (u_lu, u_macro + p_map @ chi)
+    )
     assert np.abs(c_lu - c_cg).max() < 1e-9 * np.abs(c_lu).max()
 
 
@@ -239,24 +285,49 @@ def test_chassis_invariant_cache_is_exact() -> None:
     from src.analysis import scikit_fem_chassis_solver as s
 
     a = _coarse()
-    b = _coarse(theta_deg=55.0, thickness_t_mm=0.7, length_l_mm=8.0, height_h_mm=16.0, payload_mass_kg=1.7)
+    b = _coarse(
+        theta_deg=55.0, thickness_t_mm=0.7, length_l_mm=8.0, height_h_mm=16.0, payload_mass_kg=1.7
+    )
     s._invariant_part.cache_clear()
     cold = s.solve_chassis(b, n_modes=12, f_cut_hz=3000.0)
     s._invariant_part.cache_clear()
     s.solve_chassis(a, n_modes=12, f_cut_hz=3000.0)
     warm = s.solve_chassis(b, n_modes=12, f_cut_hz=3000.0)
     assert s._invariant_part.cache_info().hits >= 1
-    for key in ("frequencies_hz", "payload_grms", "transmissibility", "peak_3sigma_von_mises_mpa", "structural_mass_kg"):
-        np.testing.assert_allclose(getattr(warm, key), getattr(cold, key), rtol=1e-11, atol=0.0, err_msg=key)
+    for key in (
+        "frequencies_hz",
+        "payload_grms",
+        "transmissibility",
+        "peak_3sigma_von_mises_mpa",
+        "structural_mass_kg",
+    ):
+        np.testing.assert_allclose(
+            getattr(warm, key), getattr(cold, key), rtol=1e-11, atol=0.0, err_msg=key
+        )
     for reg, v in cold.peak_3sigma_by_region.items():
         assert warm.peak_3sigma_by_region[reg] == pytest.approx(v, rel=1e-11), reg
 
     cm, _, k_mat, m_mat, *_, mat = s._assemble(b)  # warm cache
     elem = ElementVector(ElementTetP2())
-    c = {"rail": mat.c_rail, "frame": mat.c_rail, "panel_x": mat.c_panel_x, "panel_y": mat.c_panel_y}
-    rho = {"rail": mat.rho_rail, "frame": mat.rho_solid, "panel_x": mat.rho_panel, "panel_y": mat.rho_panel}
-    k_ref = sum(asm(s._stiffness_form(c[n]), Basis(cm.mesh, elem, elements=i)) for n, i in cm.regions.items())
-    m_ref = sum(asm(s._mass_form(rho[n]), Basis(cm.mesh, elem, elements=i)) for n, i in cm.regions.items())
+    c = {
+        "rail": mat.c_rail,
+        "frame": mat.c_rail,
+        "panel_x": mat.c_panel_x,
+        "panel_y": mat.c_panel_y,
+    }
+    rho = {
+        "rail": mat.rho_rail,
+        "frame": mat.rho_solid,
+        "panel_x": mat.rho_panel,
+        "panel_y": mat.rho_panel,
+    }
+    k_ref = sum(
+        asm(s._stiffness_form(c[n]), Basis(cm.mesh, elem, elements=i))
+        for n, i in cm.regions.items()
+    )
+    m_ref = sum(
+        asm(s._mass_form(rho[n]), Basis(cm.mesh, elem, elements=i)) for n, i in cm.regions.items()
+    )
     assert abs(k_mat - k_ref).max() <= 1e-11 * abs(k_ref).max()
     assert abs(m_mat - m_ref).max() <= 1e-11 * abs(m_ref).max()
 
@@ -271,7 +342,9 @@ def test_elastic_guides_converge_to_rigid_guides() -> None:
     def run(**kw: object):
         return solve_chassis(_coarse(**kw), n_modes=4, random_vibration=False)
 
-    soft, mid, stiff = (run(support="elastic_guides", guide_stiffness_n_per_mm=k) for k in (1e2, 1e4, 1e10))
+    soft, mid, stiff = (
+        run(support="elastic_guides", guide_stiffness_n_per_mm=k) for k in (1e2, 1e4, 1e10)
+    )
     assert soft.frequencies_hz[0] < mid.frequencies_hz[0] < stiff.frequencies_hz[0]
     assert stiff.frequencies_hz[0] == pytest.approx(run().frequencies_hz[0], rel=1e-3)
     f_rigid = math.sqrt(1e2 * 1e3 / soft.rigid_body_mass_kg) / (2 * math.pi)  # N/mm -> N/m
@@ -283,8 +356,12 @@ def test_static_reactions_balance_inertia_for_every_support(support: str) -> Non
     """Static 1 g along x: fixed-DOF reactions plus guide spring forces carry the whole rigid-body mass."""
     from src.analysis.scikit_fem_chassis_solver import solve_chassis
 
-    r = solve_chassis(_coarse(support=support, excitation_axis="x"), n_modes=6, f_cut_hz=0.0, keep_fields=True)
-    assert r.fields["static_reaction_per_unit_accel"] == pytest.approx(r.rigid_body_mass_kg * 1e-3, rel=1e-8)
+    r = solve_chassis(
+        _coarse(support=support, excitation_axis="x"), n_modes=6, f_cut_hz=0.0, keep_fields=True
+    )
+    assert r.fields["static_reaction_per_unit_accel"] == pytest.approx(
+        r.rigid_body_mass_kg * 1e-3, rel=1e-8
+    )
 
 
 def test_lateral_rail_top_excursion_falls_with_guide_stiffness() -> None:
@@ -292,10 +369,17 @@ def test_lateral_rail_top_excursion_falls_with_guide_stiffness() -> None:
     from src.analysis.scikit_fem_chassis_solver import solve_chassis
 
     def d(**kw: object) -> float:
-        return solve_chassis(_coarse(excitation_axis="x", **kw), n_modes=12, f_cut_hz=3000.0).max_top_disp_3sigma_mm
+        return solve_chassis(
+            _coarse(excitation_axis="x", **kw), n_modes=12, f_cut_hz=3000.0
+        ).max_top_disp_3sigma_mm
 
     rigid = d()
-    assert d(support="elastic_guides", guide_stiffness_n_per_mm=1e3) > d(support="elastic_guides", guide_stiffness_n_per_mm=1e5) > rigid > 0.0
+    assert (
+        d(support="elastic_guides", guide_stiffness_n_per_mm=1e3)
+        > d(support="elastic_guides", guide_stiffness_n_per_mm=1e5)
+        > rigid
+        > 0.0
+    )
     assert d(support="clamped_feet") > rigid
 
 
@@ -307,8 +391,12 @@ def test_x_brace_rve_is_square_symmetric_and_spd() -> None:
     rve = build_voxel_rve(lambda x, y, z: x_brace_indicator(x, z, a, 1.0), (a, a / n, a), (n, 1, n))
     c, _ = homogenize_voxel_rve(rve, 68.0)
     assert np.linalg.eigvalsh(c).min() > 0.0
-    assert c[0, 0] == pytest.approx(c[2, 2], rel=2e-2)  # jittered voxels break the symmetry only at sampling level
-    assert rve.relative_density == pytest.approx(2 * np.sqrt(2) / a - 2 / a**2, rel=0.03)  # two strips minus 2 crossings
+    assert c[0, 0] == pytest.approx(
+        c[2, 2], rel=2e-2
+    )  # jittered voxels break the symmetry only at sampling level
+    assert rve.relative_density == pytest.approx(
+        2 * np.sqrt(2) / a - 2 / a**2, rel=0.03
+    )  # two strips minus 2 crossings
 
 
 def test_family_axial_forms_reduce_to_the_solid_projection() -> None:
@@ -337,7 +425,9 @@ def _artifact(name: str) -> dict:
     import json
     from pathlib import Path
 
-    return json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / name).read_text())
+    return json.loads(
+        (Path(__file__).resolve().parent.parent / "data" / "processed" / name).read_text()
+    )
 
 
 def test_chassis_studies_artifact_guides_damping_and_clearance() -> None:
@@ -351,12 +441,20 @@ def test_chassis_studies_artifact_guides_damping_and_clearance() -> None:
     assert all(np.diff(s) < 0.0)
     clr = d["guide"]["p_pod_clearance"]
     assert clr["unilateral_clearance_mm"]["nominal"] == pytest.approx(0.20, abs=1e-9)
-    assert 0.0 < clr["unilateral_clearance_mm"]["cold_soak"] < clr["unilateral_clearance_mm"]["nominal"]
+    assert (
+        0.0
+        < clr["unilateral_clearance_mm"]["cold_soak"]
+        < clr["unilateral_clearance_mm"]["nominal"]
+    )
     for case in clr["cases"].values():
-        assert case["contact_at_3sigma"]["nominal"] == (case["max_top_disp_3sigma_mm"] > clr["unilateral_clearance_mm"]["nominal"])
+        assert case["contact_at_3sigma"]["nominal"] == (
+            case["max_top_disp_3sigma_mm"] > clr["unilateral_clearance_mm"]["nominal"]
+        )
     assert "clamped_feet_x" in d["c08"]["p_pod_clearance"]["cases"]
     assert "code_aster_rve192" in d["c01"]
-    assert d["c01"]["cases"]["rve48_regular_production"]["f1_hz"] == pytest.approx(868.788157, rel=1e-8)  # FUV v2 history
+    assert d["c01"]["cases"]["rve48_regular_production"]["f1_hz"] == pytest.approx(
+        868.788157, rel=1e-8
+    )  # FUV v2 history
 
 
 def test_c11_c15_artifacts_cover_every_support_and_payload() -> None:
@@ -372,10 +470,13 @@ def test_c11_c15_artifacts_cover_every_support_and_payload() -> None:
         assert all(v > 0.0 for v in loc["wall_mean_axial_sigma_3sigma_mpa"].values())
     for comb in c15["combinations"].values():
         sig = comb["sigma_3sigma_mpa"]["wall_bound_kt5_over_rho"]
-        assert comb["margins"]["wall_bound_kt5_over_rho"]["gsfc_std_7000b_analysis_only_no_test"]["ms_yield"] == pytest.approx(
-            c15["yield_mpa"] / (2.0 * sig) - 1.0, rel=1e-12)
+        assert comb["margins"]["wall_bound_kt5_over_rho"]["gsfc_std_7000b_analysis_only_no_test"][
+            "ms_yield"
+        ] == pytest.approx(c15["yield_mpa"] / (2.0 * sig) - 1.0, rel=1e-12)
         assert comb["macro_governing_region"] in ("rail", "frame", "panel_x", "panel_y")
-    assert c15["min_margin_design_case"] == min(c["min_wall_margin"] for k, c in c15["combinations"].items() if not k.startswith("clamped"))
+    assert c15["min_margin_design_case"] == min(
+        c["min_wall_margin"] for k, c in c15["combinations"].items() if not k.startswith("clamped")
+    )
 
 
 def test_c21_memorial_buckling_and_fatigue_use_wall_stresses() -> None:
@@ -390,11 +491,17 @@ def test_c21_memorial_buckling_and_fatigue_use_wall_stresses() -> None:
         assert v["rigid_body_mass_kg"] == pytest.approx(2.00, rel=1e-9)
     b, xs = c["wall_buckling"], c["x_star"]
     crit = b["critical_stress_mpa"]["K1"]["vertical_wall"]
-    assert crit == pytest.approx(math.pi**2 * 68e3 * xs["thickness_t_mm"] ** 2 / (12 * xs["height_h_mm"] ** 2), rel=1e-12)
-    factors = [f for cases in b["factors"]["K1"].values() for d in cases.values() for f in d.values()]
+    assert crit == pytest.approx(
+        math.pi**2 * 68e3 * xs["thickness_t_mm"] ** 2 / (12 * xs["height_h_mm"] ** 2), rel=1e-12
+    )
+    factors = [
+        f for cases in b["factors"]["K1"].values() for d in cases.values() for f in d.values()
+    ]
     assert b["governing"]["K1"][3] == min(factors) > 0.0
     f = c["fatigue_stress_ratio"]
-    assert 0.0 < f["k_a"] < 1.0 and f["limits_mpa"]["endurance_1e7_as_built_marin"] == pytest.approx(75.0 * f["k_a"])
+    assert 0.0 < f["k_a"] < 1.0 and f["limits_mpa"][
+        "endurance_1e7_as_built_marin"
+    ] == pytest.approx(75.0 * f["k_a"])
     worst = f["min_ms"]
     sig = f["cases"][worst["case"]]["sigma_3sigma_mpa"][worst["stress"]]
     assert worst["ms"] == pytest.approx(f["limits_mpa"][worst["limit"]] / sig - 1.0)
@@ -427,9 +534,15 @@ def test_baselines_artifact_is_mass_consistent() -> None:
         m = s["x_star"][sup]["m_structural_kg"]
         for name in ("solid_panel_equal_mass", "purpose_designed_x_brace"):
             assert s[name][sup]["m_structural_kg"] == pytest.approx(m, rel=2e-3)
-        assert s["solid_panel_1p6mm"][sup]["m_structural_kg"] > m > s["open_skeleton_no_panels"][sup]["m_structural_kg"]
+        assert (
+            s["solid_panel_1p6mm"][sup]["m_structural_kg"]
+            > m
+            > s["open_skeleton_no_panels"][sup]["m_structural_kg"]
+        )
     t_eq = d["plate"]["solid_panel_equal_mass"]["panel_thickness_mm"]
-    assert d["plate"]["solid_panel_equal_mass"]["bending_stiffness_ratio_vs_solid_1p6"] == pytest.approx((t_eq / 1.6) ** 3, rel=1e-9)
+    assert d["plate"]["solid_panel_equal_mass"][
+        "bending_stiffness_ratio_vs_solid_1p6"
+    ] == pytest.approx((t_eq / 1.6) ** 3, rel=1e-9)
     for k, v in d["cases"].items():
         if k.endswith("static15g_z"):
             assert v["static_reaction_check_kg"] == pytest.approx(2.00, rel=1e-8)
@@ -443,32 +556,62 @@ def test_c19_artifact_fronts_are_non_dominated_and_formulations_share_the_guided
         f = np.asarray(form["pareto_front"]["objectives"]) * np.where(form["benefit"], -1.0, 1.0)
         dom = np.all(f[:, None] <= f[None], axis=2) & np.any(f[:, None] < f[None], axis=2)
         assert not dom.any()
-        assert form["pareto_front"]["x_star_on_front"] == form["dominance_feasible"]["x_star_non_dominated"]
-        assert form["pareto_front"]["n_points"] == form["dominance_feasible"]["pareto_front_size_with_x_star"] == len(f)
-        assert 1 <= form["topsis_fea_pareto_front"]["x_star_rank"] <= form["pareto_front"]["n_points"]
-        assert 1 <= form["topsis_fea_data"]["x_star_rank"] <= form["topsis_fea_data"]["n_alternatives"]
+        assert (
+            form["pareto_front"]["x_star_on_front"]
+            == form["dominance_feasible"]["x_star_non_dominated"]
+        )
+        assert (
+            form["pareto_front"]["n_points"]
+            == form["dominance_feasible"]["pareto_front_size_with_x_star"]
+            == len(f)
+        )
+        assert (
+            1 <= form["topsis_fea_pareto_front"]["x_star_rank"] <= form["pareto_front"]["n_points"]
+        )
+        assert (
+            1 <= form["topsis_fea_data"]["x_star_rank"] <= form["topsis_fea_data"]["n_alternatives"]
+        )
         s = form["topsis_weight_sensitivity"]
         assert 0.0 <= s["fraction_x_star_rank1"] <= s["fraction_x_star_top5"] <= 1.0
     diag = d["formulation_a_diagnostics"]
     assert diag["f1_guided_formB_vs_doe_max_rel_diff"] < 1e-9
-    span = diag["transmissibility_max"] - diag["transmissibility_min"]  # range is normalized by the DoE mean
-    assert span / diag["transmissibility_max"] <= diag["transmissibility_relative_range"] <= span / diag["transmissibility_min"]
+    span = (
+        diag["transmissibility_max"] - diag["transmissibility_min"]
+    )  # range is normalized by the DoE mean
+    assert (
+        span / diag["transmissibility_max"]
+        <= diag["transmissibility_relative_range"]
+        <= span / diag["transmissibility_min"]
+    )
     xb = d["formulation_b"]["x_star_responses"]
-    assert xb["f1_guided_hz"] == pytest.approx(d["x_star_objectives"]["first_natural_freq_hz"], rel=1e-9)
+    assert xb["f1_guided_hz"] == pytest.approx(
+        d["x_star_objectives"]["first_natural_freq_hz"], rel=1e-9
+    )
     from src.core.settings import get_settings
 
     sy = get_settings().alsi10mg.strength_limits.yield_strength_mpa
     fb = d["formulation_b"]
-    assert fb["x_star_ms_wall"] == pytest.approx(sy / (fb["fs_wall"] * xb["wall_bound_sigma_3sigma_mpa"]) - 1.0, rel=1e-12)
-    assert xb["f1_clamped_feet_hz"] == pytest.approx(d["formulation_b"]["x_star_objectives"]["f1_clamped_feet_hz"], rel=1e-12)
+    assert fb["x_star_ms_wall"] == pytest.approx(
+        sy / (fb["fs_wall"] * xb["wall_bound_sigma_3sigma_mpa"]) - 1.0, rel=1e-12
+    )
+    assert xb["f1_clamped_feet_hz"] == pytest.approx(
+        d["formulation_b"]["x_star_objectives"]["f1_clamped_feet_hz"], rel=1e-12
+    )
 
 
-def test_equivalent_solid_panel_matches_the_target_frequency_and_mass_scales_with_thickness() -> None:
+def test_equivalent_solid_panel_matches_the_target_frequency_and_mass_scales_with_thickness() -> (
+    None
+):
     """Item E: the root-finding result reproduces the target f1 and the structural mass is linear in the panel thickness."""
     import json
     from pathlib import Path
 
-    path = Path(__file__).resolve().parent.parent / "data" / "processed" / "f1_equivalent_solid_panel.json"
+    path = (
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "processed"
+        / "f1_equivalent_solid_panel.json"
+    )
     if not path.exists():
         pytest.skip("equivalent solid panel study not run")
     d = json.loads(path.read_text(encoding="utf-8"))["supports"]
@@ -476,5 +619,8 @@ def test_equivalent_solid_panel_matches_the_target_frequency_and_mass_scales_wit
         assert s["f1_hz"] == pytest.approx(s["target_f1_hz"], rel=1e-4)
         assert s["mass_ratio_to_x_star"] == pytest.approx(s["m_structural_kg"] / s["m_x_star_kg"])
     slope = (d["guided_rails"]["m_structural_kg"] - d["clamped_feet"]["m_structural_kg"]) / (
-        d["guided_rails"]["t_equivalent_mm"] - d["clamped_feet"]["t_equivalent_mm"])
-    assert slope == pytest.approx(0.0956, rel=0.01)  # 4 panels x 0.0239 kg/mm: (0.2863 - 0.1672) / (1.6 - 0.354)
+        d["guided_rails"]["t_equivalent_mm"] - d["clamped_feet"]["t_equivalent_mm"]
+    )
+    assert slope == pytest.approx(
+        0.0956, rel=0.01
+    )  # 4 panels x 0.0239 kg/mm: (0.2863 - 0.1672) / (1.6 - 0.354)

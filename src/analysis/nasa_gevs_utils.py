@@ -1,16 +1,19 @@
 """NASA GEVS qualification and random vibration verification utilities.
 
-Follows NASA-STD-5020 and NASA-HDBK-7005 guidelines for random vibration (14.1 Grms),
-modal frequency requirements (f1 >= 500.0 Hz), Steinberg 3-band fatigue damage,
-and Margin of Safety (MS) computation anchored in AlSi10Mg L-PBF material properties.
+Follows NASA GSFC-STD-7000B and NASA-HDBK-7005 guidelines for random vibration
+(14.1 Grms), modal frequency requirements (f1 >= 100.0 Hz), Steinberg 3-band
+fatigue damage, and Margin of Safety (MS) computation anchored in AlSi10Mg L-PBF
+material properties.
 """
 
 from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+
 import numpy as np
+
+from src.core.physics import calculate_steinberg_fatigue_damage
 
 logger = logging.getLogger(__name__)
 
@@ -54,19 +57,16 @@ def compute_gevs_margin_of_safety(
     return float(ms)
 
 
-from src.core.physics import calculate_steinberg_fatigue_damage
-
-
 def compute_steinberg_fatigue_damage(
     f_natural_hz: float,
     t_seconds: float = 120.0,
-    peak_stress_3sigma_mpa: Optional[float] = None,
+    peak_stress_3sigma_mpa: float | None = None,
     basquin_m: float = 6.8,
     basquin_c: float = 1.2e20,
     n_cycles_fail_1sigma: float = 1.0e7,
     n_cycles_fail_2sigma: float = 1.0e6,
     n_cycles_fail_3sigma: float = 1.0e5,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Calculates cumulative fatigue damage ratio using Steinberg's 3-band technique.
 
     Delegates Basquin stress-based evaluation to the canonical single source of truth
@@ -127,7 +127,7 @@ def compute_steinberg_fatigue_damage(
 def verify_fundamental_frequency(
     f1_hz: float,
     min_required_hz: float = 100.0,
-) -> Tuple[bool, float]:
+) -> tuple[bool, float]:
     """Checks whether first natural frequency meets launch vehicle stiff chassis requirements.
 
     Args:
@@ -139,7 +139,12 @@ def verify_fundamental_frequency(
     """
     margin_hz = f1_hz - min_required_hz
     compliant = f1_hz >= min_required_hz
-    logger.info("Frequency qualification: f1=%.2f Hz (required >= %.2f Hz), compliant=%s", f1_hz, min_required_hz, compliant)
+    logger.info(
+        "Frequency qualification: f1=%.2f Hz (required >= %.2f Hz), compliant=%s",
+        f1_hz,
+        min_required_hz,
+        compliant,
+    )
     return compliant, float(margin_hz)
 
 
@@ -215,7 +220,7 @@ def compute_spectral_fatigue_comparison(
     basquin_m: float = 6.8,
     basquin_c: float = 1.2e20,
     num_freq_points: int = 2000,
-) -> Dict[str, float | bool]:
+) -> dict[str, float | bool]:
     r"""Compares Steinberg 3-band fatigue damage against Dirlik, Tovo-Benasciutti, and Narrowband (`ladisk/FLife`).
 
     Constructs the one-sided equivalent von Mises stress PSD $G_{\sigma\sigma}(f)$ at the
@@ -254,8 +259,10 @@ def compute_spectral_fatigue_comparison(
     h1_sq = (1.0 + (2.0 * damping_ratio * r1) ** 2) / (
         (1.0 - r1**2) ** 2 + (2.0 * damping_ratio * r1) ** 2
     )
-    h2_sq = 0.15 * (1.0 + (2.0 * damping_ratio * r2) ** 2) / (
-        (1.0 - r2**2) ** 2 + (2.0 * damping_ratio * r2) ** 2
+    h2_sq = (
+        0.15
+        * (1.0 + (2.0 * damping_ratio * r2) ** 2)
+        / ((1.0 - r2**2) ** 2 + (2.0 * damping_ratio * r2) ** 2)
     )
     raw_stress_psd = psd_base * (h1_sq + h2_sq)
 
@@ -313,9 +320,7 @@ def compute_spectral_fatigue_comparison(
         "m4": m4,
         "irregularity_factor_gamma": irregularity_gamma,
         "spectral_width_epsilon": bandwidth_eps,
-        "is_nasa_qualified_all_methods": bool(
-            max(d_steinberg, d_dirlik, d_tb, d_nb) <= 0.25
-        ),
+        "is_nasa_qualified_all_methods": bool(max(d_steinberg, d_dirlik, d_tb, d_nb) <= 0.25),
     }
 
 
@@ -325,7 +330,7 @@ def compute_craig_bampton_ppod_coupling(
     f1_free_target_hz: float = 579.62,
     f1_ppod_target_hz: float = 304.10,
     damping_ratio: float = 0.02,
-) -> Dict[str, float | bool]:
+) -> dict[str, float | bool]:
     """Audits the modal transition between clamped/free-rail and P-POD guided configs via `pyyeti.cb`.
 
     Constructs the partitioned 2-DOF / Craig-Bampton substructural representation
@@ -360,7 +365,7 @@ def compute_craig_bampton_ppod_coupling(
     k_phys = np.array([[k_bb_ppod + k_ii, -k_ii], [-k_ii, k_ii]], dtype=float)
 
     # Constraint mode: psi_ib = -K_ii^-1 * K_ib = 1.0
-    psi_ib = - (1.0 / k_ii) * (-k_ii)
+    psi_ib = -(1.0 / k_ii) * (-k_ii)
     # Fixed-interface normal mode mass-normalized: phi_in = 1 / sqrt(m_core_kg)
     w_q, phi_q = linalg.eigh([[k_ii]], [[m_core_kg]])
     f_fixed_cb = float(np.sqrt(w_q[0]) / (2.0 * np.pi))
@@ -400,7 +405,6 @@ def compute_craig_bampton_ppod_coupling(
         "peak_modal_transmissibility": round(peak_tf, 3),
         "is_ppod_frequency_compliant": bool(f1_ppod_cb >= 100.0),
     }
-
 
 
 def export_canonical_nastran_bdf(
@@ -459,6 +463,7 @@ def export_canonical_nastran_bdf(
     model.add_spc1(1, "123456", [1])
 
     model.write_bdf(str(target))
-    logger.info("Successfully exported NASA Nastran BDF deck: %s (%d bytes)", target, target.stat().st_size)
+    logger.info(
+        "Successfully exported NASA Nastran BDF deck: %s (%d bytes)", target, target.stat().st_size
+    )
     return target
-

@@ -40,7 +40,7 @@ BLOCAGE = AFFE_CHAR_MECA(
     ),
 )
 
-# 5. Pre-stressed Modal Eigenvalue Extraction (Lanczos Algorithm)
+# 5. Modal Eigenvalue Extraction (SORENSEN Algorithm)
 NUMOD = CALC_MODES(
     MATR_RIGI=ASSEMBLAGE(MODELE=MO, CHAM_MATER=CHMAT, CHARGE=BLOCAGE, OPTION='RIGI_MECA'),
     MATR_MASS=ASSEMBLAGE(MODELE=MO, CHAM_MATER=CHMAT, CHARGE=BLOCAGE, OPTION='MASS_MECA'),
@@ -49,7 +49,7 @@ NUMOD = CALC_MODES(
     SOLVEUR_MODAL=_F(METHODE='SORENSEN'),
 )
 
-# 6. NASA GSFC-STD-7000A Random Vibration Spectral PSD (14.1 Grms)
+# 6. NASA GSFC-STD-7000B Random Vibration Spectral PSD (14.1 Grms)
 # Damping: Modal critical damping ratio zeta = 0.020 (Q = 25)
 AMORT = DEFI_LIST_REEL(VALE=(0.020,) * 10)
 

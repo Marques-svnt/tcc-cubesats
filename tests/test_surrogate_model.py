@@ -1,10 +1,9 @@
 """Unit tests for the Physics-Guided ResNet surrogate model (src/neural/surrogate_model.py)."""
 
-import json
 from pathlib import Path
-import pytest
-import numpy as np
 
+import numpy as np
+import pytest
 import torch
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -116,6 +115,7 @@ def test_compute_regression_metrics() -> None:
 def test_surrogate_single_inference_latency() -> None:
     """Verifies that single evaluation runs with low latency (< 5 ms)."""
     import time
+
     model = CubeSatSurrogateResNet(input_dim=5, output_dim=4, hidden_dim=64, num_blocks=2)
     model.eval()
 
@@ -131,7 +131,6 @@ def test_surrogate_single_inference_latency() -> None:
 
     avg_ms = ((t1 - t0) / 200) * 1000.0
     assert avg_ms < 5.0, f"Inference took {avg_ms:.3f} ms, expected < 5.0 ms"
-
 
 
 @given(
@@ -157,7 +156,9 @@ def test_train_surrogate_three_way_split_is_disjoint_and_leak_free() -> None:
 
     rng = np.random.default_rng(0)
     x = rng.uniform(0.1, 1.0, size=(250, 5)).astype(np.float32)
-    y = np.stack([500.0 + 300.0 * x[:, 4], 100.0 * x[:, 1], 5.0 * x[:, 0]], axis=1).astype(np.float32)
+    y = np.stack([500.0 + 300.0 * x[:, 4], 100.0 * x[:, 1], 5.0 * x[:, 0]], axis=1).astype(
+        np.float32
+    )
 
     _, _, history = train_surrogate_model(x, y, epochs=3, batch_size=32, random_seed=1)
 
@@ -177,10 +178,20 @@ def test_load_real_fea_dataset_orders_features_and_targets(tmp_path: Path) -> No
     from src.neural.train_and_evaluate_surrogate import load_real_fea_dataset
 
     row = {
-        "theta_deg": 60.0, "thickness_t": 0.8, "length_l": 6.0, "height_h": 15.0, "relative_density": 0.4,
-        "relative_density_voxel": 0.35, "is_dfam_valid": True, "m_structural_kg": 0.19,
-        "first_natural_freq_hz": 700.0, "peak_3sigma_stress_mpa": 1.5, "payload_grms": 15.0,
-        "transmissibility_ratio": 15.0 / 14.1, "effective_mass_z_captured": 0.8, "execution_mode": "scikit_fem_p2",
+        "theta_deg": 60.0,
+        "thickness_t": 0.8,
+        "length_l": 6.0,
+        "height_h": 15.0,
+        "relative_density": 0.4,
+        "relative_density_voxel": 0.35,
+        "is_dfam_valid": True,
+        "m_structural_kg": 0.19,
+        "first_natural_freq_hz": 700.0,
+        "peak_3sigma_stress_mpa": 1.5,
+        "payload_grms": 15.0,
+        "transmissibility_ratio": 15.0 / 14.1,
+        "effective_mass_z_captured": 0.8,
+        "execution_mode": "scikit_fem_p2",
     }
     csv = tmp_path / "doe.csv"
     pd.DataFrame([row, {**row, "theta_deg": 70.0}]).to_csv(csv, index=False)
@@ -199,13 +210,21 @@ def test_surrogate_ensemble_is_mean_of_member_physical_predictions() -> None:
     for k in range(2):
         x = rng.uniform(1.0, 2.0, size=(20, 5)).astype(np.float32) * (k + 1)
         y = rng.uniform(100.0, 200.0, size=(20, 3)).astype(np.float32)
-        members.append((CubeSatSurrogateResNet(input_dim=5, output_dim=3).eval(), fit_scaler_from_data(x, y)))
+        members.append(
+            (CubeSatSurrogateResNet(input_dim=5, output_dim=3).eval(), fit_scaler_from_data(x, y))
+        )
     ens = SurrogateEnsemble(members).eval()
     x_raw = rng.uniform(1.0, 3.0, size=(4, 5)).astype(np.float32)
     with torch.no_grad():
         expected = np.mean(
-            [s.inverse_transform_y(m(torch.from_numpy(s.transform_x(x_raw)).float()).numpy()) for m, s in members], axis=0
+            [
+                s.inverse_transform_y(m(torch.from_numpy(s.transform_x(x_raw)).float()).numpy())
+                for m, s in members
+            ],
+            axis=0,
         )
         ident = ens.identity_scaler()
-        got = ident.inverse_transform_y(ens(torch.from_numpy(ident.transform_x(x_raw)).float()).numpy())
+        got = ident.inverse_transform_y(
+            ens(torch.from_numpy(ident.transform_x(x_raw)).float()).numpy()
+        )
     assert np.allclose(got, expected, rtol=1e-5)

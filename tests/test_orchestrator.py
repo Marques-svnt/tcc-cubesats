@@ -1,7 +1,5 @@
 """Unit tests for the autonomous Skill Orchestrator."""
 
-import pytest
-
 from src.agents.orchestrator import (
     AntigravitySkill,
     CandidateDesign,
@@ -13,11 +11,26 @@ from src.agents.orchestrator import (
 
 def test_skill_decision_engine_mapping() -> None:
     """Verifies that each mission phase maps to the appropriate Antigravity engineering skill."""
-    assert SkillDecisionEngine.resolve_skill(MissionPhase.EXPLORATION) == AntigravitySkill.OPERATIONS_RESEARCH
-    assert SkillDecisionEngine.resolve_skill(MissionPhase.MANUFACTURABILITY_GATE) == AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
-    assert SkillDecisionEngine.resolve_skill(MissionPhase.PHYSICS_EVALUATION) == AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
-    assert SkillDecisionEngine.resolve_skill(MissionPhase.GEVS_QUALIFICATION) == AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
-    assert SkillDecisionEngine.resolve_skill(MissionPhase.SYNTHESIS_AND_REPORTING) == AntigravitySkill.ACADEMIC_PAPER_LATEX
+    assert (
+        SkillDecisionEngine.resolve_skill(MissionPhase.EXPLORATION)
+        == AntigravitySkill.OPERATIONS_RESEARCH
+    )
+    assert (
+        SkillDecisionEngine.resolve_skill(MissionPhase.MANUFACTURABILITY_GATE)
+        == AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
+    )
+    assert (
+        SkillDecisionEngine.resolve_skill(MissionPhase.PHYSICS_EVALUATION)
+        == AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
+    )
+    assert (
+        SkillDecisionEngine.resolve_skill(MissionPhase.GEVS_QUALIFICATION)
+        == AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
+    )
+    assert (
+        SkillDecisionEngine.resolve_skill(MissionPhase.SYNTHESIS_AND_REPORTING)
+        == AntigravitySkill.ACADEMIC_PAPER_LATEX
+    )
 
 
 def test_orchestrator_sample_design_space() -> None:

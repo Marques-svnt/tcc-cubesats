@@ -4,24 +4,22 @@ Implements constrained Pareto optimization for the 1U CubeSat auxetic chassis,
 optimizing Total Mass, Dynamic Transmissibility, and Fundamental Natural Frequency.
 """
 
-from dataclasses import dataclass, field
 import logging
 import math
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
 from src.agents.specialists import get_surrogate_artifacts
-from src.analysis.ansys_batch_runner import AnsysBatchRunner
 from src.core.geometry import (
     calculate_analytical_poisson_ratio,
     calculate_relative_density,
     validate_dfam_constraints,
 )
-from src.neural.surrogate_model import CubeSatSurrogateResNet, SurrogateDatasetScaler
 
 logger = logging.getLogger(__name__)
 
@@ -89,11 +87,12 @@ class NSGA2Optimizer:
         population_size: int = 100,
         num_generations: int = 100,
         crossover_prob: float = 0.90,
-        mutation_prob: Optional[float] = None,
+        mutation_prob: float | None = None,
         eta_crossover: float = 15.0,
         eta_mutation: float = 20.0,
-        bounds: Optional[DesignVariableBounds] = None,
+        bounds: DesignVariableBounds | None = None,
         random_seed: int = 42,
+        use_voxel_density: bool = False,
     ) -> None:
         """Initializes the NSGA-II evolutionary optimizer.
 
@@ -106,6 +105,9 @@ class NSGA2Optimizer:
             eta_mutation: Polynomial mutation distribution index.
             bounds: Continuous parameter bounds.
             random_seed: Seed for stochastic reproducibility.
+            use_voxel_density: When True, evaluates exact RVE-96 voxel density per individual
+                (~2 s/candidate, intended for final Pareto post-processing). When False (default),
+                uses the fast analytical relative density clipped to [0, 1] for evolutionary search.
         """
         self.pop_size = population_size
         self.num_generations = num_generations
@@ -116,6 +118,7 @@ class NSGA2Optimizer:
         self.eta_c = eta_crossover
         self.eta_m = eta_mutation
         self.random_seed = random_seed
+        self.use_voxel_density = use_voxel_density
 
         np.random.seed(random_seed)
         torch.manual_seed(random_seed)
@@ -142,15 +145,23 @@ class NSGA2Optimizer:
             random_seed,
         )
 
-    def evaluate_population(self, population: List[CandidateIndividual]) -> None:
+    def evaluate_population(
+        self,
+        population: list[CandidateIndividual],
+        use_voxel_density: bool | None = None,
+    ) -> None:
         """Evaluates constraints and multi-objective functions using Physics-Guided ResNet.
 
         Args:
             population: List of candidate individuals to evaluate in batch.
+            use_voxel_density: Optional override for voxel density evaluation. Defaults to
+                ``self.use_voxel_density`` (False during search for fast evaluation; True for
+                exact RVE-96 voxel mass during final Pareto post-processing).
         """
         n_ind = len(population)
         if n_ind == 0:
             return
+        eval_voxel = self.use_voxel_density if use_voxel_density is None else use_voxel_density
 
         # 1. Compute analytical properties and construct surrogate input batch
         x_surrogate_raw = np.zeros((n_ind, 5), dtype=np.float32)
@@ -158,34 +169,40 @@ class NSGA2Optimizer:
         for i, ind in enumerate(population):
             theta = float(ind.variables[0])
             t = float(ind.variables[1])
-            l = float(ind.variables[2])
+            length_l = float(ind.variables[2])
             h = float(ind.variables[3])
 
             rho_rel = calculate_relative_density(
                 theta_deg=theta,
                 thickness_t=t,
-                length_l=l,
+                length_l=length_l,
                 height_h=h,
             )
             nu_eff = calculate_analytical_poisson_ratio(
                 theta_deg=theta,
                 height_h=h,
-                length_l=l,
+                length_l=length_l,
             )
 
             ind.relative_density = float(rho_rel)
             ind.poisson_ratio = float(nu_eff)
 
-            if h > l * math.sin(math.radians(theta)) + t:
-                from src.analysis.bloch_floquet import BlochFloquetAnalyzer
+            if h > length_l * math.sin(math.radians(theta)) + t:
+                if eval_voxel:
+                    from src.analysis.bloch_floquet import BlochFloquetAnalyzer
 
-                # F7-T01 converged voxel density (RVE 96, jitter seed 0), same base as the FEA DoE
-                rho_panel = BlochFloquetAnalyzer.build_reentrant_rve(theta, t, l, h, 96, jitter_seed=0).relative_density
+                    # F7-T01 converged voxel density (RVE 96, jitter seed 0), same base as the FEA DoE
+                    rho_panel = BlochFloquetAnalyzer.build_reentrant_rve(
+                        theta, t, length_l, h, 96, jitter_seed=0
+                    ).relative_density
+                else:
+                    # Fast analytical panel density clipped to physical range [0, 1] during search
+                    rho_panel = float(min(max(rho_rel, 0.0), 1.0))
             else:  # undefined cell: infeasible below, mass only needs to be finite
                 rho_panel = 1.0
             ind.total_mass_kg = float(self.mass_fixed_kg + self.mass_panel_solid_kg * rho_panel)
 
-            x_surrogate_raw[i, :] = [theta, t, l, h, rho_rel]
+            x_surrogate_raw[i, :] = [theta, t, length_l, h, rho_rel]
 
         # 2. Vectorized forward pass through Physics-Guided ResNet (< 2 ms for 100 individuals)
         x_scaled = self.surrogate_scaler.transform_x(x_surrogate_raw)
@@ -236,23 +253,23 @@ class NSGA2Optimizer:
             # Evaluate constraint violations (g_j(x) >= 0)
             theta = float(ind.variables[0])
             t = float(ind.variables[1])
-            l = float(ind.variables[2])
+            length_l = float(ind.variables[2])
             h = float(ind.variables[3])
 
             # DfAM constraints
             is_dfam, dfam_msgs = validate_dfam_constraints(
                 theta_deg=theta,
                 thickness_t=t,
-                length_l=l,
+                length_l=length_l,
                 height_h=h,
             )
 
             theta_rad = math.radians(theta)
-            powder_gap = 2.0 * l * math.cos(theta_rad) - 2.0 * t
+            powder_gap = 2.0 * length_l * math.cos(theta_rad) - 2.0 * t
 
             cv = 0.0
             # g0: re-entrant cell must be defined with a free core (h > l sin(theta) + t)
-            cell_gap = h - (l * math.sin(theta_rad) + t)
+            cell_gap = h - (length_l * math.sin(theta_rad) + t)
             if cell_gap <= 0.0:
                 cv += 1.0 - cell_gap / h
             # g1: Overhang angle >= 45 deg
@@ -308,8 +325,8 @@ class NSGA2Optimizer:
         return bool(better_in_all_or_equal and strictly_better_in_at_least_one)
 
     def fast_non_dominated_sort(
-        self, population: List[CandidateIndividual]
-    ) -> List[List[CandidateIndividual]]:
+        self, population: list[CandidateIndividual]
+    ) -> list[list[CandidateIndividual]]:
         """Executes Deb's Fast Non-Dominated Sorting algorithm.
 
         Returns:
@@ -319,9 +336,9 @@ class NSGA2Optimizer:
         if n_pop == 0:
             return []
 
-        front_indices: List[List[int]] = [[]]
+        front_indices: list[list[int]] = [[]]
         n_p = [0] * n_pop  # Domination counter
-        s_p: List[List[int]] = [[] for _ in range(n_pop)]  # Dominated solutions set
+        s_p: list[list[int]] = [[] for _ in range(n_pop)]  # Dominated solutions set
 
         for p_idx in range(n_pop):
             ind_p = population[p_idx]
@@ -340,7 +357,7 @@ class NSGA2Optimizer:
 
         curr_rank = 0
         while curr_rank < len(front_indices) and len(front_indices[curr_rank]) > 0:
-            next_front_idx: List[int] = []
+            next_front_idx: list[int] = []
             for p_idx in front_indices[curr_rank]:
                 for q_idx in s_p[p_idx]:
                     n_p[q_idx] -= 1
@@ -354,7 +371,7 @@ class NSGA2Optimizer:
         return [[population[idx] for idx in f_idx] for f_idx in front_indices if len(f_idx) > 0]
 
     @staticmethod
-    def calculate_crowding_distance(front: List[CandidateIndividual]) -> None:
+    def calculate_crowding_distance(front: list[CandidateIndividual]) -> None:
         """Calculates crowding distance for individuals in a given Pareto front."""
         n_ind = len(front)
         if n_ind == 0:
@@ -384,7 +401,7 @@ class NSGA2Optimizer:
                 front[i].crowding_distance += float(dist)
 
     def binary_tournament_selection(
-        self, population: List[CandidateIndividual]
+        self, population: list[CandidateIndividual]
     ) -> CandidateIndividual:
         """Performs binary tournament selection using Pareto rank and crowding distance."""
         i1, i2 = np.random.choice(len(population), size=2, replace=False)
@@ -400,7 +417,7 @@ class NSGA2Optimizer:
 
     def simulated_binary_crossover(
         self, parent1: np.ndarray, parent2: np.ndarray
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Simulated Binary Crossover (SBX) producing two child decision vectors."""
         if np.random.rand() > self.p_c:
             return parent1.copy(), parent2.copy()
@@ -469,7 +486,7 @@ class NSGA2Optimizer:
                 mutated[i] = np.clip(y + delta_q * (yu - yl), yl, yu)
         return mutated
 
-    def run_optimization(self) -> Tuple[List[CandidateIndividual], List[Dict[str, Any]]]:
+    def run_optimization(self) -> tuple[list[CandidateIndividual], list[dict[str, Any]]]:
         """Executes the full NSGA-II evolutionary search loop.
 
         Returns:
@@ -482,7 +499,7 @@ class NSGA2Optimizer:
         )
 
         # 1. Initialize random population uniformly within bounds
-        population: List[CandidateIndividual] = []
+        population: list[CandidateIndividual] = []
         for _ in range(self.pop_size):
             vars_init = self.lower_b + np.random.rand(self.num_vars) * (self.upper_b - self.lower_b)
             population.append(CandidateIndividual(variables=vars_init.astype(np.float32)))
@@ -492,12 +509,12 @@ class NSGA2Optimizer:
         for front in fronts:
             self.calculate_crowding_distance(front)
 
-        history: List[Dict[str, Any]] = []
+        history: list[dict[str, Any]] = []
 
         # 2. Main generational loop
         for gen in range(1, self.num_generations + 1):
             # Generate offspring population Q_t of size N
-            offspring: List[CandidateIndividual] = []
+            offspring: list[CandidateIndividual] = []
             while len(offspring) < self.pop_size:
                 p1 = self.binary_tournament_selection(population)
                 p2 = self.binary_tournament_selection(population)
@@ -517,7 +534,7 @@ class NSGA2Optimizer:
             combined = population + offspring
             fronts = self.fast_non_dominated_sort(combined)
 
-            new_population: List[CandidateIndividual] = []
+            new_population: list[CandidateIndividual] = []
             for front in fronts:
                 self.calculate_crowding_distance(front)
                 if len(new_population) + len(front) <= self.pop_size:
@@ -576,8 +593,8 @@ class NSGA2Optimizer:
 
     @staticmethod
     def compute_hypervolume(
-        pareto_front: List[CandidateIndividual],
-        ref_point: Tuple[float, float, float] = (0.350, 1.000, -100.0),
+        pareto_front: list[CandidateIndividual],
+        ref_point: tuple[float, float, float] = (0.350, 1.000, -100.0),
     ) -> float:
         """Computes the exact 3D Pareto Hypervolume (HV) indicator via `pymoo.indicators.hv.HV`.
 
@@ -609,8 +626,8 @@ class NSGA2Optimizer:
         bo_initial_samples: int = 20,
         bo_iterations: int = 20,
         bo_batch_size: int = 2,
-        output_csv: Optional[str | Path] = None,
-    ) -> Dict[str, Any]:
+        output_csv: str | Path | None = None,
+    ) -> dict[str, Any]:
         """Multi-seed benchmark of NSGA-II vs. NSGA-III, MOEA/D and BoTorch $q$NEHVI.
 
         For each seed ``r = 0..n_runs-1`` the four optimizers minimize
@@ -663,8 +680,10 @@ class NSGA2Optimizer:
         ref_pt = np.array([0.350, 1.000, -100.0], dtype=np.float64)
         hv_calc = HV(ref_point=ref_pt)
 
-        def evaluate(x: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-            inds = [CandidateIndividual(variables=row.astype(np.float32)) for row in np.atleast_2d(x)]
+        def evaluate(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+            inds = [
+                CandidateIndividual(variables=row.astype(np.float32)) for row in np.atleast_2d(x)
+            ]
             optimizer_ref.evaluate_population(inds)
             f = np.array([ind.objectives for ind in inds], dtype=np.float64)
             cv = np.array([ind.constraint_violation for ind in inds], dtype=np.float64)
@@ -676,7 +695,9 @@ class NSGA2Optimizer:
             def __init__(self) -> None:
                 super().__init__(n_var=4, n_obj=3, n_ieq_constr=1, xl=lb, xu=ub)
 
-            def _evaluate(self, x: np.ndarray, out: Dict[str, Any], *args: Any, **kwargs: Any) -> None:
+            def _evaluate(
+                self, x: np.ndarray, out: dict[str, Any], *args: Any, **kwargs: Any
+            ) -> None:
                 f, cv = evaluate(x)
                 out["F"] = f
                 out["G"] = cv[:, None] - 1e-5
@@ -687,7 +708,9 @@ class NSGA2Optimizer:
             def __init__(self) -> None:
                 super().__init__(n_var=4, n_obj=3, xl=lb, xu=ub)
 
-            def _evaluate(self, x: np.ndarray, out: Dict[str, Any], *args: Any, **kwargs: Any) -> None:
+            def _evaluate(
+                self, x: np.ndarray, out: dict[str, Any], *args: Any, **kwargs: Any
+            ) -> None:
                 f, cv = evaluate(x)
                 out["F"] = f + 1e3 * np.abs(f).max(axis=0, keepdims=True) * cv[:, None]
 
@@ -703,7 +726,13 @@ class NSGA2Optimizer:
 
         def run_pymoo(name: str, seed: int) -> np.ndarray:
             if name == "NSGA-II":
-                res = minimize(problem, PymooNSGA2(pop_size=pop_size), ("n_gen", n_gen), seed=seed, verbose=False)
+                res = minimize(
+                    problem,
+                    PymooNSGA2(pop_size=pop_size),
+                    ("n_gen", n_gen),
+                    seed=seed,
+                    verbose=False,
+                )
             elif name == "NSGA-III":
                 algo = PymooNSGA3(ref_dirs=ref_dirs, pop_size=max(pop_size, len(ref_dirs)))
                 res = minimize(problem, algo, ("n_gen", n_gen), seed=seed, verbose=False)
@@ -731,7 +760,11 @@ class NSGA2Optimizer:
 
             torch.manual_seed(seed)
             unit = torch.stack([torch.zeros(4), torch.ones(4)]).double()
-            x_unit = torch.quasirandom.SobolEngine(4, scramble=True, seed=seed).draw(bo_initial_samples).double()
+            x_unit = (
+                torch.quasirandom.SobolEngine(4, scramble=True, seed=seed)
+                .draw(bo_initial_samples)
+                .double()
+            )
 
             def outcomes(xu: torch.Tensor) -> torch.Tensor:
                 f, cv = evaluate(lb + xu.numpy() * (ub - lb))
@@ -751,15 +784,19 @@ class NSGA2Optimizer:
                     sampler=SobolQMCNormalSampler(sample_shape=torch.Size([64]), seed=seed),
                     prune_baseline=True,
                 )
-                cand, _ = optimize_acqf(acq, bounds=unit, q=bo_batch_size, num_restarts=4, raw_samples=128)
+                cand, _ = optimize_acqf(
+                    acq, bounds=unit, q=bo_batch_size, num_restarts=4, raw_samples=128
+                )
                 x_unit = torch.cat([x_unit, cand.detach()])
                 y = torch.cat([y, outcomes(cand.detach())])
             return feasible_front(lb + x_unit.numpy() * (ub - lb))
 
         algos = ["NSGA-II", "NSGA-III", "MOEA/D", "qNEHVI"]
-        fronts: Dict[str, List[np.ndarray]] = {a: [] for a in algos}
+        fronts: dict[str, list[np.ndarray]] = {a: [] for a in algos}
         n_threads = torch.get_num_threads()
-        torch.set_num_threads(1)  # tiny GP/surrogate tensors: thread contention made BoTorch ~5x slower
+        torch.set_num_threads(
+            1
+        )  # tiny GP/surrogate tensors: thread contention made BoTorch ~5x slower
         try:
             for r in range(n_runs):
                 seed = self.random_seed + r
@@ -776,13 +813,15 @@ class NSGA2Optimizer:
         scale = np.where(nadir - ideal > 1e-12, nadir - ideal, 1.0)
         igd_calc = IGDPlus((ref_front - ideal) / scale)
 
-        per_run: Dict[str, Dict[str, List[float]]] = {}
+        per_run: dict[str, dict[str, list[float]]] = {}
         for a in algos:
             hv = [float(hv_calc(f)) if len(f) else 0.0 for f in fronts[a]]
-            igd = [float(igd_calc((f - ideal) / scale)) if len(f) else float("nan") for f in fronts[a]]
+            igd = [
+                float(igd_calc((f - ideal) / scale)) if len(f) else float("nan") for f in fronts[a]
+            ]
             per_run[a] = {"hv": hv, "igd_plus": igd}
 
-        def paired_p(x: List[float], y: List[float]) -> float:
+        def paired_p(x: list[float], y: list[float]) -> float:
             d = np.asarray(x) - np.asarray(y)
             d = d[np.isfinite(d)]
             if len(d) == 0 or np.allclose(d, 0.0):
@@ -808,7 +847,9 @@ class NSGA2Optimizer:
                     "hv_std": float(np.std(hv, ddof=1)) if n_runs > 1 else 0.0,
                     "igd_plus_mean": float(np.nanmean(igd)),
                     "igd_plus_std": float(np.nanstd(igd, ddof=1)) if n_runs > 1 else 0.0,
-                    "wilcoxon_p_hv": float("nan") if is_base else paired_p(per_run["NSGA-II"]["hv"], per_run[a]["hv"]),
+                    "wilcoxon_p_hv": float("nan")
+                    if is_base
+                    else paired_p(per_run["NSGA-II"]["hv"], per_run[a]["hv"]),
                     "wilcoxon_p_igd_plus": float("nan")
                     if is_base
                     else paired_p(per_run["NSGA-II"]["igd_plus"], per_run[a]["igd_plus"]),
@@ -829,7 +870,7 @@ class NSGA2Optimizer:
 
 
 def topsis_closeness(
-    criteria: np.ndarray, weights: Tuple[float, ...], benefit: Tuple[bool, ...]
+    criteria: np.ndarray, weights: tuple[float, ...], benefit: tuple[bool, ...]
 ) -> np.ndarray:
     """TOPSIS relative closeness (vector normalization, Euclidean distances).
 
@@ -853,8 +894,8 @@ def topsis_closeness(
 
 
 def select_best_flight_design_topsis(
-    pareto_designs: List[CandidateIndividual],
-    weights: Tuple[float, float, float] = (0.35, 0.45, 0.20),
+    pareto_designs: list[CandidateIndividual],
+    weights: tuple[float, float, float] = (0.35, 0.45, 0.20),
 ) -> CandidateIndividual:
     """Selects the best compromise flight design from the Pareto front using TOPSIS.
 
@@ -894,7 +935,7 @@ def select_best_flight_design_topsis(
 
 
 def plot_pareto_frontier(
-    pareto_designs: List[CandidateIndividual],
+    pareto_designs: list[CandidateIndividual],
     topsis_choice: CandidateIndividual,
     output_path: str | Path,
 ) -> Path:
@@ -925,7 +966,9 @@ def plot_pareto_frontier(
 
     # Panel 1: 3D Pareto Projection
     ax1 = fig.add_subplot(2, 2, 1, projection="3d")
-    sc1 = ax1.scatter(masses, trans, freqs, c=freqs, cmap="plasma", s=40, alpha=0.8, edgecolors="none")
+    sc1 = ax1.scatter(
+        masses, trans, freqs, c=freqs, cmap="plasma", s=40, alpha=0.8, edgecolors="none"
+    )
     ax1.scatter(
         [topsis_choice.total_mass_kg],
         [topsis_choice.transmissibility],
@@ -935,7 +978,15 @@ def plot_pareto_frontier(
         marker="*",
         label="TOPSIS Optimal Flight Design",
     )
-    ax1.scatter([solid_mass], [solid_t], [solid_f1], color="black", s=80, marker="s", label="Conventional Solid Baseline")
+    ax1.scatter(
+        [solid_mass],
+        [solid_t],
+        [solid_f1],
+        color="black",
+        s=80,
+        marker="s",
+        label="Conventional Solid Baseline",
+    )
     ax1.set_xlabel("Chassis Mass (kg)", fontsize=10, labelpad=8)
     ax1.set_ylabel("Transmissibility T", fontsize=10, labelpad=8)
     ax1.set_zlabel("Fundamental Freq f1 (Hz)", fontsize=10, labelpad=8)
@@ -945,7 +996,9 @@ def plot_pareto_frontier(
 
     # Panel 2: Mass vs Transmissibility (Direct Trade-off)
     ax2 = fig.add_subplot(2, 2, 2)
-    sc2 = ax2.scatter(masses, trans, c=freqs, cmap="plasma", s=50, alpha=0.8, edgecolors="grey", linewidth=0.5)
+    sc2 = ax2.scatter(
+        masses, trans, c=freqs, cmap="plasma", s=50, alpha=0.8, edgecolors="grey", linewidth=0.5
+    )
     ax2.scatter(
         topsis_choice.total_mass_kg,
         topsis_choice.transmissibility,
@@ -954,7 +1007,14 @@ def plot_pareto_frontier(
         marker="*",
         label=f"Optimal: {topsis_choice.total_mass_kg:.3f} kg, T={topsis_choice.transmissibility:.3f}",
     )
-    ax2.scatter(solid_mass, solid_t, color="black", s=90, marker="s", label=f"Solid 1U: {solid_mass:.3f} kg, T={solid_t:.3f}")
+    ax2.scatter(
+        solid_mass,
+        solid_t,
+        color="black",
+        s=90,
+        marker="s",
+        label=f"Solid 1U: {solid_mass:.3f} kg, T={solid_t:.3f}",
+    )
     ax2.set_xlabel("Total Chassis Mass (kg)", fontsize=10)
     ax2.set_ylabel("Payload Transmissibility T = Grms / 14.1", fontsize=10)
     ax2.set_title("(b) Mass vs. Dynamic Transmissibility Trade-off", fontsize=11, fontweight="bold")
@@ -964,8 +1024,16 @@ def plot_pareto_frontier(
 
     # Panel 3: Mass vs Fundamental Frequency
     ax3 = fig.add_subplot(2, 2, 3)
-    sc3 = ax3.scatter(masses, freqs, c=trans, cmap="viridis_r", s=50, alpha=0.8, edgecolors="grey", linewidth=0.5)
-    ax3.axhline(100.0, color="red", linestyle=":", linewidth=1.5, label="NASA GEVS Decoupling Limit (100 Hz)")
+    sc3 = ax3.scatter(
+        masses, freqs, c=trans, cmap="viridis_r", s=50, alpha=0.8, edgecolors="grey", linewidth=0.5
+    )
+    ax3.axhline(
+        100.0,
+        color="red",
+        linestyle=":",
+        linewidth=1.5,
+        label="NASA GEVS Decoupling Limit (100 Hz)",
+    )
     ax3.scatter(
         topsis_choice.total_mass_kg,
         topsis_choice.f1_hz,
@@ -984,7 +1052,9 @@ def plot_pareto_frontier(
 
     # Panel 4: Transmissibility vs Fundamental Frequency
     ax4 = fig.add_subplot(2, 2, 4)
-    sc4 = ax4.scatter(trans, freqs, c=masses, cmap="coolwarm", s=50, alpha=0.8, edgecolors="grey", linewidth=0.5)
+    sc4 = ax4.scatter(
+        trans, freqs, c=masses, cmap="coolwarm", s=50, alpha=0.8, edgecolors="grey", linewidth=0.5
+    )
     ax4.scatter(
         topsis_choice.transmissibility,
         topsis_choice.f1_hz,
@@ -1010,7 +1080,7 @@ def plot_pareto_frontier(
 
 
 def export_pareto_designs_csv(
-    pareto_designs: List[CandidateIndividual],
+    pareto_designs: list[CandidateIndividual],
     output_csv_path: str | Path,
 ) -> Path:
     """Exports Pareto-optimal front candidate data to CSV."""

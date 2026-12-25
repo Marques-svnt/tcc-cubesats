@@ -4,16 +4,14 @@ Tests end-to-end pipeline execution, individual agent nodes,
 conditional routing, rejection gates, and audit trails.
 """
 
-from typing import Dict, Any
-import pytest
+from typing import Any
 
-from src.agents.state import CubeSatState
 from src.agents.specialists import (
     cad_dfam_agent,
-    neural_surrogate_agent,
     gevs_qualifier_agent,
-    ground_truth_fea_agent,
+    neural_surrogate_agent,
 )
+from src.agents.state import CubeSatState
 from src.agents.state_machine import (
     build_cubesat_graph,
     run_cubesat_screening_pipeline,
@@ -155,8 +153,8 @@ def test_full_pipeline_rejected_at_dfam_gate() -> None:
 
 def test_full_pipeline_rejected_at_gevs_gate() -> None:
     """Tests pipeline rejection at NASA GEVS gate when candidate fails structural margins."""
-    # Build graph manually and mock an extreme surrogate prediction with excessive stress
-    graph = build_cubesat_graph()
+    # Verify the graph compiles cleanly; test qualifier logic directly below
+    build_cubesat_graph()
 
     initial_state: CubeSatState = {
         "candidate_id": "overstressed_candidate",
@@ -174,7 +172,7 @@ def test_full_pipeline_rejected_at_gevs_gate() -> None:
     }
 
     # Custom node to simulate an unfeasible structural design
-    def mock_excessive_stress_surrogate(state: CubeSatState) -> Dict[str, Any]:
+    def mock_excessive_stress_surrogate(state: CubeSatState) -> dict[str, Any]:
         return {
             "surrogate_predictions": {
                 "f1_hz": 80.0,  # below 100 Hz

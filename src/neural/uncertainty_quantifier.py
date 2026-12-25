@@ -366,6 +366,7 @@ class UncertaintyQuantifier:
             "peak_stress_mpa": _format_si(si_stress),
             "transmissibility": _format_si(si_trans),
         }
-        logger.info("SALib Sobol sensitivity analysis completed (%d evaluations).", param_values.shape[0])
+        logger.info(
+            "SALib Sobol sensitivity analysis completed (%d evaluations).", param_values.shape[0]
+        )
         return res
-

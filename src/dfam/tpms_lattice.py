@@ -12,7 +12,8 @@ Gibson-Ashby scaling laws for cellular additive manufacturing.
 from __future__ import annotations
 
 import logging
-from typing import Dict, Literal, Tuple
+from typing import Literal
+
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -119,7 +120,7 @@ class TpmsLatticeGenerator:
         solid_modulus_gpa: float = 68.0,
         solid_yield_mpa: float = 230.0,
         solid_poisson: float = 0.33,
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """Calculates homogenized effective mechanical properties using Gibson-Ashby scaling laws.
 
         Mathematical formulations for bending-dominated cellular solids:
@@ -222,7 +223,7 @@ class TpmsLatticeGenerator:
         target_density: float = 0.25,
         resolution: int = 12,
         export_vtk_path: str | None = None,
-    ) -> Dict[str, float | int | str]:
+    ) -> dict[str, float | int | str]:
         """Generates a 3D periodic minimal surface unit cell mesh via `3MAH/microgen`.
 
         Uses ``microgen.Tpms`` with exact level-set density inversion (`offset_from_density`)
@@ -279,5 +280,3 @@ class TpmsLatticeGenerator:
             "n_cells": int(grid_mesh.n_cells),
             "unit_cell_size_mm": float(self.unit_cell_size_mm),
         }
-
-

@@ -1,11 +1,12 @@
-"""Main demonstration pipeline for CubeSat auxetic structure optimization.
+"""Simplified analytical screening demonstration for CubeSat re-entrant panels.
 
-Runs the Design of Experiments (DoE) generation, evaluates geometric
-parameters against DfAM rules, computes Gibson-Ashby effective properties,
-and verifies structural compliance against NASA GEVS qualification thresholds.
+NOTE: This is a lightweight analytical DoE screening demo only — it is NOT the
+FUV v3.0 ``scikit-fem`` / Code_Aster FEA solver used to produce ``truth.json``.
+For FUV v3.0 verification, run ``make check``.
 """
 
 import logging
+import math
 import sys
 from typing import Dict, List
 
@@ -80,7 +81,7 @@ def run_doe_and_screening(
         k_total_eff = k_rails_eff + k_panels_eff
 
         # fn = (1 / 2pi) * sqrt(k_eff / m_eff)
-        fn_estimated = (1.0 / (2.0 * 3.14159)) * (k_total_eff / m_total_kg) ** 0.5
+        fn_estimated = (1.0 / (2.0 * math.pi)) * (k_total_eff / m_total_kg) ** 0.5
         peak_3sigma_stress = 110.0 * (1.0 / (sample["relative_density"] + 0.05)) * 0.25
 
         # 4. Aerospace margins and fatigue

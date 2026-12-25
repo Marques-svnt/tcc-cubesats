@@ -6,9 +6,10 @@ Validates physical invariants using Hypothesis:
 - Conservation of frequency boundaries under strut-size knockdown.
 """
 
-import pytest
-from hypothesis import given, strategies as st
 import numpy as np
+import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from src.analysis.rebuttal_verification_engine import (
     evaluate_damping_sensitivity,
@@ -62,9 +63,13 @@ def test_murakami_fracture_dormancy() -> None:
     g_mono=st.floats(min_value=10.0, max_value=50.0),
     g_aux=st.floats(min_value=1.0, max_value=9.9),
 )
-def test_hypothesis_damping_attenuation_invariance(base_grms: float, g_mono: float, g_aux: float) -> None:
+def test_hypothesis_damping_attenuation_invariance(
+    base_grms: float, g_mono: float, g_aux: float
+) -> None:
     """Property test: Relative attenuation (dB) is strictly invariant across damping ratios."""
-    results = evaluate_damping_sensitivity(base_grms=base_grms, ref_grms_mono=g_mono, ref_grms_aux=g_aux)
+    results = evaluate_damping_sensitivity(
+        base_grms=base_grms, ref_grms_mono=g_mono, ref_grms_aux=g_aux
+    )
     db_values = [r.relative_attenuation_db for r in results]
     # Check that all dB values in the list are identical within numerical rounding (0.01 dB)
     for val in db_values[1:]:
@@ -75,7 +80,9 @@ def test_hypothesis_damping_attenuation_invariance(base_grms: float, g_mono: flo
     e_knockdown=st.floats(min_value=0.70, max_value=0.99),
     sigma_knockdown=st.floats(min_value=0.70, max_value=0.99),
 )
-def test_hypothesis_strut_size_knockdown_monotonicity(e_knockdown: float, sigma_knockdown: float) -> None:
+def test_hypothesis_strut_size_knockdown_monotonicity(
+    e_knockdown: float, sigma_knockdown: float
+) -> None:
     """Property test: Knockdown frequency satisfies physical scaling and NASA GEVS compliance."""
     res = evaluate_strut_size_knockdown(
         e_knockdown_factor=e_knockdown,

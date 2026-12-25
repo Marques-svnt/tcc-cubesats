@@ -5,8 +5,8 @@ TOPSIS multi-criteria decision making, and short evolutionary convergence.
 """
 
 from pathlib import Path
+
 import numpy as np
-import pytest
 
 from src.optimization.nsga2_optimizer import (
     CandidateIndividual,
@@ -185,14 +185,18 @@ def test_multi_seed_moo_benchmark_hv_igdplus_wilcoxon(tmp_path: Path) -> None:
     df = pd.read_csv(csv_path)
     assert list(df["algorithm"]) == algos
     assert (df["n_runs"] == 3).all()
-    p_cols = df.loc[df["algorithm"] != "NSGA-II", ["wilcoxon_p_hv", "wilcoxon_p_igd_plus"]].to_numpy()
+    p_cols = df.loc[
+        df["algorithm"] != "NSGA-II", ["wilcoxon_p_hv", "wilcoxon_p_igd_plus"]
+    ].to_numpy()
     assert np.all((p_cols >= 0.0) & (p_cols <= 1.0))
 
 
 def test_search_bounds_match_real_fea_doe_envelope() -> None:
     """The optimizer must search inside the domain the surrogate was trained on."""
     b = DesignVariableBounds()
-    assert np.allclose(b.lower_bounds(), [45.0, 0.4, 4.0, 8.0])  # 45 deg = L-PBF self-supporting limit
+    assert np.allclose(
+        b.lower_bounds(), [45.0, 0.4, 4.0, 8.0]
+    )  # 45 deg = L-PBF self-supporting limit
     assert np.allclose(b.upper_bounds(), [80.0, 1.2, 10.0, 20.0])
 
 
@@ -202,7 +206,10 @@ def test_undefined_cell_is_infeasible_and_mass_is_physical() -> None:
 
     opt = NSGA2Optimizer(population_size=4, num_generations=1)
     bad = CandidateIndividual(variables=np.array([80.0, 0.8, 10.0, 8.0], dtype=np.float32))
-    thin, thick = (CandidateIndividual(variables=np.array([62.0, t, 7.0, 16.0], dtype=np.float32)) for t in (0.5, 1.1))
+    thin, thick = (
+        CandidateIndividual(variables=np.array([62.0, t, 7.0, 16.0], dtype=np.float32))
+        for t in (0.5, 1.1)
+    )
     opt.evaluate_population([bad, thin, thick])
     assert bad.is_feasible is False and bad.constraint_violation > 0.0
     assert 0.1 < thin.total_mass_kg < thick.total_mass_kg < 0.4

@@ -11,18 +11,17 @@ standalone execution. Orchestrates:
 7. Consolidated Aerospace Qualification Reporting
 """
 
-from dataclasses import asdict, dataclass, field
 import json
 import logging
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
-from src.analysis.bloch_floquet import BlochFloquetAnalyzer, DispersionAnalysisResult
+from src.analysis.bloch_floquet import BlochFloquetAnalyzer
 from src.analysis.code_aster_runner import CodeAsterRunner
-from src.analysis.open_fea_kernel import OpenElastodynamicsKernel, OpenFEAResult
-from src.analysis.openradioss_shock_runner import OpenRadiossShockRunner, ShockSpectrumResult
-from src.cad.cadquery_engine import DfamValidationReport, OpenCadEngine
-from src.mesh.gmsh_engine import GmshMeshGenerator, MeshQualityReport
+from src.analysis.openradioss_shock_runner import OpenRadiossShockRunner
+from src.cad.cadquery_engine import OpenCadEngine
+from src.mesh.gmsh_engine import GmshMeshGenerator
 from src.neural.doe_sampler import generate_latin_hypercube_samples
 
 logger = logging.getLogger(__name__)
@@ -75,9 +74,9 @@ class OpenCandidateEvaluation:
     payload_max_srs_g: float
     is_gevs_qualified: bool
     is_fully_qualified: bool
-    audit_notes: List[str] = field(default_factory=list)
+    audit_notes: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converts evaluation to dictionary."""
         return asdict(self)
 
@@ -85,7 +84,7 @@ class OpenCandidateEvaluation:
 class OpenSourceQualificationPipeline:
     """Deterministic, typed qualification pipeline built on open-source solvers."""
 
-    def __init__(self, output_dir: Optional[str | Path] = None) -> None:
+    def __init__(self, output_dir: str | Path | None = None) -> None:
         """Initializes the Open Source Qualification Pipeline.
 
         Args:
@@ -126,7 +125,7 @@ class OpenSourceQualificationPipeline:
         Returns:
             OpenCandidateEvaluation record.
         """
-        notes: List[str] = []
+        notes: list[str] = []
 
         # 1. DfAM Screening
         dfam_rep = self.cad_engine.validate_lpbf_dfam(
@@ -231,7 +230,7 @@ class OpenSourceQualificationPipeline:
         self,
         num_samples: int = 50,
         boundary_condition: str = "test_pod_flexible",
-    ) -> List[OpenCandidateEvaluation]:
+    ) -> list[OpenCandidateEvaluation]:
         """Executes full open-source screening over Latin Hypercube design samples.
 
         Args:
@@ -241,12 +240,10 @@ class OpenSourceQualificationPipeline:
         Returns:
             List of evaluated OpenCandidateEvaluation instances.
         """
-        logger.info(
-            "Starting Open Source Qualification Pipeline with %d samples...", num_samples
-        )
+        logger.info("Starting Open Source Qualification Pipeline with %d samples...", num_samples)
         samples = generate_latin_hypercube_samples(num_samples=num_samples, random_seed=42)
 
-        results: List[OpenCandidateEvaluation] = []
+        results: list[OpenCandidateEvaluation] = []
         for i, s in enumerate(samples, start=1):
             eval_res = self.evaluate_candidate(
                 candidate_id=f"OpenCand_{i:03d}",
@@ -276,8 +273,9 @@ class OpenSourceQualificationPipeline:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    )
     pipe = OpenSourceQualificationPipeline()
     res = pipe.run_pipeline(num_samples=10)
     logger.info("Evaluated %d candidates.", len(res))
-

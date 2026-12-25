@@ -5,7 +5,6 @@ and tool calls registered on the unified FastMCP server.
 """
 
 from pathlib import Path
-import pytest
 
 from mcp_servers.cubesat_mcp import (
     calculate_bloch_floquet_dispersion,
@@ -87,7 +86,9 @@ def test_mcp_open_tools_execution(tmp_path: Path) -> None:
 
     # 4. Bloch-Floquet tool
     bloch_res = calculate_bloch_floquet_dispersion(theta_deg=65.75, thickness_t=0.613)
-    assert bloch_res["has_target_bandgap"] is False  # Bragg gaps of mm-scale cells lie at tens of kHz
+    assert (
+        bloch_res["has_target_bandgap"] is False
+    )  # Bragg gaps of mm-scale cells lie at tens of kHz
 
     # 5. Separation shock tool
     shock_res = simulate_p_pod_ejection_shock_srs(cubesat_mass_kg=1.330)

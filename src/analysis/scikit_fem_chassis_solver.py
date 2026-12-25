@@ -29,8 +29,14 @@ from src.analysis.nasa_gevs_utils import evaluate_nasa_gevs_psd
 logger = logging.getLogger(__name__)
 G0_MM_S2 = 9806.65
 _VM_Q = np.array(
-    [[1.0, -0.5, -0.5, 0, 0, 0], [-0.5, 1.0, -0.5, 0, 0, 0], [-0.5, -0.5, 1.0, 0, 0, 0],
-     [0, 0, 0, 3.0, 0, 0], [0, 0, 0, 0, 3.0, 0], [0, 0, 0, 0, 0, 3.0]]
+    [
+        [1.0, -0.5, -0.5, 0, 0, 0],
+        [-0.5, 1.0, -0.5, 0, 0, 0],
+        [-0.5, -0.5, 1.0, 0, 0, 0],
+        [0, 0, 0, 3.0, 0, 0],
+        [0, 0, 0, 0, 3.0, 0],
+        [0, 0, 0, 0, 0, 3.0],
+    ]
 )
 
 
@@ -47,8 +53,18 @@ def _element_strain(b, u: np.ndarray) -> np.ndarray:
 
 
 # Config fields that fix the mesh, the P2 bases and the rail/frame matrices (masses cached at unit density)
-_INVARIANT_FIELDS = ("width_mm", "height_mm", "rail_side_mm", "panel_thickness_mm", "frame_height_mm", "n_div_xy",
-                     "n_div_z", "n_through_thickness", "solid_young_modulus_mpa", "solid_poisson_ratio")
+_INVARIANT_FIELDS = (
+    "width_mm",
+    "height_mm",
+    "rail_side_mm",
+    "panel_thickness_mm",
+    "frame_height_mm",
+    "n_div_xy",
+    "n_div_z",
+    "n_through_thickness",
+    "solid_young_modulus_mpa",
+    "solid_poisson_ratio",
+)
 
 
 def _stiffness_form(c: np.ndarray):
@@ -73,7 +89,9 @@ def _mass_form(rho: float):
     return mass
 
 
-@lru_cache(maxsize=1)  # shortcut: one chassis geometry at a time (the DoE); raise maxsize if scripts alternate meshes
+@lru_cache(
+    maxsize=1
+)  # shortcut: one chassis geometry at a time (the DoE); raise maxsize if scripts alternate meshes
 def _invariant_part(key: tuple):
     """Mesh, P2 bases, rail+frame stiffness and their unit-density mass matrices (independent of the panel cell)."""
     from skfem import Basis, ElementTetP2, ElementVector, asm
@@ -97,10 +115,22 @@ def _assemble(cfg: ChassisModelConfig):
     """Assembles K and M (P2): cached rail/frame part plus the panel regions, and returns the solver context."""
     from skfem import asm
 
-    cm, full, region_bases, k_mat, m_unit = _invariant_part(tuple(getattr(cfg, f) for f in _INVARIANT_FIELDS))
+    cm, full, region_bases, k_mat, m_unit = _invariant_part(
+        tuple(getattr(cfg, f) for f in _INVARIANT_FIELDS)
+    )
     mat = chassis_materials(cfg, cm)
-    region_c = {"rail": mat.c_rail, "frame": mat.c_rail, "panel_x": mat.c_panel_x, "panel_y": mat.c_panel_y}
-    region_rho = {"rail": mat.rho_rail, "frame": mat.rho_solid, "panel_x": mat.rho_panel, "panel_y": mat.rho_panel}
+    region_c = {
+        "rail": mat.c_rail,
+        "frame": mat.c_rail,
+        "panel_x": mat.c_panel_x,
+        "panel_y": mat.c_panel_y,
+    }
+    region_rho = {
+        "rail": mat.rho_rail,
+        "frame": mat.rho_solid,
+        "panel_x": mat.rho_panel,
+        "panel_y": mat.rho_panel,
+    }
 
     m_mat = sparse.csr_matrix((full.N, full.N))
     for name, m1 in m_unit.items():
@@ -120,7 +150,11 @@ def _assemble(cfg: ChassisModelConfig):
 
     k_spring = sparse.csr_matrix((full.N, full.N))
     if cfg.support == "guided_rails":
-        fixed_sets = [comp_dofs(2, cm.base_nodes), comp_dofs(0, cm.guide_x_nodes), comp_dofs(1, cm.guide_y_nodes)]
+        fixed_sets = [
+            comp_dofs(2, cm.base_nodes),
+            comp_dofs(0, cm.guide_x_nodes),
+            comp_dofs(1, cm.guide_y_nodes),
+        ]
     elif cfg.support == "elastic_guides":
         fixed_sets = [comp_dofs(2, cm.base_nodes)]
         guide = [comp_dofs(0, cm.guide_x_nodes), comp_dofs(1, cm.guide_y_nodes)]
@@ -179,7 +213,11 @@ def solve_chassis(
         op_inv = LinearOperator(k_ff.shape, matvec=lu.solve, dtype=k_ff.dtype)
         while True:
             lam, phi_f = eigsh(k_ff, k=k, M=m_ff, sigma=0.0, which="LM", OPinv=op_inv)
-            if not random_vibration or math.sqrt(lam.max()) / (2 * math.pi) >= f_cut_hz or k >= max_modes:
+            if (
+                not random_vibration
+                or math.sqrt(lam.max()) / (2 * math.pi) >= f_cut_hz
+                or k >= max_modes
+            ):
                 break
             k = min(2 * k, max_modes)
     order = np.argsort(lam)
@@ -203,7 +241,9 @@ def solve_chassis(
     w = 2 * math.pi * f
     psd = np.asarray(evaluate_nasa_gevs_psd(f), dtype=float)  # g^2/Hz
     # modal coordinates per unit base acceleration (mm/s^2 -> per g below)
-    h = -gamma[:, None] / (lam[:, None] - w[None, :] ** 2 + 2j * cfg.damping_ratio * omega[:, None] * w[None, :])
+    h = -gamma[:, None] / (
+        lam[:, None] - w[None, :] ** 2 + 2j * cfg.damping_ratio * omega[:, None] * w[None, :]
+    )
     # Static residual vector (mode-acceleration correction): quasi-static part of the truncated modes
     with threadpool_limits(limits=1):
         u_static = lu.solve(-load)
@@ -216,8 +256,12 @@ def solve_chassis(
     rel_acc = -(w**2) * (phi_f[payload].mean(axis=0) @ h)  # per unit base acceleration
     t_abs = 1.0 + rel_acc
     res.payload_psd_g2_hz = (np.abs(t_abs) ** 2 * psd).tolist()
-    base_grms = math.sqrt(np.trapezoid(psd, f))
+    base_grms = math.sqrt(np.trapezoid(psd, f))  # Integrated GEVS PSD RMS (~14.1356 G_rms)
     res.payload_grms = float(math.sqrt(np.trapezoid(np.abs(t_abs) ** 2 * psd, f)))
+    # NOTE (TCC-01): solve_chassis normalizes T by the integrated base PSD RMS (~14.1356 G_rms;
+    # gives T ≈ 1.0896 for x_star, used by F1_baselines). By contrast, evaluate_chassis_design
+    # normalizes transmissibility_ratio by the nominal GSFC-STD-7000B level 14.1 G_rms
+    # (T = 1.09235 for x_star in truth.json). Kept distinct here to preserve frozen truth.json.
     res.transmissibility = res.payload_grms / base_grms
 
     # modal covariance per g^2 of base acceleration: W_ij = int Re(H_i conj(H_j)) PSD df * g0^2 (avoid (m,m,nf) 15 GB alloc)
@@ -230,15 +274,23 @@ def solve_chassis(
     phi_full[free] = phi_f
     rail_nodes = np.unique(cm.mesh.t[:, cm.regions["rail"]])
     top = full.nodal_dofs[axis, rail_nodes[cm.mesh.p[2, rail_nodes] > cfg.height_mm - 1e-9]]
-    res.max_top_disp_3sigma_mm = 3.0 * float(np.sqrt(np.einsum("ni,ij,nj->n", phi_full[top], w_cov, phi_full[top], optimize=True).max()))
+    res.max_top_disp_3sigma_mm = 3.0 * float(
+        np.sqrt(np.einsum("ni,ij,nj->n", phi_full[top], w_cov, phi_full[top], optimize=True).max())
+    )
     peak, region, by_region = 0.0, "", {}
-    fields: dict = {"panel_strain_modal": {}, "panel_strain_cov": {}, "static_stress_per_g": {},
-                    "static_panel_strain_per_g": {}}
+    fields: dict = {
+        "panel_strain_modal": {},
+        "panel_strain_cov": {},
+        "static_stress_per_g": {},
+        "static_panel_strain_per_g": {},
+    }
     u_static_full = np.zeros(full.N)
     u_static_full[free] = u_static
     perm = [1, 0, 2, 4, 3, 5]  # panel_x material axes = RVE axes with x <-> y
     for name, (b, c) in bases.items():
-        eps = np.stack([_element_strain(b, phi_full[:, i]) for i in range(phi_f.shape[1])])  # (modes, 6, nel)
+        eps = np.stack(
+            [_element_strain(b, phi_full[:, i]) for i in range(phi_f.shape[1])]
+        )  # (modes, 6, nel)
         sig = np.einsum("ab,ibe->iae", c, eps)
         msq = np.einsum("iae,ab,jbe,ij->e", sig, _VM_Q, sig, w_cov, optimize=True)
         vm3 = 3.0 * float(np.sqrt(np.max(msq)))
@@ -251,23 +303,43 @@ def solve_chassis(
             if name.startswith("panel"):
                 e_rve = eps[:, perm] if name == "panel_x" else eps
                 fields["panel_strain_modal"][name] = e_rve
-                fields["panel_strain_cov"][name] = np.einsum("iae,ibe->eab", e_rve, np.einsum("ij,jbe->ibe", w_cov, e_rve), optimize=True)
-                fields["static_panel_strain_per_g"][name] = eps_s[perm] if name == "panel_x" else eps_s
+                fields["panel_strain_cov"][name] = np.einsum(
+                    "iae,ibe->eab", e_rve, np.einsum("ij,jbe->ibe", w_cov, e_rve), optimize=True
+                )
+                fields["static_panel_strain_per_g"][name] = (
+                    eps_s[perm] if name == "panel_x" else eps_s
+                )
     res.peak_3sigma_von_mises_mpa = peak
     res.peak_stress_region = region
     res.peak_3sigma_by_region = by_region
     # Equivalent von Mises stress PSD at the critical element: Re(s(f)^H Q s(f)) G_base(f)
     s_f = sig_crit.T @ h * G0_MM_S2  # (6, nf) stress per unit-g base acceleration
     res.stress_psd_freq_hz = f.tolist()
-    res.stress_psd_mpa2_hz = (np.real(np.einsum("af,ab,bf->f", s_f.conj(), _VM_Q, s_f)) * psd).tolist()
+    res.stress_psd_mpa2_hz = (
+        np.real(np.einsum("af,ab,bf->f", s_f.conj(), _VM_Q, s_f)) * psd
+    ).tolist()
     if keep_fields:
-        reaction = (k_mat - k_spring) @ u_static_full + m_mat @ r  # support forces: fixed DOFs and guide springs
+        reaction = (
+            k_mat - k_spring
+        ) @ u_static_full + m_mat @ r  # support forces: fixed DOFs and guide springs
         support = np.union1d(fixed, k_spring.nonzero()[0])
-        fields.update(c_panel_rve_axes=mat.c_panel_y, h=h, freq_hz=f, base_psd_g2_hz=psd, w_cov=w_cov,
-                      static_reaction_per_unit_accel=float(r[support] @ reaction[support]))
+        fields.update(
+            c_panel_rve_axes=mat.c_panel_y,
+            h=h,
+            freq_hz=f,
+            base_psd_g2_hz=psd,
+            w_cov=w_cov,
+            static_reaction_per_unit_accel=float(r[support] @ reaction[support]),
+        )
         res.fields = fields
-    logger.info("Chassis FEA: f1=%.1f Hz, Grms=%.3f g (T=%.3f), 3sigma_vm=%.2f MPa in %s",
-                res.frequencies_hz[0], res.payload_grms, res.transmissibility, peak, region)
+    logger.info(
+        "Chassis FEA: f1=%.1f Hz, Grms=%.3f g (T=%.3f), 3sigma_vm=%.2f MPa in %s",
+        res.frequencies_hz[0],
+        res.payload_grms,
+        res.transmissibility,
+        peak,
+        region,
+    )
     return res
 
 
@@ -292,10 +364,17 @@ def evaluate_chassis_design(
     from src.core.geometry import calculate_relative_density, validate_dfam_constraints
 
     if height_h <= length_l * math.sin(math.radians(theta_deg)):
-        raise ValueError(f"Undefined cell: h={height_h:.3f} <= l sin(theta)={length_l * math.sin(math.radians(theta_deg)):.3f}")
+        raise ValueError(
+            f"Undefined cell: h={height_h:.3f} <= l sin(theta)={length_l * math.sin(math.radians(theta_deg)):.3f}"
+        )
     cfg = ChassisModelConfig(
-        theta_deg=theta_deg, thickness_t_mm=thickness_t, length_l_mm=length_l, height_h_mm=height_h,
-        n_div_xy=n_div_xy, n_div_z=n_div_z, homogenization_mesh=homogenization_mesh,
+        theta_deg=theta_deg,
+        thickness_t_mm=thickness_t,
+        length_l_mm=length_l,
+        height_h_mm=height_h,
+        n_div_xy=n_div_xy,
+        n_div_z=n_div_z,
+        homogenization_mesh=homogenization_mesh,
     )
     res = solve_chassis(cfg, n_modes=n_modes)
     is_dfam, _ = validate_dfam_constraints(theta_deg, thickness_t, length_l, height_h)
@@ -304,13 +383,18 @@ def evaluate_chassis_design(
         "thickness_t": thickness_t,
         "length_l": length_l,
         "height_h": height_h,
-        "relative_density": float(calculate_relative_density(theta_deg, thickness_t, length_l, height_h)),
+        "relative_density": float(
+            calculate_relative_density(theta_deg, thickness_t, length_l, height_h)
+        ),
         "relative_density_voxel": res.panel_relative_density,
         "is_dfam_valid": bool(is_dfam),
         "m_structural_kg": res.structural_mass_kg,
         "first_natural_freq_hz": res.frequencies_hz[0],
         "peak_3sigma_stress_mpa": res.peak_3sigma_von_mises_mpa,
         "payload_grms": res.payload_grms,
+        # NOTE (TCC-01): Normalized by the nominal GSFC-STD-7000B 14.1 G_rms level
+        # (T = 1.09235 for x_star, matching truth.json and the DoE table). See solve_chassis()
+        # for res.transmissibility, which divides by the integrated PSD RMS (~14.1356 G_rms).
         "transmissibility_ratio": res.payload_grms / 14.1,
         "effective_mass_z_captured": float(np.sum(res.effective_mass_fraction_z)),
         "execution_mode": "scikit_fem_p2",

@@ -6,12 +6,11 @@ under NASA GEVS random vibration spectrums.
 """
 
 import logging
-from typing import Any, Dict
 
 logger = logging.getLogger(__name__)
 
 # Standard materials database for CubeSat prototyping and flight structures
-MATERIAL_DATABASE: Dict[str, Dict[str, float]] = {
+MATERIAL_DATABASE: dict[str, dict[str, float]] = {
     "AlSi10Mg": {
         "solid_modulus_gpa": 68.0,
         "solid_yield_strength_mpa": 230.0,

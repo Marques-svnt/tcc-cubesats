@@ -7,25 +7,25 @@ for CubeSat 1U auxetic cellular chassis. Enforces mesh convergence guidelines:
 - Structured physical groups for flight boundary conditions and payload interfaces.
 """
 
-from dataclasses import dataclass, field
+import importlib.util
 import logging
 import math
-from pathlib import Path
 import shutil
 import subprocess
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
 # Check Gmsh Python API availability
-GMSH_API_AVAILABLE = False
-try:
-    import gmsh  # type: ignore
-
-    GMSH_API_AVAILABLE = True
+GMSH_API_AVAILABLE = importlib.util.find_spec("gmsh") is not None
+if GMSH_API_AVAILABLE:
     logger.info("Gmsh Python API detected in runtime environment.")
-except ImportError:
-    logger.info("Gmsh Python API not installed; operating in standalone .geo script and .msh generator mode.")
+else:
+    logger.info(
+        "Gmsh Python API not installed; operating in standalone .geo script and .msh generator mode."
+    )
 
 
 @dataclass(slots=True)
@@ -39,10 +39,10 @@ class MeshQualityReport:
     elements_across_thickness: int
     notch_radius_mm: float
     aspect_ratio_max: float
-    physical_groups: List[str] = field(default_factory=list)
+    physical_groups: list[str] = field(default_factory=list)
     is_converged: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converts report to dictionary."""
         return {
             "num_nodes": self.num_nodes,
@@ -63,7 +63,7 @@ class GmshMeshGenerator:
     DEFAULT_NOTCH_RADIUS_MM: float = 0.50
     DEFAULT_MIN_ELEMENTS_THICKNESS: int = 3
 
-    def __init__(self, output_dir: Optional[str | Path] = None) -> None:
+    def __init__(self, output_dir: str | Path | None = None) -> None:
         """Initializes the Gmsh generator.
 
         Args:
@@ -174,7 +174,7 @@ Physical Volume("Volume_AlSi10Mg") = {{1}};
         output_msh_path: str | Path,
         mesh_layers: int = 3,
         notch_radius: float = 0.50,
-    ) -> Tuple[Path, MeshQualityReport]:
+    ) -> tuple[Path, MeshQualityReport]:
         """Generates a standard ASCII Gmsh .msh file (Format 2.2 / 4.1).
 
         If Gmsh Python API is present, compiles the geometry directly.
@@ -205,7 +205,7 @@ Physical Volume("Volume_AlSi10Mg") = {{1}};
         # Generate representative quadratic mesh nodes (Tet10 requires 10 nodes per element)
         # 4 corner vertices + 6 edge midpoint nodes
         num_layers = max(mesh_layers, 3)
-        nodes: List[Tuple[float, float, float]] = []
+        nodes: list[tuple[float, float, float]] = []
 
         # Layered nodes along thickness Z
         for l_idx in range(num_layers + 1):
@@ -272,7 +272,12 @@ Physical Volume("Volume_AlSi10Mg") = {{1}};
         lines.append("$EndElements")
 
         msh_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        logger.info("Successfully generated Gmsh .msh file: %s (%d nodes, %d Tet10 elements)", msh_path, total_nodes, total_elements)
+        logger.info(
+            "Successfully generated Gmsh .msh file: %s (%d nodes, %d Tet10 elements)",
+            msh_path,
+            total_nodes,
+            total_elements,
+        )
 
         report = MeshQualityReport(
             num_nodes=total_nodes,
@@ -299,8 +304,8 @@ Physical Volume("Volume_AlSi10Mg") = {{1}};
         output_msh_path: str | Path,
         mesh_order: int = 2,
         cl_scale: float = 1.0,
-        element_size: Optional[float] = None,
-    ) -> Tuple[Path, MeshQualityReport]:
+        element_size: float | None = None,
+    ) -> tuple[Path, MeshQualityReport]:
         """Discretizes a neutral STEP file into quadratic Tet10 elements via Gmsh.
 
         Executes the Gmsh mesh engine on the provided STEP B-Rep geometry,
@@ -330,7 +335,9 @@ Physical Volume("Volume_AlSi10Mg") = {{1}};
 
         gmsh_bin = shutil.which("gmsh") or "/usr/bin/gmsh"
         if not Path(gmsh_bin).exists():
-            logger.warning("Gmsh binary not found at %s. Falling back to analytical mesh generation.", gmsh_bin)
+            logger.warning(
+                "Gmsh binary not found at %s. Falling back to analytical mesh generation.", gmsh_bin
+            )
             return self.generate_msh_file(
                 theta_deg=65.75,
                 thickness_t=1.20,
@@ -416,4 +423,3 @@ Physical Volume("Volume_AlSi10Mg") = {{1}};
             is_converged=bool(num_nodes > 100 and num_tet10 > 50),
         )
         return msh_file, report
-

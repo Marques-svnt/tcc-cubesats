@@ -3,9 +3,16 @@
 PY := .venv/bin/python
 EXPORTS := export_fuv_macros export_artigo_I_artifacts export_eaai_artifacts export_springer_brief_artifacts
 
-.PHONY: check exports eaai-submission
+.PHONY: check exports eaai-submission lint test
 exports:
 	for m in $(EXPORTS); do $(PY) -m scripts.$$m || exit 1; done
+
+lint:
+	ruff check src tests
+	ruff format --check src tests
+
+test:
+	.venv/bin/pytest -q
 
 check: exports
 	.venv/bin/pytest tests/test_truth_json.py tests/test_fuv_macros.py tests/test_artigo_I_artifacts.py \

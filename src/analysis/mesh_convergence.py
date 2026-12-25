@@ -7,7 +7,9 @@ import numpy as np
 from scipy.optimize import brentq
 
 
-def richardson_extrapolation(n_elements: Sequence[float], values: Sequence[float], safety_factor: float = 1.25) -> dict:
+def richardson_extrapolation(
+    n_elements: Sequence[float], values: Sequence[float], safety_factor: float = 1.25
+) -> dict:
     """Observed order, extrapolated value and GCI from the three finest of a mesh sequence.
 
     The characteristic size is ``h = 1 / n``; refinement ratios may differ between levels (the
@@ -29,20 +31,46 @@ def richardson_extrapolation(n_elements: Sequence[float], values: Sequence[float
     (n3, f3), (n2, f2), (n1, f1) = pairs  # 1 = finest
     r21, r32 = n1 / n2, n2 / n3
     e21, e32 = f2 - f1, f3 - f2
-    out = {"n_used": [n3, n2, n1], "values_used": [f3, f2, f1], "r21": r21, "r32": r32,
-           "relative_error_fine": abs(e21 / f1) if f1 else math.nan}
+    out = {
+        "n_used": [n3, n2, n1],
+        "values_used": [f3, f2, f1],
+        "r21": r21,
+        "r32": r32,
+        "relative_error_fine": abs(e21 / f1) if f1 else math.nan,
+    }
     if e21 == 0.0 or e32 == 0.0 or e32 / e21 <= 0.0:
-        return {**out, "monotonic": False, "observed_order": math.nan, "extrapolated": math.nan, "gci_fine": math.nan}
+        return {
+            **out,
+            "monotonic": False,
+            "observed_order": math.nan,
+            "extrapolated": math.nan,
+            "gci_fine": math.nan,
+        }
 
-    def residual(p: float) -> float:  # e32/e21 = r21^p (r32^p - 1) / (r21^p - 1) for f = f_exact + c h^p
+    def residual(
+        p: float,
+    ) -> float:  # e32/e21 = r21^p (r32^p - 1) / (r21^p - 1) for f = f_exact + c h^p
         return math.log(e32 / e21) - p * math.log(r21) - math.log((r32**p - 1.0) / (r21**p - 1.0))
 
-    grid = [10.0 ** k for k in np.linspace(-3.0, 1.3, 87)]
+    grid = [10.0**k for k in np.linspace(-3.0, 1.3, 87)]
     res = [residual(p) for p in grid]
-    brackets = [(a, b) for a, b, ra, rb in zip(grid, grid[1:], res, res[1:], strict=False) if ra * rb <= 0.0]
+    brackets = [
+        (a, b) for a, b, ra, rb in zip(grid, grid[1:], res, res[1:], strict=False) if ra * rb <= 0.0
+    ]
     p = brentq(residual, *brackets[0], xtol=1e-14) if brackets else math.nan
     if math.isnan(p):
-        return {**out, "monotonic": True, "observed_order": math.nan, "extrapolated": math.nan, "gci_fine": math.nan}
+        return {
+            **out,
+            "monotonic": True,
+            "observed_order": math.nan,
+            "extrapolated": math.nan,
+            "gci_fine": math.nan,
+        }
     f_ext = (r21**p * f1 - f2) / (r21**p - 1.0)
-    return {**out, "monotonic": True, "observed_order": p, "extrapolated": f_ext,
-            "gci_fine": safety_factor * abs(e21 / f1) / (r21**p - 1.0)}
+    return {
+        **out,
+        "monotonic": True,
+        "observed_order": p,
+        "extrapolated": f_ext,
+        "gci_fine": safety_factor * abs(e21 / f1) / (r21**p - 1.0),
+    }

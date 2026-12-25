@@ -86,6 +86,7 @@ docs/referencias/
 
 # --- Saídas Temporárias e Scratch de Agentes ---
 scratch/
+.scratch/
 temp/
 logs/*.log
 

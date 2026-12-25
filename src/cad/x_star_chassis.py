@@ -50,7 +50,11 @@ def wall_segments(
     """
     th = math.radians(theta_deg)
     lc, ls = length_l * math.cos(th), length_l * math.sin(th)
-    motif = [((0.0, 0.0), (0.0, height_h)), ((0.0, height_h), (lc, height_h - ls)), ((0.0, 0.0), (lc, ls))]
+    motif = [
+        ((0.0, 0.0), (0.0, height_h)),
+        ((0.0, height_h), (lc, height_h - ls)),
+        ((0.0, 0.0), (lc, ls)),
+    ]
     a1, a2 = (lc, height_h - ls), (lc, ls - height_h)
     n_max = int(max(s_max / lc, z_max / abs(height_h - ls))) + 3
     segs = []
@@ -59,7 +63,12 @@ def wall_segments(
             sh = (n1 * a1[0] + n2 * a2[0], n1 * a1[1] + n2 * a2[1])
             for p0, p1 in motif:
                 a, b = (p0[0] + sh[0], p0[1] + sh[1]), (p1[0] + sh[0], p1[1] + sh[1])
-                if max(a[0], b[0]) >= 0 and min(a[0], b[0]) <= s_max and max(a[1], b[1]) >= 0 and min(a[1], b[1]) <= z_max:
+                if (
+                    max(a[0], b[0]) >= 0
+                    and min(a[0], b[0]) <= s_max
+                    and max(a[1], b[1]) >= 0
+                    and min(a[1], b[1]) <= z_max
+                ):
                     segs.append((a, b))
     return segs
 
@@ -78,14 +87,20 @@ def _panel(cfg: ChassisModelConfig, theta: float, t: float, length: float, h: fl
         d = math.hypot(b[0] - a[0], b[1] - a[1])
         ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
         # pattern z is absolute (chassis base = 0): shift down by the frame height to the window frame
-        slot = Pos((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - z0) * Rot(Z=ang) * SlotCenterToCenter(d, t)
+        slot = (
+            Pos((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - z0) * Rot(Z=ang) * SlotCenterToCenter(d, t)
+        )
         walls.append(extrude(slot, amount=cfg.panel_thickness_mm))
-    wall = walls[0].fuse(*walls[1:])  # one general fuse (~1 min); sequential sketch adds are far slower
+    wall = walls[0].fuse(
+        *walls[1:]
+    )  # one general fuse (~1 min); sequential sketch adds are far slower
     window = Box(s_max, z_max, cfg.panel_thickness_mm, align=(Align.MIN, Align.MIN, Align.MIN))
     return Part(wall & window)
 
 
-def build_x_star_chassis(cfg: ChassisModelConfig) -> tuple[Part, list[tuple[tuple[float, float], tuple[float, float]]]]:
+def build_x_star_chassis(
+    cfg: ChassisModelConfig,
+) -> tuple[Part, list[tuple[tuple[float, float], tuple[float, float]]]]:
     """Builds the chassis solid for the cell (theta, t, l, h) stored in ``cfg``.
 
     Args:
@@ -94,7 +109,13 @@ def build_x_star_chassis(cfg: ChassisModelConfig) -> tuple[Part, list[tuple[tupl
     Returns:
         The fused solid and the wall centerlines used (for the overhang check).
     """
-    w, hh, r, tp, fh = cfg.width_mm, cfg.height_mm, cfg.rail_side_mm, cfg.panel_thickness_mm, cfg.frame_height_mm
+    w, hh, r, tp, fh = (
+        cfg.width_mm,
+        cfg.height_mm,
+        cfg.rail_side_mm,
+        cfg.panel_thickness_mm,
+        cfg.frame_height_mm,
+    )
     mn = (Align.MIN, Align.MIN, Align.MIN)
     solid = Part()
     for x in (0.0, w - r):
@@ -136,8 +157,11 @@ def main() -> dict[str, Any]:
     truth = json.loads((ROOT / "truth.json").read_text(encoding="utf-8"))
     xs, mat = truth["x_star"], truth["material"]
     cfg = ChassisModelConfig(
-        theta_deg=xs["theta_deg"], thickness_t_mm=xs["thickness_t"], length_l_mm=xs["length_l"],
-        height_h_mm=xs["height_h"], solid_density_kg_m3=mat["density_kg_m3"],
+        theta_deg=xs["theta_deg"],
+        thickness_t_mm=xs["thickness_t"],
+        length_l_mm=xs["length_l"],
+        height_h_mm=xs["height_h"],
+        solid_density_kg_m3=mat["density_kg_m3"],
     )
     solid, segs = build_x_star_chassis(cfg)
     rep = verify(solid, segs, cfg, xs["m_structural_kg"])

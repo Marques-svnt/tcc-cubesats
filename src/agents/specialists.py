@@ -4,13 +4,11 @@ Implements CadDfamAgent, NeuralSurrogateAgent, GevsQualifierAgent,
 and GroundTruthFeaAgent with structured logging and audit trailing.
 """
 
-from datetime import datetime, timezone
-import json
 import logging
-import os
 import math
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
 
 import numpy as np
 import torch
@@ -29,11 +27,11 @@ from src.neural.surrogate_model import (
 logger = logging.getLogger(__name__)
 
 # Global singletons for surrogate model and scaler to ensure sub-millisecond latency
-_SURROGATE_MODEL: Optional[CubeSatSurrogateResNet] = None
-_SURROGATE_SCALER: Optional[SurrogateDatasetScaler] = None
+_SURROGATE_MODEL: CubeSatSurrogateResNet | None = None
+_SURROGATE_SCALER: SurrogateDatasetScaler | None = None
 
 
-def get_surrogate_artifacts() -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetScaler]:
+def get_surrogate_artifacts() -> tuple[CubeSatSurrogateResNet, SurrogateDatasetScaler]:
     """Retrieves or lazily initializes the trained surrogate model and scaler.
 
     Returns:
@@ -52,8 +50,12 @@ def get_surrogate_artifacts() -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetS
         members = []
         for pt in sorted(ens_dir.glob("member_*.pt")):
             m = CubeSatSurrogateResNet(input_dim=5, output_dim=3, hidden_dim=64, num_blocks=2)
-            m.load_state_dict(torch.load(str(pt), weights_only=True, map_location=torch.device("cpu")))
-            members.append((m.eval(), SurrogateDatasetScaler.load_json(str(pt.with_suffix(".json")))))
+            m.load_state_dict(
+                torch.load(str(pt), weights_only=True, map_location=torch.device("cpu"))
+            )
+            members.append(
+                (m.eval(), SurrogateDatasetScaler.load_json(str(pt.with_suffix(".json"))))
+            )
         ens = SurrogateEnsemble(members).eval()
         _SURROGATE_MODEL, _SURROGATE_SCALER = ens, ens.identity_scaler()
         logger.info("Loaded %d-member surrogate ensemble.", len(members))
@@ -77,8 +79,8 @@ def get_surrogate_artifacts() -> Tuple[CubeSatSurrogateResNet, SurrogateDatasetS
 
 
 def _record_audit_event(
-    state: CubeSatState, agent_name: str, action: str, details: Dict[str, Any]
-) -> Dict[str, Any]:
+    state: CubeSatState, agent_name: str, action: str, details: dict[str, Any]
+) -> dict[str, Any]:
     """Creates a structured audit trail event with UTC timestamp.
 
     Args:
@@ -91,7 +93,7 @@ def _record_audit_event(
         Audit record dict.
     """
     return {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "candidate_id": state.get("candidate_id", "unknown"),
         "agent": agent_name,
         "action": action,
@@ -99,7 +101,7 @@ def _record_audit_event(
     }
 
 
-def cad_dfam_agent(state: CubeSatState) -> Dict[str, Any]:
+def cad_dfam_agent(state: CubeSatState) -> dict[str, Any]:
     """Audits geometric candidate for L-PBF metal additive manufacturing constraints.
 
     Evaluates:
@@ -148,7 +150,9 @@ def cad_dfam_agent(state: CubeSatState) -> Dict[str, Any]:
     trail.append(audit_entry)
 
     new_status = "PENDING" if is_valid else "REJECTED_DFAM"
-    logger.info("CadDfamAgent evaluated candidate %s: valid=%s", state.get("candidate_id"), is_valid)
+    logger.info(
+        "CadDfamAgent evaluated candidate %s: valid=%s", state.get("candidate_id"), is_valid
+    )
 
     return {
         "dfam_valid": is_valid,
@@ -158,7 +162,7 @@ def cad_dfam_agent(state: CubeSatState) -> Dict[str, Any]:
     }
 
 
-def neural_surrogate_agent(state: CubeSatState) -> Dict[str, Any]:
+def neural_surrogate_agent(state: CubeSatState) -> dict[str, Any]:
     """Runs sub-millisecond elastodynamic inference using Physics-Guided ResNet.
 
     Predicts:
@@ -226,7 +230,7 @@ def neural_surrogate_agent(state: CubeSatState) -> Dict[str, Any]:
     }
 
 
-def gevs_qualifier_agent(state: CubeSatState) -> Dict[str, Any]:
+def gevs_qualifier_agent(state: CubeSatState) -> dict[str, Any]:
     """Evaluates spaceflight structural qualification against NASA GSFC-STD-7000A.
 
     Criteria:
@@ -316,7 +320,7 @@ def gevs_qualifier_agent(state: CubeSatState) -> Dict[str, Any]:
     }
 
 
-def ground_truth_fea_agent(state: CubeSatState) -> Dict[str, Any]:
+def ground_truth_fea_agent(state: CubeSatState) -> dict[str, Any]:
     """Executes high-order FEA verification on fully qualified design candidates.
 
     Serves as the high-fidelity confirmation gate using AnsysBatchRunner.

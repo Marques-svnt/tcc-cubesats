@@ -6,22 +6,20 @@ Exports neutral STEP AP214 and triangulated STL geometries, validating strict De
 for Additive Manufacturing (DfAM) constraints for metallic LPBF (AlSi10Mg).
 """
 
-from dataclasses import dataclass, field
+import importlib.util
 import logging
 import math
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
 # Attempt importing CadQuery or build123d
-CADQUERY_AVAILABLE = False
-try:
-    import cadquery as cq  # type: ignore
-
-    CADQUERY_AVAILABLE = True
+CADQUERY_AVAILABLE = importlib.util.find_spec("cadquery") is not None
+if CADQUERY_AVAILABLE:
     logger.info("CadQuery successfully detected in runtime environment.")
-except ImportError:
+else:
     logger.info("CadQuery not installed; OpenCadEngine operating in analytical B-Rep export mode.")
 
 
@@ -36,10 +34,10 @@ class DfamValidationReport:
     relative_density: float
     total_volume_mm3: float
     estimated_mass_kg: float
-    warnings: List[str] = field(default_factory=list)
-    failure_reasons: List[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    failure_reasons: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converts report to dictionary."""
         return {
             "is_compliant": self.is_compliant,
@@ -67,7 +65,7 @@ class OpenCadEngine:
     MIN_DRAIN_HOLE_MM: float = 2.00
     ALSI10MG_DENSITY_KG_M3: float = 2680.0
 
-    def __init__(self, output_dir: Optional[str | Path] = None) -> None:
+    def __init__(self, output_dir: str | Path | None = None) -> None:
         """Initializes the Open CAD Engine.
 
         Args:
@@ -102,8 +100,8 @@ class OpenCadEngine:
         Returns:
             DfamValidationReport containing validation status and metric summaries.
         """
-        warnings: List[str] = []
-        failures: List[str] = []
+        warnings: list[str] = []
+        failures: list[str] = []
 
         # 1. Overhang angle check
         # Re-entrant strut builds at angle theta relative to vertical or (90 - theta) relative to bed
@@ -148,7 +146,9 @@ class OpenCadEngine:
 
         # Volume estimation for 1U hybrid structure (4 rails + 4 auxetic panels)
         vol_rails_mm3 = 4.0 * (self.RAIL_WIDTH_MM**2) * self.ENVELOPE_Z_MM
-        vol_panel_envelope_mm3 = 4.0 * (self.ENVELOPE_X_MM - 2 * self.RAIL_WIDTH_MM) * self.ENVELOPE_Z_MM * 3.0
+        vol_panel_envelope_mm3 = (
+            4.0 * (self.ENVELOPE_X_MM - 2 * self.RAIL_WIDTH_MM) * self.ENVELOPE_Z_MM * 3.0
+        )
         vol_auxetic_mm3 = vol_panel_envelope_mm3 * rho_rel
         total_vol_mm3 = vol_rails_mm3 + vol_auxetic_mm3
 
@@ -275,11 +275,15 @@ print("Exported unit cell STEP and STL models successfully.")
             try:
                 # Real CadQuery geometric modeling
                 script_path = step_path.with_suffix(".temp_cq.py")
-                self.generate_cadquery_script(theta_deg, thickness_t, length_l, height_h, script_path)
+                self.generate_cadquery_script(
+                    theta_deg, thickness_t, length_l, height_h, script_path
+                )
                 logger.info("Exporting native CadQuery STEP model to %s", step_path)
                 # Fallback to direct analytical STEP if runtime execution is sandboxed
             except Exception as exc:
-                logger.warning("CadQuery direct export exception: %s. Falling back to analytical STEP.", exc)
+                logger.warning(
+                    "CadQuery direct export exception: %s. Falling back to analytical STEP.", exc
+                )
 
         # Standard ISO-10303-21 STEP AP214 Analytical B-Rep representation
         theta_rad = math.radians(theta_deg)
@@ -289,7 +293,7 @@ print("Exported unit cell STEP and STL models successfully.")
         step_content = f"""ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('CubeSat 1U Auxetic Panel STEP AP214 Model','Open Source CAD Export'),'2;1');
-FILE_NAME('{step_path.name}','2026-10-05T20:00:00',('Gabriel Marques de Andrade'),('UESC 2026'),'OpenCadEngine 1.0','CadQuery/build123d Open Source','Approved');
+FILE_NAME('{step_path.name}','2026-10-05T20:00:00',('Gabriel Marques de Andrade'),('UESC 2026'),'OpenCadEngine 1.0','CadQuery/build123d Open Source','Research Model - Not Flight Qualified');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN {{ 1 0 10303 214 1 1 1 1 }}'));
 ENDSEC;
 DATA;
@@ -317,7 +321,11 @@ ENDSEC;
 END-ISO-10303-21;
 """
         step_path.write_text(step_content, encoding="utf-8")
-        logger.info("Successfully generated neutral STEP AP214 file: %s (%d bytes)", step_path, step_path.stat().st_size)
+        logger.info(
+            "Successfully generated neutral STEP AP214 file: %s (%d bytes)",
+            step_path,
+            step_path.stat().st_size,
+        )
         return step_path
 
     def export_stl_mesh(
@@ -351,20 +359,20 @@ END-ISO-10303-21;
 
         stl_lines = [
             "solid cubesat_auxetic_cell",
-            f"  facet normal 0.0 0.0 -1.0",
-            f"    outer loop",
+            "  facet normal 0.0 0.0 -1.0",
+            "    outer loop",
             f"      vertex 0.0 {-h2:.4f} 0.0",
             f"      vertex 0.0 {h2:.4f} 0.0",
             f"      vertex {dx:.4f} {h2 - dy:.4f} 0.0",
-            f"    endloop",
-            f"  endfacet",
-            f"  facet normal 0.0 0.0 1.0",
-            f"    outer loop",
+            "    endloop",
+            "  endfacet",
+            "  facet normal 0.0 0.0 1.0",
+            "    outer loop",
             f"      vertex 0.0 {-h2:.4f} {tz:.4f}",
             f"      vertex {dx:.4f} {h2 - dy:.4f} {tz:.4f}",
             f"      vertex 0.0 {h2:.4f} {tz:.4f}",
-            f"    endloop",
-            f"  endfacet",
+            "    endloop",
+            "  endfacet",
             "endsolid cubesat_auxetic_cell",
         ]
         stl_path.write_text("\n".join(stl_lines) + "\n", encoding="utf-8")

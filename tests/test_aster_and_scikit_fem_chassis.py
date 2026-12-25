@@ -28,21 +28,32 @@ def test_chassis_mesh_regions_have_exact_volumes() -> None:
     assert np.isclose(vol[mesh.regions["rail"]].sum(), rail_vol, rtol=1e-9)
     span = cfg.width_mm - 2 * cfg.rail_side_mm
     panel_vol = 4 * cfg.panel_thickness_mm * span * (cfg.height_mm - 2 * cfg.frame_height_mm)
-    assert np.isclose(vol[mesh.regions["panel_x"]].sum() + vol[mesh.regions["panel_y"]].sum(), panel_vol, rtol=1e-9)
+    assert np.isclose(
+        vol[mesh.regions["panel_x"]].sum() + vol[mesh.regions["panel_y"]].sum(),
+        panel_vol,
+        rtol=1e-9,
+    )
 
 
 def test_modal_mass_matches_model_mass_and_f1_above_gevs_floor() -> None:
     """Invariant: r^T M r for a rigid z translation equals the structural + payload mass."""
     cfg = ChassisModelConfig(**COARSE)
     res = solve_chassis(cfg, n_modes=6, random_vibration=False)
-    assert np.isclose(res.rigid_body_mass_kg, res.structural_mass_kg + cfg.payload_mass_kg, rtol=1e-9)
+    assert np.isclose(
+        res.rigid_body_mass_kg, res.structural_mass_kg + cfg.payload_mass_kg, rtol=1e-9
+    )
     f = np.asarray(res.frequencies_hz)
     assert np.all(np.diff(f) >= 0.0) and f[0] > 90.0
 
 
 def test_random_vibration_of_near_rigid_chassis_transmits_base_input() -> None:
     """Invariant: when all modes are far above 2000 Hz the payload follows the base (T -> 1)."""
-    cfg = ChassisModelConfig(**COARSE, solid_young_modulus_mpa=6.8e8, panel_c_matrix_mpa=_isotropic_panel(6.8e8), panel_relative_density=1.0)
+    cfg = ChassisModelConfig(
+        **COARSE,
+        solid_young_modulus_mpa=6.8e8,
+        panel_c_matrix_mpa=_isotropic_panel(6.8e8),
+        panel_relative_density=1.0,
+    )
     res = solve_chassis(cfg, n_modes=6)
     assert res.frequencies_hz[0] > 10_000.0
     assert abs(res.transmissibility - 1.0) < 0.02
@@ -56,7 +67,9 @@ def test_random_vibration_outputs_are_positive() -> None:
     assert res.peak_3sigma_von_mises_mpa > 0.0
 
 
-@pytest.mark.skipif(shutil.which("docker") is None, reason="Code_Aster runs in Docker via run_aster")
+@pytest.mark.skipif(
+    shutil.which("docker") is None, reason="Code_Aster runs in Docker via run_aster"
+)
 def test_code_aster_modal_matches_scikit_fem_on_same_mesh(tmp_path) -> None:
     """Verification: Code_Aster TETRA10 and scikit-fem P2 on the same mesh give the same modes."""
     from src.analysis.code_aster_runner import run_chassis_modal_aster
@@ -71,13 +84,17 @@ def test_doe_sample_row_is_schema_valid() -> None:
     """A real-FEA DoE row passes the Pandera contract and carries positive physical outputs."""
     import pandas as pd
 
-    from src.core.schemas import CubeSatFeaDatasetSchema
     from src.analysis.scikit_fem_chassis_solver import evaluate_chassis_design
+    from src.core.schemas import CubeSatFeaDatasetSchema
 
-    row = evaluate_chassis_design(62.0, 0.8, 7.0, 16.0, n_div_xy=3, n_div_z=6, homogenization_mesh=16)
+    row = evaluate_chassis_design(
+        62.0, 0.8, 7.0, 16.0, n_div_xy=3, n_div_z=6, homogenization_mesh=16
+    )
     df = CubeSatFeaDatasetSchema.validate(pd.DataFrame([row]))
     assert df["first_natural_freq_hz"].iloc[0] > 0.0 and df["payload_grms"].iloc[0] > 0.0
-    assert np.isclose(df["transmissibility_ratio"].iloc[0], df["payload_grms"].iloc[0] / 14.1, rtol=1e-6)
+    assert np.isclose(
+        df["transmissibility_ratio"].iloc[0], df["payload_grms"].iloc[0] / 14.1, rtol=1e-6
+    )
 
 
 def test_doe_sample_rejects_undefined_cell() -> None:
@@ -92,10 +109,16 @@ def test_residual_static_correction_makes_response_insensitive_to_truncation() -
     """Invariant: the modal basis is enlarged to 4 kHz and closed by the static residual, so the
     requested number of modes (6 vs 40) does not change the payload response."""
     # compliant non-crossing panel: the first modes are all panel modes, the axial modes lie far above
-    cfg = ChassisModelConfig(**COARSE, thickness_t_mm=0.8, length_l_mm=7.0, height_h_mm=16.0, homogenization_mesh=16)
+    cfg = ChassisModelConfig(
+        **COARSE, thickness_t_mm=0.8, length_l_mm=7.0, height_h_mm=16.0, homogenization_mesh=16
+    )
     few, many = solve_chassis(cfg, n_modes=6), solve_chassis(cfg, n_modes=40)
     assert abs(few.transmissibility - many.transmissibility) / many.transmissibility < 0.01
-    assert abs(few.peak_3sigma_von_mises_mpa - many.peak_3sigma_von_mises_mpa) / many.peak_3sigma_von_mises_mpa < 0.05
+    assert (
+        abs(few.peak_3sigma_von_mises_mpa - many.peak_3sigma_von_mises_mpa)
+        / many.peak_3sigma_von_mises_mpa
+        < 0.05
+    )
 
 
 def test_payload_psd_integrates_to_payload_grms() -> None:

@@ -5,7 +5,6 @@ mechanical stop impact acceleration, and NASA GSFC-STD-7000A SRS (Q=10).
 """
 
 from pathlib import Path
-import pytest
 
 from src.analysis.openradioss_shock_runner import OpenRadiossShockRunner
 

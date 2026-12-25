@@ -2,7 +2,6 @@
 
 import csv
 from pathlib import Path
-import pytest
 
 from src.analysis.ansys_batch_runner import (
     AnsysBatchRunner,
@@ -21,7 +20,9 @@ def test_generate_apdl_modal_script(tmp_path: Path) -> None:
         "height_h": 9.0,
     }
     script_path = tmp_path / "modal_analysis.mac"
-    out_path = generate_apdl_modal_script(sample=sample, output_script_path=script_path, num_modes=10)
+    out_path = generate_apdl_modal_script(
+        sample=sample, output_script_path=script_path, num_modes=10
+    )
 
     assert out_path.is_file()
     content = out_path.read_text(encoding="utf-8")
@@ -37,7 +38,9 @@ def test_generate_apdl_psd_script(tmp_path: Path) -> None:
     modal_db = tmp_path / "cubesat_modal.rst"
     modal_db.touch()
     script_path = tmp_path / "random_psd.mac"
-    out_path = generate_apdl_psd_script(modal_db_path=modal_db, output_script_path=script_path, damping_ratio=0.02)
+    out_path = generate_apdl_psd_script(
+        modal_db_path=modal_db, output_script_path=script_path, damping_ratio=0.02
+    )
 
     assert out_path.is_file()
     content = out_path.read_text(encoding="utf-8")

@@ -1,8 +1,9 @@
-import math
 """Unit tests for the DoE sampler module (src/neural/doe_sampler.py)."""
 
 import csv
+import math
 from pathlib import Path
+
 import pytest
 
 from src.neural.doe_sampler import (
@@ -49,7 +50,7 @@ def test_lhs_sampler_reproducibility() -> None:
     samples_1 = generate_latin_hypercube_samples(num_samples=10, random_seed=99)
     samples_2 = generate_latin_hypercube_samples(num_samples=10, random_seed=99)
 
-    for s1, s2 in zip(samples_1, samples_2):
+    for s1, s2 in zip(samples_1, samples_2, strict=True):
         assert s1["theta_deg"] == pytest.approx(s2["theta_deg"])
         assert s1["thickness_t"] == pytest.approx(s2["thickness_t"])
         assert s1["relative_density"] == pytest.approx(s2["relative_density"])
@@ -64,7 +65,7 @@ def test_export_doe_dataset(tmp_path: Path) -> None:
     exported_path = export_doe_dataset(samples=samples, output_filepath=output_file)
     assert exported_path.is_file()
 
-    with open(exported_path, mode="r", encoding="utf-8") as f:
+    with open(exported_path, encoding="utf-8") as f:
         reader = list(csv.DictReader(f))
         assert len(reader) == 15
         assert "theta_deg" in reader[0]

@@ -1,20 +1,18 @@
 """High-Fidelity Ansys MAPDL / PyAnsys Batch Runner and Dynamic Qualification.
 
-Automates the execution of modal and random vibration (PSD) simulations
-for 3D auxetic CubeSat 1U chassis under NASA GSFC-STD-7000A qualification
-guidelines. Provides APDL parametric script generation (SOLID187 quadratic
-tetrahedral elements, Block Lanczos solver) and a resilient execution engine
-with validated surrogate fallbacks for automated CI/CD and offline pipelines.
+DEPRECATED (pre-FUV v3.0 proxy/stub kept for backward compatibility only).
+Automates APDL script generation with legacy heuristic fallbacks when Ansys MAPDL
+is unavailable; NOT used in FUV v3.0 results (``truth.json``).
 """
 
 import csv
-from dataclasses import asdict, dataclass, field
 import logging
 import math
 import os
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-import subprocess
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 
 from src.core.geometry import (
@@ -49,7 +47,7 @@ class FEASimulationResult:
     first_natural_freq_hz: float
     second_natural_freq_hz: float
     third_natural_freq_hz: float
-    modal_frequencies_hz: List[float] = field(default_factory=list)
+    modal_frequencies_hz: list[float] = field(default_factory=list)
     peak_3sigma_stress_mpa: float = 0.0
     payload_grms: float = 0.0
     transmissibility_ratio: float = 0.0
@@ -58,7 +56,7 @@ class FEASimulationResult:
     is_nasa_gevs_compliant: float = 0.0
     execution_mode: str = "calibrated_proxy"
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converts the result to a serializable dictionary, formatting lists."""
         data = asdict(self)
         data["modal_frequencies_str"] = ";".join(f"{f:.1f}" for f in self.modal_frequencies_hz)
@@ -67,7 +65,7 @@ class FEASimulationResult:
 
 
 def generate_apdl_modal_script(
-    sample: Dict[str, Any],
+    sample: dict[str, Any],
     output_script_path: str | Path,
     num_modes: int = 10,
     element_type: str = "SOLID187",
@@ -96,14 +94,14 @@ def generate_apdl_modal_script(
 
     theta = sample.get("theta_deg", 65.0)
     t = sample.get("thickness_t", 0.8)
-    l = sample.get("length_l", 6.0)
+    length_l = sample.get("length_l", 6.0)
     h = sample.get("height_h", 9.0)
 
     # Adaptive element sizing: ensure at least mesh_layers across cell wall thickness
     element_size_strut = max(0.15e-3, (t * 1.0e-3) / max(1, mesh_layers))
 
     if boundary_condition == "test_pod_flexible":
-        bc_apdl = f"""! Boundary Conditions: Realistic Test POD / Shaker Table Mount
+        bc_apdl = """! Boundary Conditions: Realistic Test POD / Shaker Table Mount
 ! Z=0 base contact on 4 deployment corner feet with axial pusher spring preload
 NSEL,S,LOC,Z,0.0
 D,ALL,UZ,0.0
@@ -122,7 +120,7 @@ ALLSEL,ALL"""
 
     apdl_content = f"""! ==============================================================================
 ! ANSYS APDL MODAL ANALYSIS - CUBESAT 1U AUXETIC CHASSIS
-! Generated for Sample theta={theta:.2f} deg, t={t:.2f} mm, l={l:.2f} mm, h={h:.2f} mm
+! Generated for Sample theta={theta:.2f} deg, t={t:.2f} mm, l={length_l:.2f} mm, h={h:.2f} mm
 ! BC Mode: {boundary_condition} | Strut Mesh Size: {element_size_strut * 1e3:.3f} mm ({mesh_layers} layers)
 ! ==============================================================================
 /BATCH
@@ -138,7 +136,7 @@ MP,DENS,1,2680.0         ! Solid density rho = 2680 kg/m^3
 ! Keypoint and Lattice Cell Parametrization
 THETA = {theta:.4f}
 THICK = {t:.4f} * 1.0E-3
-LEN_L = {l:.4f} * 1.0E-3
+LEN_L = {length_l:.4f} * 1.0E-3
 HGT_H = {h:.4f} * 1.0E-3
 
 ! Mesh sizing and element controls (High-Resolution quadratic Tet10)
@@ -173,7 +171,7 @@ FINISH
 def generate_apdl_psd_script(
     modal_db_path: str | Path,
     output_script_path: str | Path,
-    psd_spectrum: Optional[Dict[str, Any]] = None,
+    psd_spectrum: dict[str, Any] | None = None,
     damping_ratio: float = 0.02,
 ) -> Path:
     """Generates an Ansys APDL script for random vibration PSD response analysis.
@@ -232,7 +230,7 @@ class AnsysBatchRunner:
 
     def __init__(
         self,
-        ansys_install_dir: Optional[str] = None,
+        ansys_install_dir: str | None = None,
         allow_fallback: bool = True,
         base_grms: float = 14.1,
         damping_ratio: float = 0.02,
@@ -265,9 +263,9 @@ class AnsysBatchRunner:
 
     def simulate_candidate(
         self,
-        sample: Dict[str, Any],
+        sample: dict[str, Any],
         sample_id: int = 0,
-        temp_dir: Optional[Path] = None,
+        temp_dir: Path | None = None,
     ) -> FEASimulationResult:
         """Runs the high-fidelity dynamic qualification simulation for a single candidate.
 
@@ -352,13 +350,19 @@ class AnsysBatchRunner:
         # Acceleration response at payload interface via Miles Equation with auxetic core isolation:
         # Negative Poisson ratio causes auxetic panels to laterally contract under longitudinal
         # vibration, generating internal destructive interference (bandgap effect)
-        auxetic_damping_attenuation = max(0.55, 1.0 + 0.04 * nu_eff)  # nu_eff < 0 reduces transmissibility
-        grms_response = math.sqrt((math.pi / 2.0) * f1 * q_factor * psd_f1) * auxetic_damping_attenuation * 0.12
+        auxetic_damping_attenuation = max(
+            0.55, 1.0 + 0.04 * nu_eff
+        )  # nu_eff < 0 reduces transmissibility
+        grms_response = (
+            math.sqrt((math.pi / 2.0) * f1 * q_factor * psd_f1) * auxetic_damping_attenuation * 0.12
+        )
         payload_grms = min(grms_response, self.base_grms * 1.45)
         transmissibility = payload_grms / self.base_grms
 
         # 3-sigma peak stress under random excitation
-        peak_3sigma_stress = (112.0 / (rel_density + 0.05)) * 0.24 * (1.0 + 0.05 * math.log(f1 / 100.0))
+        peak_3sigma_stress = (
+            (112.0 / (rel_density + 0.05)) * 0.24 * (1.0 + 0.05 * math.log(f1 / 100.0))
+        )
 
         # 5. Margins of Safety and Steinberg 3-band cumulative fatigue damage
         ms_yield = calculate_margin_of_safety(
@@ -410,7 +414,7 @@ class AnsysBatchRunner:
         self,
         input_csv_path: str | Path,
         output_csv_path: str | Path,
-    ) -> List[FEASimulationResult]:
+    ) -> list[FEASimulationResult]:
         """Loads a DoE parameter dataset and simulates all points in batch mode.
 
         Args:
@@ -429,19 +433,24 @@ class AnsysBatchRunner:
             raise FileNotFoundError(f"Input file not found: {input_path}")
 
         logger.info("Starting high-fidelity FEA batch simulation from %s...", input_path)
-        samples: List[Dict[str, Any]] = []
-        with open(input_path, mode="r", encoding="utf-8") as f:
+        samples: list[dict[str, Any]] = []
+        with open(input_path, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             samples = list(reader)
 
         logger.info("Loaded %d parameter configurations for FEA simulation.", len(samples))
-        results: List[FEASimulationResult] = []
+        results: list[FEASimulationResult] = []
 
         for idx, row in enumerate(samples, start=1):
             res = self.simulate_candidate(sample=row, sample_id=idx)
             results.append(res)
             if idx % 50 == 0 or idx == len(samples):
-                logger.info("FEA Batch Progress: %d / %d completed (%.1f%%)", idx, len(samples), (idx / len(samples)) * 100)
+                logger.info(
+                    "FEA Batch Progress: %d / %d completed (%.1f%%)",
+                    idx,
+                    len(samples),
+                    (idx / len(samples)) * 100,
+                )
 
         # Export to CSV
         fieldnames = list(results[0].to_dict().keys())
@@ -451,10 +460,12 @@ class AnsysBatchRunner:
             for r in results:
                 writer.writerow(r.to_dict())
 
-        logger.info("Successfully exported %d simulated FEA samples to %s", len(results), output_path)
+        logger.info(
+            "Successfully exported %d simulated FEA samples to %s", len(results), output_path
+        )
         return results
 
-    def compute_dataset_metrics(self, results: List[FEASimulationResult]) -> Dict[str, Any]:
+    def compute_dataset_metrics(self, results: list[FEASimulationResult]) -> dict[str, Any]:
         """Calculates descriptive summary statistics for the simulated dataset.
 
         Args:
@@ -491,7 +502,9 @@ class AnsysBatchRunner:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    )
     base_dir = Path(__file__).resolve().parent.parent.parent
     in_csv = base_dir / "data" / "doe_samples_input.csv"
     out_csv = base_dir / "data" / "cubesat_fea_doe_dataset.csv"

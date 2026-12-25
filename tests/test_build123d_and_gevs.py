@@ -1,16 +1,17 @@
 """Unit tests for Build123dEngine, TpmsLatticeGenerator, and NASA GEVS qualification utilities."""
 
-import pytest
-import numpy as np
 from pathlib import Path
 
-from src.cad.build123d_engine import Build123dEngine
-from src.dfam.tpms_lattice import TpmsLatticeGenerator
+import numpy as np
+import pytest
+
 from src.analysis.nasa_gevs_utils import (
     compute_gevs_margin_of_safety,
     compute_steinberg_fatigue_damage,
     verify_fundamental_frequency,
 )
+from src.cad.build123d_engine import Build123dEngine
+from src.dfam.tpms_lattice import TpmsLatticeGenerator
 
 
 def test_build123d_engine_chassis_generation(tmp_path: Path) -> None:
@@ -194,7 +195,7 @@ def test_tpms_effective_properties_and_fgl() -> None:
 
 def test_nasa_gevs_spectral_psd_and_miles() -> None:
     """Verifies continuous NASA GEVS PSD evaluation and Miles equation acceleration."""
-    from src.analysis.nasa_gevs_utils import evaluate_nasa_gevs_psd, compute_miles_acceleration_grms
+    from src.analysis.nasa_gevs_utils import compute_miles_acceleration_grms, evaluate_nasa_gevs_psd
 
     # GSFC-STD-7000A Table 2.4-3 qualification breakpoints (hardware < 22.7 kg)
     assert evaluate_nasa_gevs_psd(20.0) == pytest.approx(0.026, rel=1e-2)
@@ -232,4 +233,3 @@ def test_pynastran_bdf_export(tmp_path: Path) -> None:
     assert "MAT1" in content
     assert "PSOLID" in content
     assert "SPC1" in content
-

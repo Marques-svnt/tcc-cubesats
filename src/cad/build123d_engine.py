@@ -7,10 +7,10 @@ AlSi10Mg Laser Powder Bed Fusion (L-PBF) and STEP export for Gmsh.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import logging
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
 
 from build123d import (
     Box,
@@ -32,11 +32,11 @@ class MassPropertiesReport:
 
     volume_mm3: float
     mass_kg: float
-    center_of_mass_mm: Tuple[float, float, float]
+    center_of_mass_mm: tuple[float, float, float]
     relative_density: float
-    envelope_dimensions_mm: Tuple[float, float, float]
+    envelope_dimensions_mm: tuple[float, float, float]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serializes report to dictionary."""
         return {
             "volume_mm3": self.volume_mm3,
@@ -295,7 +295,11 @@ class Build123dEngine:
         def build_strut(p1: tuple[float, float], p2: tuple[float, float]) -> Box:
             dist = math.hypot(p2[0] - p1[0], p2[1] - p1[1]) + t_strut * 0.95
             ang = math.degrees(math.atan2(p2[1] - p1[1], p2[0] - p1[0]))
-            return Pos((p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0, 0) * Rotation(0, 0, ang) * Box(dist, t_strut, depth)
+            return (
+                Pos((p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0, 0)
+                * Rotation(0, 0, ang)
+                * Box(dist, t_strut, depth)
+            )
 
         solids = [build_strut(p1, p2) for p1, p2 in struts_topo]
         for pt in nodes.values():
@@ -340,7 +344,7 @@ class Build123dEngine:
         self,
         solid: Compound | Part,
         density_kg_m3: float = ALSI10MG_DENSITY_KG_M3,
-        envelope_dims: Optional[Tuple[float, float, float]] = None,
+        envelope_dims: tuple[float, float, float] | None = None,
     ) -> MassPropertiesReport:
         """Calculates mass, center of gravity, and volume metrics via exact B-Rep geometry.
 
@@ -394,7 +398,11 @@ class Build123dEngine:
         target = Path(output_path).resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
         export_step(solid, str(target))
-        logger.info("Successfully exported canonical STEP model to %s (%d bytes)", target, target.stat().st_size)
+        logger.info(
+            "Successfully exported canonical STEP model to %s (%d bytes)",
+            target,
+            target.stat().st_size,
+        )
         return target
 
     def export_stl(self, solid: Compound | Part, output_path: Path | str) -> Path:
@@ -410,6 +418,9 @@ class Build123dEngine:
         target = Path(output_path).resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
         export_stl(solid, str(target))
-        logger.info("Successfully exported triangulated STL model to %s (%d bytes)", target, target.stat().st_size)
+        logger.info(
+            "Successfully exported triangulated STL model to %s (%d bytes)",
+            target,
+            target.stat().st_size,
+        )
         return target
-

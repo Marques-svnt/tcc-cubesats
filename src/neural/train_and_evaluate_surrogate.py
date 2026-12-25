@@ -6,18 +6,16 @@ with PhysicsGuidedLoss, generates parity validation plots, and persists model we
 
 import csv
 import logging
-import math
-from pathlib import Path
 import time
-from typing import Any, Dict, List, Tuple
+from pathlib import Path
+from typing import Any
+
 import matplotlib.pyplot as plt
 import numpy as np
 
 from src.neural.surrogate_model import (
     CubeSatSurrogateResNet,
     SurrogateDatasetScaler,
-    compute_regression_metrics,
-    fit_scaler_from_data,
     k_fold_cross_validation,
     run_ablation_study,
     train_surrogate_model,
@@ -30,7 +28,7 @@ REAL_FEA_FEATURES = ["theta_deg", "thickness_t", "length_l", "height_h", "relati
 REAL_FEA_TARGETS = ["first_natural_freq_hz", "peak_3sigma_stress_mpa", "payload_grms"]
 
 
-def load_real_fea_dataset(csv_path: str | Path) -> Tuple[np.ndarray, np.ndarray]:
+def load_real_fea_dataset(csv_path: str | Path) -> tuple[np.ndarray, np.ndarray]:
     """Loads the real-FEA DoE (validated by ``CubeSatFeaDatasetSchema``).
 
     Args:
@@ -49,7 +47,7 @@ def load_real_fea_dataset(csv_path: str | Path) -> Tuple[np.ndarray, np.ndarray]
 
 def load_fea_dataset(
     dataset_path: str | Path,
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray, List[str], List[str]]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str], list[str]]:
     """Loads input features and dynamic targets from the FEA CSV dataset.
 
     Args:
@@ -72,7 +70,7 @@ def load_fea_dataset(
     ]
 
     x_list, y_3d_list, y_4d_list = [], [], []
-    with open(path, mode="r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
             x_vals = [float(row[k]) for k in feature_names]
@@ -94,7 +92,7 @@ def load_fea_dataset(
 def plot_parity_curves(
     y_true: np.ndarray,
     y_pred: np.ndarray,
-    target_names: List[str],
+    target_names: list[str],
     output_image_path: str | Path,
 ) -> Path:
     """Generates a 4-panel publication-grade parity plot (True FEA vs. Surrogate Prediction).
@@ -130,7 +128,9 @@ def plot_parity_curves(
         ss_tot = np.sum((y_t - np.mean(y_t)) ** 2)
         r2 = 1.0 - (ss_res / max(ss_tot, 1e-8))
 
-        ax.scatter(y_t, y_p, color="#1f77b4", edgecolors="#0b3d62", alpha=0.75, s=40, label="Test Points")
+        ax.scatter(
+            y_t, y_p, color="#1f77b4", edgecolors="#0b3d62", alpha=0.75, s=40, label="Test Points"
+        )
 
         min_val = min(np.min(y_t), np.min(y_p))
         max_val = max(np.max(y_t), np.max(y_p))
@@ -186,13 +186,18 @@ def benchmark_inference_latency(
         end_time = time.perf_counter()
 
     avg_ms = ((end_time - start_time) / num_evaluations) * 1000.0
-    logger.info("Inference Latency Benchmark: %.4f ms per evaluation (over %d runs)", avg_ms, num_evaluations)
+    logger.info(
+        "Inference Latency Benchmark: %.4f ms per evaluation (over %d runs)",
+        avg_ms,
+        num_evaluations,
+    )
     return avg_ms
 
 
-def run_pipeline() -> Dict[str, Any]:
+def run_pipeline() -> dict[str, Any]:
     """Executes the full surrogate training, 10-fold CV, ablation, and evaluation."""
     import json
+
     import torch
 
     base_dir = Path(__file__).resolve().parent.parent.parent
@@ -288,5 +293,7 @@ def run_pipeline() -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    )
     run_pipeline()

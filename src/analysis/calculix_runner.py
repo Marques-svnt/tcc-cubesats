@@ -1,13 +1,12 @@
 """Open Source CalculiX (ccx) Input Deck Generator and Runner.
 
-Generates standard CalculiX input decks (.inp) with quadratic C3D10 tetrahedral
-elements for frequency extraction (*FREQUENCY) and harmonic/random response.
-Enables execution on HPC clusters running CalculiX or local fallback.
+DEPRECATED (pre-FUV v3.0 proxy/stub kept for backward compatibility only).
+Generates a minimal placeholder CalculiX input deck (.inp) and delegates execution
+to ``OpenElastodynamicsKernel``; NOT used in FUV v3.0 results (``truth.json``).
 """
 
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional
 
 from src.analysis.open_fea_kernel import OpenElastodynamicsKernel, OpenFEAResult
 
@@ -17,7 +16,7 @@ logger = logging.getLogger(__name__)
 class CalculixRunner:
     """Generates CalculiX .inp files and executes modal extraction."""
 
-    def __init__(self, output_dir: Optional[str | Path] = None) -> None:
+    def __init__(self, output_dir: str | Path | None = None) -> None:
         """Initializes CalculixRunner.
 
         Args:

@@ -7,7 +7,7 @@ and runs high-order FEA cross-validation.
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from src.analysis.ansys_batch_runner import AnsysBatchRunner
 from src.optimization.nsga2_optimizer import (
@@ -21,7 +21,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(na
 logger = logging.getLogger(__name__)
 
 
-def execute_chassis_optimization_pipeline() -> Dict[str, Any]:
+def execute_chassis_optimization_pipeline() -> dict[str, Any]:
     """Runs the end-to-end NSGA-II optimization, TOPSIS selection, and FEA validation.
 
     Returns:
@@ -64,12 +64,14 @@ def execute_chassis_optimization_pipeline() -> Dict[str, Any]:
     baseline_mass_kg = 0.308
     baseline_transmissibility = 0.850
     baseline_f1_hz = 512.0
-    baseline_peak_stress = 142.5
 
     # 6. Performance gains and synthesis comparison
-    mass_reduction_pct = ((baseline_mass_kg - topsis_flight_design.total_mass_kg) / baseline_mass_kg) * 100.0
+    mass_reduction_pct = (
+        (baseline_mass_kg - topsis_flight_design.total_mass_kg) / baseline_mass_kg
+    ) * 100.0
     vibration_attenuation_gain_pct = (
-        (baseline_transmissibility - topsis_flight_design.transmissibility) / baseline_transmissibility
+        (baseline_transmissibility - topsis_flight_design.transmissibility)
+        / baseline_transmissibility
     ) * 100.0
 
     synthesis_report = {

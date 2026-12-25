@@ -89,19 +89,20 @@ jobs:
         run: uv python install 3.12
 
       - name: Sync Dependencies
-        run: uv sync --frozen
+        run: uv sync --frozen --extra test
 
-      - name: Run DoE Screening Pipeline
-        run: uv run python run_pipeline.py
-
-      - name: Verify Canonical Flight Comparison Artifact
+      - name: Verify FUV v3.0 Truth & Document Sync (make check)
         run: |
-          test -f reports/flight_design_comparison.json
-          python -c "import json; data = json.load(open('reports/flight_design_comparison.json')); assert data['fea_ground_truth_responses']['is_nasa_gevs_compliant'] is True"
+          test -f truth.json
+          uv run pytest tests/test_truth_json.py tests/test_fuv_macros.py tests/test_artigo_I_artifacts.py tests/test_eaai_artifacts.py tests/test_springer_brief_artifacts.py -q
+
+      - name: Run Analytical Screening Demo
+        run: uv run python run_pipeline.py
 
   monograph-compilation:
     name: LaTeX Monograph Compilation & Verification
     runs-on: ubuntu-latest
+    if: hashFiles('monografia/Main.tex') != ''
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4

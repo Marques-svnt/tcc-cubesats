@@ -2,7 +2,7 @@
 # ==============================================================================
 # setup_linux_env.sh
 # Script para instalação automatizada de dependências do TCC no Linux (Pop!_OS / Ubuntu)
-# Configura: Python venv, pacotes APT (LaTeX TeX Live, Gmsh, CalculiX) e pip requirements
+# Configura: Python uv/venv, pacotes APT (LaTeX TeX Live, Gmsh; CalculiX opcional)
 # ==============================================================================
 
 set -euo pipefail
@@ -26,7 +26,6 @@ sudo apt-get install -y \
     python3-pip \
     build-essential \
     gmsh \
-    calculix-ccx \
     texlive-latex-base \
     texlive-latex-recommended \
     texlive-latex-extra \
@@ -35,6 +34,9 @@ sudo apt-get install -y \
     texlive-lang-portuguese \
     texlive-fonts-recommended \
     cm-super
+
+# Opcional (não usado nos resultados FUV v3.0):
+# sudo apt-get install -y calculix-ccx
 
 # 2. Configuração do ambiente virtual Python
 echo ""
@@ -47,12 +49,15 @@ else
     echo "Ambiente .venv criado com sucesso."
 fi
 
-# 3. Instalação das dependências Python
+# 3. Instalação das dependências Python via uv (fonte única: pyproject.toml + uv.lock)
 echo ""
-echo ">>> [Passo 3/4] Instalando pacotes Python científicos em .venv..."
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
+echo ">>> [Passo 3/4] Instalando pacotes Python científicos em .venv (uv sync --extra test)..."
+if command -v uv >/dev/null 2>&1; then
+    uv sync --frozen --extra test
+else
+    echo "ERRO: 'uv' não encontrado. Instale via https://docs.astral.sh/uv/ e rode: uv sync --frozen --extra test"
+    exit 1
+fi
 
 # 4. Concessão de permissões de execução aos scripts
 echo ""
@@ -63,5 +68,6 @@ echo ""
 echo "=================================================================="
 echo " Instalação concluída com sucesso!"
 echo " Para ativar o ambiente virtual: source .venv/bin/activate"
-echo " Para compilar a monografia:     ./scripts/compile_monografia.sh"
+echo " Para validar os artefatos FUV:  make check"
+echo " Para compilar a monografia:     cd Entregas-finais/03-TCC-Graduacao-UESC && latexmk -pdf Main.tex"
 echo "=================================================================="

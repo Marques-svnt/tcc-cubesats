@@ -5,10 +5,10 @@ engineering skills (aerospace-structures-dfam, operations-research-supply-chain,
 academic-paper-latex, python-pro) and unified CubeSat MCP tools / analytical physics.
 """
 
-from dataclasses import dataclass, field
-from enum import Enum
 import logging
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass, field
+from enum import StrEnum
+from typing import Any
 
 from mcp_servers.cubesat_mcp import (
     calculate_gibson_ashby_properties,
@@ -23,7 +23,7 @@ from src.neural.doe_sampler import generate_latin_hypercube_samples
 logger = logging.getLogger(__name__)
 
 
-class AntigravitySkill(str, Enum):
+class AntigravitySkill(StrEnum):
     """Enumeration of active Antigravity engineering skills."""
 
     AEROSPACE_STRUCTURES_DFAM = "aerospace-structures-dfam"
@@ -32,7 +32,7 @@ class AntigravitySkill(str, Enum):
     PYTHON_PRO = "python-pro"
 
 
-class MissionPhase(str, Enum):
+class MissionPhase(StrEnum):
     """Lifecycle phases for the CubeSat structural design pipeline."""
 
     EXPLORATION = "exploration"
@@ -53,15 +53,15 @@ class CandidateDesign:
     relative_density: float
     is_dfam_compliant: bool = False
     dfam_reason: str = ""
-    effective_modulus_gpa: Optional[float] = None
-    effective_yield_mpa: Optional[float] = None
-    poisson_ratio: Optional[float] = None
-    f1_natural_hz: Optional[float] = None
-    peak_3sigma_stress_mpa: Optional[float] = None
-    margin_of_safety: Optional[float] = None
-    fatigue_damage_steinberg: Optional[float] = None
+    effective_modulus_gpa: float | None = None
+    effective_yield_mpa: float | None = None
+    poisson_ratio: float | None = None
+    f1_natural_hz: float | None = None
+    peak_3sigma_stress_mpa: float | None = None
+    margin_of_safety: float | None = None
+    fatigue_damage_steinberg: float | None = None
     is_qualified: bool = False
-    qualification_notes: List[str] = field(default_factory=list)
+    qualification_notes: list[str] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -71,7 +71,7 @@ class OrchestratorExecutionRecord:
     phase: MissionPhase
     skill_evoked: AntigravitySkill
     action_description: str
-    telemetry: Dict[str, Any] = field(default_factory=dict)
+    telemetry: dict[str, Any] = field(default_factory=dict)
 
 
 class SkillDecisionEngine:
@@ -90,7 +90,11 @@ class SkillDecisionEngine:
         match phase:
             case MissionPhase.EXPLORATION:
                 return AntigravitySkill.OPERATIONS_RESEARCH
-            case MissionPhase.MANUFACTURABILITY_GATE | MissionPhase.PHYSICS_EVALUATION | MissionPhase.GEVS_QUALIFICATION:
+            case (
+                MissionPhase.MANUFACTURABILITY_GATE
+                | MissionPhase.PHYSICS_EVALUATION
+                | MissionPhase.GEVS_QUALIFICATION
+            ):
                 return AntigravitySkill.AEROSPACE_STRUCTURES_DFAM
             case MissionPhase.SYNTHESIS_AND_REPORTING:
                 return AntigravitySkill.ACADEMIC_PAPER_LATEX
@@ -117,7 +121,7 @@ class CubeSatOrchestrator:
         self.f1_min_threshold_hz = f1_min_threshold_hz
         self.fatigue_max_damage = fatigue_max_damage
         self.fs_yield = fs_yield
-        self.execution_audit_trail: List[OrchestratorExecutionRecord] = []
+        self.execution_audit_trail: list[OrchestratorExecutionRecord] = []
         logger.info(
             "CubeSatOrchestrator initialized (f1_min=%.1f Hz, D_max=%.2f, FS_yield=%.2f)",
             self.f1_min_threshold_hz,
@@ -129,7 +133,7 @@ class CubeSatOrchestrator:
         self,
         phase: MissionPhase,
         action: str,
-        telemetry: Optional[Dict[str, Any]] = None,
+        telemetry: dict[str, Any] | None = None,
     ) -> None:
         """Appends an execution record to the audit trail.
 
@@ -152,7 +156,7 @@ class CubeSatOrchestrator:
         self,
         num_samples: int = 50,
         random_seed: int = 42,
-    ) -> List[CandidateDesign]:
+    ) -> list[CandidateDesign]:
         """Evokes 'operations-research-supply-chain' to sample the geometric DoE space.
 
         Uses Latin Hypercube Sampling (LHS) across theta, thickness, length, and height.
@@ -174,7 +178,7 @@ class CubeSatOrchestrator:
             random_seed=random_seed,
         )
 
-        candidates: List[CandidateDesign] = []
+        candidates: list[CandidateDesign] = []
         for s in raw_samples:
             candidates.append(
                 CandidateDesign(
@@ -209,7 +213,9 @@ class CubeSatOrchestrator:
         # Check relative density physical validity
         if not (0.05 <= candidate.relative_density <= 0.45):
             is_compliant = False
-            reason = f"Relative density {candidate.relative_density:.3f} outside bounds [0.05, 0.45]"
+            reason = (
+                f"Relative density {candidate.relative_density:.3f} outside bounds [0.05, 0.45]"
+            )
 
         candidate.is_dfam_compliant = is_compliant
         candidate.dfam_reason = reason
@@ -217,7 +223,11 @@ class CubeSatOrchestrator:
         self._record_execution(
             phase=MissionPhase.MANUFACTURABILITY_GATE,
             action=f"DfAM Screening: {'PASSED' if is_compliant else 'FAILED'} ({reason})",
-            telemetry={"theta": candidate.theta_deg, "thickness": candidate.thickness_t, "reason": reason},
+            telemetry={
+                "theta": candidate.theta_deg,
+                "thickness": candidate.thickness_t,
+                "reason": reason,
+            },
         )
         return candidate
 
@@ -257,12 +267,12 @@ class CubeSatOrchestrator:
             apdl_script_path="scripts/ansys_random_modal.mac",
             damping_ratio=0.02,
         )
-        
+
         # Scaling simulated response by effective modulus of the specific candidate
         # Baseline FEA assumes standard panel; adjust by candidate relative stiffness
         stiffness_ratio = max(0.1, candidate.effective_modulus_gpa / 10.0)
         base_f1 = float(fea_result.get("first_natural_freq_hz", 112.4))
-        candidate.f1_natural_hz = base_f1 * (stiffness_ratio ** 0.5)
+        candidate.f1_natural_hz = base_f1 * (stiffness_ratio**0.5)
 
         # Peak 3-sigma stress inversely proportional to material density/cross-section
         base_stress = float(fea_result.get("peak_3sigma_stress_mpa", 138.5))
@@ -325,12 +335,14 @@ class CubeSatOrchestrator:
         )
 
         # 3. Quality Gate verification
-        notes: List[str] = []
+        notes: list[str] = []
         is_pass = True
 
         if candidate.f1_natural_hz < self.f1_min_threshold_hz:
             is_pass = False
-            notes.append(f"f1 ({candidate.f1_natural_hz:.1f} Hz) < threshold ({self.f1_min_threshold_hz:.1f} Hz)")
+            notes.append(
+                f"f1 ({candidate.f1_natural_hz:.1f} Hz) < threshold ({self.f1_min_threshold_hz:.1f} Hz)"
+            )
 
         if candidate.margin_of_safety <= 0.0:
             is_pass = False
@@ -338,7 +350,9 @@ class CubeSatOrchestrator:
 
         if candidate.fatigue_damage_steinberg > self.fatigue_max_damage:
             is_pass = False
-            notes.append(f"Fatigue D ({candidate.fatigue_damage_steinberg:.4f}) > limit ({self.fatigue_max_damage:.2f})")
+            notes.append(
+                f"Fatigue D ({candidate.fatigue_damage_steinberg:.4f}) > limit ({self.fatigue_max_damage:.2f})"
+            )
 
         candidate.is_qualified = is_pass
         candidate.qualification_notes = notes
@@ -355,7 +369,9 @@ class CubeSatOrchestrator:
         )
         return candidate
 
-    def trigger_cad_rebuild(self, candidate: CandidateDesign, output_step_path: str) -> Dict[str, Any]:
+    def trigger_cad_rebuild(
+        self, candidate: CandidateDesign, output_step_path: str
+    ) -> dict[str, Any]:
         """Evokes SolidWorks CAD rebuilding tool via MCP.
 
         Args:
@@ -380,7 +396,7 @@ class CubeSatOrchestrator:
         self,
         num_samples: int = 50,
         random_seed: int = 42,
-    ) -> Tuple[List[CandidateDesign], List[CandidateDesign]]:
+    ) -> tuple[list[CandidateDesign], list[CandidateDesign]]:
         """Executes full autonomous multi-skill pipeline from DoE to qualification.
 
         Returns:
@@ -389,8 +405,8 @@ class CubeSatOrchestrator:
         logger.info("Starting autonomous screening workflow with %d candidates", num_samples)
         candidates = self.sample_design_space(num_samples=num_samples, random_seed=random_seed)
 
-        qualified: List[CandidateDesign] = []
-        rejected: List[CandidateDesign] = []
+        qualified: list[CandidateDesign] = []
+        rejected: list[CandidateDesign] = []
 
         for c in candidates:
             c = self.evaluate_dfam(c)
@@ -399,7 +415,11 @@ class CubeSatOrchestrator:
                 continue
 
             c = self.compute_mechanics_and_dynamics(c)
-            c = self.qualify_candidate_geVS(c) if hasattr(self, "qualify_candidate_geVS") else self.qualify_candidate_gevs(c)
+            c = (
+                self.qualify_candidate_geVS(c)
+                if hasattr(self, "qualify_candidate_geVS")
+                else self.qualify_candidate_gevs(c)
+            )
 
             if c.is_qualified:
                 qualified.append(c)
@@ -416,7 +436,7 @@ class CubeSatOrchestrator:
 
     def generate_latex_synthesis_table(
         self,
-        candidates: List[CandidateDesign],
+        candidates: list[CandidateDesign],
         top_n: int = 5,
     ) -> str:
         """Evokes 'academic-paper-latex' to generate publication-grade booktabs table.
@@ -461,12 +481,16 @@ class CubeSatOrchestrator:
             ms = c.margin_of_safety if c.margin_of_safety is not None else 0.0
             d = c.fatigue_damage_steinberg if c.fatigue_damage_steinberg is not None else 0.0
 
-            lines.append(f"{i} & {theta:.1f} & {rho:.2f} & {nu:.3f} & {f1:.1f} & {ms:.3f} & {d:.4f} \\\\")
+            lines.append(
+                f"{i} & {theta:.1f} & {rho:.2f} & {nu:.3f} & {f1:.1f} & {ms:.3f} & {d:.4f} \\\\"
+            )
 
-        lines.extend([
-            r"\bottomrule",
-            r"\end{tabular}",
-            r"\end{table}",
-        ])
+        lines.extend(
+            [
+                r"\bottomrule",
+                r"\end{tabular}",
+                r"\end{table}",
+            ]
+        )
 
         return "\n".join(lines)

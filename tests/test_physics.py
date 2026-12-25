@@ -1,6 +1,7 @@
 """Unit tests for the physics and fatigue module (src/core/physics.py)."""
 
 import pytest
+
 from src.core.physics import (
     calculate_gibson_ashby_modulus,
     calculate_margin_of_safety,
