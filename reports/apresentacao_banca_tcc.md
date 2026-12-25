@@ -1,308 +1,264 @@
-# Roteiro Técnico de Apresentação para a Banca Examinadora do TCC
+# Roteiro de Apresentação para Banca Examinadora — TCC (FUV v3.0)
 
-**Trabalho de Conclusão de Curso — Engenharia Mecânica / Aeroespacial**  
-**Instituição:** Universidade Estadual de Santa Cruz (UESC — 2027)  
-**Título:** Otimização de Volume e Geometria para Maximização de Desempenho Estrutural e Funcional de Chassi CubeSat 1U via Metamateriais Auxéticos e Aprendizado Profundo Guiado por Física  
+**Duração Total:** 20 minutos (apresentação) + arguição da banca  
 **Autor:** Gabriel Marques de Andrade  
 **Orientadora:** Prof.ª Dr.ª Nila Cecília de Faria Lopes Medeiros  
-**Tempo Total de Apresentação:** 20 minutos (+ 20 minutos de arguição da banca)
+**Instituição:** Universidade Estadual de Santa Cruz (UESC) — Engenharia Mecânica  
+**Base Numérica Única:** [`truth.json`](../truth.json) (**FUV v3.0**)  
+**Declaração de Transparência:** Esta pesquisa é exclusivamente computacional, sem fabricação/ensaios físicos, e **não recebeu financiamento nem apoio institucional**.
 
----
-
-## Sumário de Cronometragem da Apresentação
-
-| Bloco | Slides | Temática | Duração | Tempo Acumulado |
-| :---: | :---: | :--- | :---: | :---: |
-| **I** | 1 – 4 | Abertura, Contextualização, Problema e Objetivos | 3 min 30 s | 03:30 |
-| **II** | 5 – 7 | Fundamentação Teórica, DfAM e NASA GEVS | 3 min 00 s | 06:30 |
-| **III** | 8 – 10 | Automação FEA, Amostragem DoE e Physics-Guided ResNet | 4 min 00 s | 10:30 |
-| **IV** | 11 – 12 | Orquestração Multi-Agente Determinística (LangGraph) | 2 min 30 s | 13:00 |
-| **V** | 13 – 17 | Otimização NSGA-II, TOPSIS, Validação FEA e Benchmark | 5 min 00 s | 18:00 |
-| **VI** | 18 – 20 | Conclusões, Contribuições, Trabalhos Futuros e Fechamento | 2 min 00 s | **20:00** |
+> **Distribuição de Tempo (20 minutos):**
+> - **Bloco I — Contexto, Hipóteses e Envelope (Slides 1–4):** 3,5 min
+> - **Bloco II — Metodologia Computacional Real (Slides 5–8):** 4,0 min
+> - **Bloco III — Cruzamento Geométrico, Homogeneização e Bloch–Floquet (Slides 9–11):** 3,5 min
+> - **Bloco IV — Chassi 3D, Condições de Contorno, Baselines e Fadiga (Slides 12–15):** 4,5 min
+> - **Bloco V — Metamodelo, Viés de Prior e Otimização (Slides 16–18):** 3,0 min
+> - **Bloco VI — Limitações, Conclusões e Síntese Final (Slides 19–20):** 1,5 min
 
 ---
 
 ## Slide 1 — Capa do Projeto
-- **Título do Slide:** Otimização de Volume e Geometria de Chassi CubeSat 1U via Metamateriais Auxéticos e Deep Learning Guiado por Física
-- **Tempo Estimado:** 00:30 (00:00 – 00:30)
-- **Conteúdo Visual:**
-  - Logotipos da UESC e do Departamento de Engenharia e Computação (DEC);
-  - Identificação do autor e da orientadora Prof.ª Dr.ª Nila Cecília de Faria Lopes Medeiros;
-  - Renderização 3D do chassi CubeSat 1U com painéis auxéticos reentrantes em liga AlSi10Mg e arestas sólidas para P-POD.
-- **Roteiro de Fala:**
-  > "Bom dia a todos os membros da banca examinadora, à minha orientadora Prof.ª Dr.ª Nila Cecília e aos presentes. Meu nome é Gabriel Marques de Andrade e hoje tenho a honra de apresentar meu Trabalho de Conclusão de Curso intitulado: *Otimização de Volume e Geometria para Maximização de Desempenho Estrutural e Funcional de Chassi CubeSat 1U via Metamateriais Auxéticos e Aprendizado Profundo Guiado por Física*. Este trabalho propõe uma mudança de paradigma estrutural na arquitetura de nanossatélites, unindo a manufatura aditiva metálica aeroespacial à inteligência computacional autônoma."
+- **Tempo:** 0:00 – 0:30 (30 s)
+- **Título:** *Otimização Estrutural e Análise Dinâmica de Chassi CubeSat 1U com Painéis Celulares Reentrantes em AlSi10Mg sob Excitação Aleatória NASA GEVS*
+- **Identificação neutra:** Autor (Gabriel Marques de Andrade), Orientadora (Prof.ª Dr.ª Nila Cecília de Faria Lopes Medeiros), Curso de Engenharia Mecânica, UESC (2026).
+- **Fala-chave:** Apresentar o objetivo central e já adiantar o rigor científico do trabalho: testar hipóteses físicas com elementos finitos abertos, verificando **o que funciona e o que é refutado** dentro do envelope real 1U.
 
 ---
 
-## Slide 2 — Contextualização e Motivação
-- **Título do Slide:** A Nova Era Espacial (New Space) e as Restrições Rígidas em Órbita Baixa (LEO)
-- **Tempo Estimado:** 01:00 (00:30 – 01:30)
-- **Conteúdo Visual:**
-  - Histórico de lançamentos CubeSat (crescimento exponencial de constelações LEO);
-  - Envelope restrito da norma CalPoly *CubeSat Design Specification* (1U: $100 \times 100 \times 113{,}5\text{ mm}$, massa de 1,33 kg a 2,0 kg);
-  - Interface do lançador P-POD (*Poly-Picosatellite Orbital Deployer*): trilhos de contato deslizantes.
-- **Roteiro de Fala:**
-  > "A consolidação do padrão CubeSat permitiu que universidades e pequenas nações colocassem experimentos avançados em órbita baixa. Contudo, em plataformas 1U, a relação massa-estrutura convencional consome de 25% a 35% do orçamento total de massa do satélite. Além disso, o mecanismo clássico de ejeção por mola do P-POD exige que os quatro trilhos longitudinais sejam maciços, sem protuberâncias e com baixa rugosidade, impedindo alívios externos nesses cantos. Consequentemente, para proteger cargas úteis ópticas ou eletrônicos sensíveis e poupar massa, a engenharia deve inovar exclusivamente nos painéis internos do chassi."
+## Slide 2 — Motivação e Ambiente de Lançamento (NASA GEVS)
+- **Tempo:** 0:30 – 1:30 (1 min)
+- **Conteúdo visual:** Envelope CubeSat 1U ($100{,}0 \times 100{,}0 \times 113{,}5\text{ mm}$, trilhos $8{,}5 \times 8{,}5\text{ mm}$) e perfil PSD **NASA GSFC-STD-7000B** ($< 22{,}7\text{ kg}$).
+- **Pontos-chave:**
+  - Excitação aleatória: **$14{,}1\text{ G}_{\text{rms}}$** nominal ($14{,}136\text{ G}_{\text{rms}}$ integrado), $20$–$2000\text{ Hz}$, $120\text{ s}$/eixo, $\zeta = 2{,}0\%$.
+  - Breakpoints: $0{,}026\text{ g}^2/\text{Hz}$ ($20\text{ Hz}$), $0{,}160\text{ g}^2/\text{Hz}$ ($50$–$800\text{ Hz}$), $0{,}026\text{ g}^2/\text{Hz}$ ($2000\text{ Hz}$).
+  - Requisito de rigidez fundamental: $f_1 \ge 100\text{ Hz}$.
 
 ---
 
-## Slide 3 — O Problema de Engenharia
-- **Título do Slide:** O Conflito Dinâmico: Rigidez, Alívio de Massa e Vibrações Severas de Lançamento
-- **Tempo Estimado:** 01:00 (01:30 – 02:30)
-- **Conteúdo Visual:**
-  - Diagrama de transmissão dinâmica de vibração do foguete à carga útil;
-  - Espectro da norma NASA GSFC-STD-7000A (GEVS): vibração aleatória estocástica de $14{,}1\text{ G}_{\text{rms}}$ (20 a 2000 Hz);
-  - Trade-off tradicional: estruturas aliviadas convencionais perdem rigidez fundamental ($f_1$) ou sofrem sobretensões por fadiga vibracional.
-- **Roteiro de Fala:**
-  > "Durante os primeiros dois minutos de lançamento, o foguete impõe um ambiente acústico e vibratório estocástico violento, normatizado pela NASA GEVS em 14,1 Grms. Em chassis monolíticos de alumínio, a transmissibilidade é próxima de 85%, ou seja, quase toda essa energia é transmitida diretamente aos PCBs no padrão PC/104. Soluções convencionais com amortecedores elastoméricos adicionam massa e sofrem desgasificação no vácuo espacial. O desafio deste trabalho é: como reduzir mais de 60% da massa do chassi e, ao mesmo tempo, elevar a frequência fundamental e isolar passivamente as vibrações sem violar os limites estritos de manufatura aditiva?"
+## Slide 3 — Hipóteses Investigadas (e Status Final)
+- **Tempo:** 1:30 – 2:30 (1 min)
+- **Tabela de hipóteses:**
+  - **$H_1$ (Auxeticidade no envelope 1U):** Painéis reentrantes exibem $\nu_{zx}^H < 0$ no chassi viável → **REFUTADA** (cruzamento geométrico).
+  - **$H_2$ (Atenuação passiva / bandgap):** $T < 0{,}5$ em $20$–$2000\text{ Hz}$ → **REFUTADA** ($T = 1{,}092$; 1º ramo óptico em $39{,}94\text{ kHz}$).
+  - **$H_3$ (Ganho sobre chapa maciça de mesma massa):** $f_1(\mathbf{x}^*) > f_1(\text{chapa eq.})$ → **CONFIRMADA** ($859{,}33$ vs. $385{,}32\text{ Hz}$, $2{,}23\times$).
+  - **$H_4$ (Superioridade universal sobre treliças simples):** $\mathbf{x}^*$ supera treliça em X → **REFUTADA** (X-brace $45^\circ$ atinge $991{,}12\text{ Hz}$, $+15{,}3\%$).
 
 ---
 
-## Slide 4 — Objetivos do Trabalho
-- **Título do Slide:** Objetivos: Rota 100% Computacional de Alto Desempenho
-- **Tempo Estimado:** 01:00 (02:30 – 03:30)
-- **Conteúdo Visual:**
-  - Objetivo Geral destacado;
-  - 4 Pilares Específicos:
-    1. Parametrização CAD DfAM da célula auxética reentrante em liga AlSi10Mg;
-    2. Automação CAE via Code_Aster e Gmsh Tet10 em Linux (Sorensen/Lanczos + PSD GEVS + Fadiga Steinberg);
-    3. Desenvolvimento de modelo substituto neural *Physics-Guided ResNet*;
-    4. Orquestração determinística via LangGraph e otimização multiobjetivo NSGA-II/TOPSIS.
-- **Roteiro de Fala:**
-  > "Para solucionar esse conflito, estabelecemos como objetivo geral desenvolver e validar um arcabouço computacional autônomo de alta fidelidade para o projeto e otimização do chassi 1U. Optamos por uma rota 100% computacional rigorosa, baseada na liga aeroespacial AlSi10Mg fabricada por Laser Powder Bed Fusion (L-PBF). Nossos objetivos específicos cobrem desde a garantia prévia de manufaturabilidade até o treinamento de uma rede neural informada pela física, capaz de avaliar 10.000 configurações em segundos para alimentar o algoritmo genético NSGA-II."
+## Slide 4 — Material de Referência e Restrições DfAM (L-PBF)
+- **Tempo:** 2:30 – 3:30 (1 min)
+- **Material:** EOS AlSi10Mg (M 290, $30\ \mu\text{m}$), **as-manufactured vertical (sem tratamento térmico)**:
+  - $E = 68{,}0\text{ GPa}$, $\nu = 0{,}33$, $\rho = 2680\text{ kg/m}^3$, $\sigma_y = 230\text{ MPa}$, $\sigma_u = 460\text{ MPa}$, $A = 6{,}3\%$.
+  - Sensibilidade pós-alívio EOS ($90\text{ min}/270^\circ\text{C}$: $200/310\text{ MPa}$) também reportada.
+- **Restrições DfAM (`configs/optimization_bounds.yaml`):** $t \ge 0{,}50\text{ mm}$ ($[0{,}50;\ 1{,}80]\text{ mm}$), overhang $\ge 45^\circ$, folga de depowdering $\ge 1{,}5\text{ mm}$, $\rho_{\text{rel}} \in [0{,}10;\ 0{,}38]$.
 
 ---
 
-## Slide 5 — Metamateriais Auxéticos e Leis de Escalonamento
-- **Título do Slide:** Cinemática Auxética Reentrante e Modelo de Gibson-Ashby
-- **Tempo Estimado:** 01:00 (03:30 – 04:30)
-- **Conteúdo Visual:**
-  - Esquema bidimensional e tridimensional da célula unitária reentrante ($\theta, t, l, h$);
-  - Mecanismo de flexão das costelas oblíquas e coeficiente de Poisson negativo ($\nu_{\text{eff}} < 0$);
-  - Equações fenomenológicas de Gibson-Ashby para sólidos celulares dominados por flexão:
-    $$E^* / E_s \approx C_1 (\rho^* / \rho_s)^2, \quad \sigma_y^* / \sigma_{ys} \approx C_2 (\rho^* / \rho_s)^{1{,}5}$$
-- **Roteiro de Fala:**
-  > "A tecnologia central adotada é o metamaterial celular auxético reentrante. Diferente de favos de mel convencionais com Poisson positivo, a célula reentrante contrai lateralmente sob tração e expande sob compressão devido à rotação das costelas oblíquas. Isso altera a dispersão de ondas acústicas e cisalhantes no chassi. Para prever o comportamento elástico macroscópico contínuo antes da simulação tridimensional, empregamos o modelo de Gibson-Ashby para deformação dominada por flexão das hastes, garantindo que o módulo elástico efetivo e a tensão de escoamento escalem adequadamente com a densidade relativa celular."
+## Slide 5 — Esteira Computacional Real (FUV v3.0)
+- **Tempo:** 3:30 – 4:30 (1 min)
+- **Diagrama limpo (sem ferramentas não usadas):**
+  1. Geometria paramétrica e teste de não cruzamento (`src/core/geometry.py`).
+  2. Homogeneização periódica RVE 3D voxel + dispersão de Bloch–Floquet (`src/analysis/bloch_floquet.py`, malha 96, $\epsilon = 10^{-5}$).
+  3. Solver primário 3D do chassi TetP2 `16×32` ($17{,}088$ tetraedros) e resposta PSD aleatória (`src/analysis/scikit_fem_chassis_solver.py`).
+  4. Verificação modal cruzada independente via **Code\_Aster** (somente modal).
+  5. Fadiga espectral (`FLife`: Dirlik, TB, NB, Steinberg) + razão de tensões *as-built* + Murakami.
+  6. DoE ($N=230$), metamodelo ResNet (*ensemble* de 10 sementes), ablação ($K=5$) e benchmark/BO (`NSGA-II`, `NSGA-III`, `MOEA/D`, `qLogNEHVI`).
+  7. Registro único de resultados em `truth.json` (FUV v3.0).
 
 ---
 
-## Slide 6 — Normas Espaciais e Critérios de Qualificação
-- **Título do Slide:** Governança Normativa: NASA GSFC-STD-7000A e Fadiga de Steinberg
-- **Tempo Estimado:** 01:00 (04:30 – 05:30)
-- **Conteúdo Visual:**
-  - Perfil PSD da NASA GEVS ($0{,}013\text{ g}^2/\text{Hz}$ em 20 Hz, patamar $0{,}080\text{ g}^2/\text{Hz}$ entre 50–800 Hz, atenuação até 2000 Hz);
-  - Critério de desacoplamento modal veicular: $f_1 \ge 100{,}0\text{ Hz}$;
-  - Margem de Segurança ao Escoamento: $MS_{\text{yield}} = (\sigma_{\text{adm}} / \sigma_{3\sigma}) - 1 > 0$ com $FS_{\text{yield}} = 1{,}25$;
-  - Teoria de três bandas de Steinberg e Palmgren-Miner para dano cumulativo: $D \le 0{,}25$ (NASA-HDBK-7005).
-- **Roteiro de Fala:**
-  > "A qualificação de voo do chassi segue rigidamente o padrão NASA GEVS. Para evitar o fenômeno 'pogo' e acoplamento ressonante com o foguete, a primeira frequência natural fundamental deve ser estritamente superior a 100 Hz. Além disso, a resposta de pico estocástica a 3-sigma não pode superar a tensão admissível corrigida pelo fator de segurança de 1,25. Para a fadiga vibracional, adotamos o método das três bandas de Steinberg: ciclos sob 1, 2 e 3 desvios padrões gaussianos são acumulados via Palmgren-Miner, onde o critério espacial impõe D menor ou igual a 0,25, garantindo um fator de segurança de vida de quatro vezes."
+## Slide 6 — Condição de Não Cruzamento de Parede Finita
+- **Tempo:** 4:30 – 5:30 (1 min)
+- **Equação central:**
+  $$h/l > 2\sin\theta + t/l \quad \text{(aberta, potencialmente auxética)} \qquad \text{vs.} \qquad h/l \le 2\sin\theta + t/l \quad \text{(cruzada, treliça em X)}$$
+- **Resultados:**
+  - $\mathbf{x}_0$ ($\theta=65{,}75^\circ, t=0{,}613, l=10{,}42, h=14{,}85\text{ mm}$): $h/l = 1{,}425 < 1{,}824$ → **cruzada**.
+  - $\mathbf{x}^*$ ($\theta=48{,}56^\circ, t=0{,}616, l=9{,}25, h=13{,}83\text{ mm}$): $h/l = 1{,}4961 < 1{,}4992$ → **cruzada**.
+  - Controle aberto ($h=25\text{ mm}$): **não cruzada**, efetivamente auxética ($\nu_{zx}^H = -1{,}480$ em $\epsilon=10^{-3}$).
 
 ---
 
-## Slide 7 — Restrições de Manufatura Aditiva Metálica (DfAM)
-- **Título do Slide:** Design for Additive Manufacturing (DfAM) para L-PBF em AlSi10Mg
-- **Tempo Estimado:** 01:00 (05:30 – 06:30)
-- **Conteúdo Visual:**
-  - Parâmetros críticos do processo de Fusão em Leito de Pó a Laser (L-PBF);
-  - Portões DfAM matemáticos:
-    - Ângulo de sobressalto autossuportado: $\theta_{\text{overhang}} \ge 35^\circ$ (elimina suportes internos inalcançáveis no núcleo celular);
-    - Espessura mínima de costela: $t \ge 0{,}50\text{ mm}$ (mitiga porosidades por falta de fusão);
-    - Folga de evacuação de pó: $\text{gap} = 2l\cos\theta - 2t \ge 1{,}50\text{ mm}$ e orifícios de drenagem $d_{\text{drain}} \ge 2{,}0\text{ mm}$.
-- **Roteiro de Fala:**
-  > "Nenhum projeto estrutural avançado tem valor se não puder ser fabricado. Na tecnologia L-PBF, pó residual aprisionado dentro de células fechadas aumentaria a massa e degradaria a missão. Por isso, definimos três portões estritos de DfAM incorporados diretamente ao código: sobressalto autossuportado maior que 35 graus para dispensar estruturas de suporte internas; espessura mínima de costela de 0,5 mm para garantir a poça de fusão laser estável; e folga desobstruída superior a 1,5 mm para despoeiramento ultrassônico completo pós-impressão."
+## Slide 7 — Verificação Numérica e Convergência de Malha
+- **Tempo:** 5:30 – 6:30 (1 min)
+- **Cross-solver modal (`scikit-fem` vs. `Code_Aster`, $\mathbf{x}^*$):** $859{,}326\text{ Hz}$ vs. $859{,}327\text{ Hz}$; diferença relativa máxima de **$7{,}17 \times 10^{-6}$** nos 12 primeiros modos.
+- **Convergência de malha do chassi em $\mathbf{x}^*$:**
+  - `8×16`: $926{,}92\text{ Hz}$ | `12×24`: $871{,}52\text{ Hz}$ | **`16×32`: $859{,}33\text{ Hz}$** | `24×48`: $853{,}15\text{ Hz}$.
+- **Painel resolvido vs. homogeneizado (RVE 48):** $946{,}19$ vs. $887{,}51\text{ Hz}$ (`40×52`), diferença de **$-6{,}20\%$** (modelo homogeneizado conservador em $f_1$).
+- **Custo computacional:** $140{,}8 \pm 57{,}6\text{ s}$ por projeto em execução serial (i5-13420H, 33,3 GB RAM).
 
 ---
 
-## Slide 8 — Metodologia Integrada e Amostragem DoE
-- **Título do Slide:** Amostragem por Hipercubo Latino (LHS) e Pipeline Automatizado
-- **Tempo Estimado:** 01:00 (06:30 – 07:30)
-- **Conteúdo Visual:**
-  - Fluxograma metodológico geral de 5 fases;
-  - Amostragem DoE por Hipercubo Latino: 250 pontos no espaço 4D ($\theta, t, l, h$);
-  - Tabela com limites do DoE e taxa de aprovação preliminar no DfAM (72,4%).
-- **Roteiro de Fala:**
-  > "O fluxo metodológico parte da exploração do espaço geométrico via Amostragem por Hipercubo Latino com semente determinística, gerando 250 combinações paramétricas uniformemente distribuídas. Cada indivíduo passa primeiro pela triagem geométrica dos portões DfAM. Aqueles aprovados avançam para a esteira automatizada no Gmsh e Code_Aster, gerando malhas tetraédricas de segunda ordem Tet10, executando a extração modal e a análise estocástica espectral sob a norma NASA GEVS."
+## Slide 8 — As Três Condições de Contorno no P-POD
+- **Tempo:** 6:30 – 7:30 (1 min)
+- **`guided_rails` (guias rígidas — projeto):** $f_1 = 859{,}33\text{ Hz}$, $\sigma_{3\sigma,\text{macro}} = 1{,}723\text{ MPa}$ (trilho), cota de parede $= 23{,}52\text{ MPa}$, RVE máx. $= 14{,}00\text{ MPa}$.
+- **`elastic_guides` ($k = 10^3\text{ N/mm}$ — inconclusivo):** $f_1 = 147{,}27\text{ Hz}$, excursão lateral $3\sigma = \mathbf{1{,}04\text{ mm}}$ > folga nominal P-POD ($0{,}20\text{ mm}$). O modelo linear bilateral viola o contato físico e **não** é margem de projeto.
+- **`clamped_feet` (pés engastados, sem guias):** $f_1 = 644{,}10\text{ Hz}$, $\sigma_{3\sigma,\text{macro}} = 37{,}76\text{ MPa}$ ($1\text{ kg}$) / $57{,}70\text{ MPa}$ ($2\text{ kg}$), cota de parede $= \mathbf{272{,}92\text{ MPa}}$ (reprovado).
 
 ---
 
-## Slide 9 — Simulação Numérica de Alta Fidelidade (Code_Aster e Gmsh Tet10)
-- **Título do Slide:** Modelagem em Elementos Finitos e Base de Dados CAE
-- **Tempo Estimado:** 01:30 (07:30 – 09:00)
-- **Conteúdo Visual:**
-  - Malha tridimensional com elementos tetraédricos estruturais quadráticos de 10 nós (`Tet10`);
-  - Algoritmo de Lanczos (Code_Aster CALC_MODES) para extração de autovalores e modos normais pré-tensionados;
-  - Estatísticas do dataset gerado (`cubesat_fea_doe_dataset.csv`):
-    - Frequência $f_1$: média de $746{,}3\text{ Hz}$ ($572{,}7$ a $1205{,}9\text{ Hz}$);
-    - Transmissibilidade média: $T = 0{,}233$ ($> 76\%$ de atenuação);
-    - Tensão $3\sigma$ média: $85{,}7\text{ MPa}$; Dano de fadiga médio: $D = 0{,}0061 \ll 0{,}25$.
-- **Roteiro de Fala:**
-  > "As simulações de alta ordem foram conduzidas em elementos tetraédricos de segunda ordem Tet10 no solver Code_Aster, ideais para capturar gradientes de tensão nas junções celulares complexas. Cada rodada executa a análise modal por Lanczos seguida da resposta espectral à vibração aleatória GEVS. O dataset consolidado de 250 simulações revelou que o núcleo auxético atenuou, em média, mais de 76% da energia vibratória em relação à base excitadora. Porém, cada simulação completa demanda entre 60 e 120 segundos. Avaliar dezenas de milhares de candidatos em um algoritmo evolutivo levaria semanas. Isso motivou o desenvolvimento do nosso metamodelo neural."
+## Slide 9 — Homogeneização Periódica e Sensibilidade à Fase Vazia ($\epsilon$)
+- **Tempo:** 7:30 – 8:40 (70 s)
+- Em $\mathbf{x}_0$ (malha 96): $\nu_{zx}^H = +2{,}041$ ($\epsilon=10^{-3}$) e $+2{,}282$ ($\epsilon=10^{-5}$).
+- Em $\mathbf{x}^*$ (malha 96, $\epsilon=10^{-5}$): $\nu_{zx}^H = \mathbf{+1{,}062}$, $E_x = 1{,}571\text{ GPa}$, $E_y = 15{,}06\text{ GPa}$, $E_z = 7{,}734\text{ GPa}$, $\rho_{\text{rel}} = 0{,}2215$.
+- **Por que $\epsilon = 10^{-5}$?** Em células abertas dominadas por flexão, o módulo efetivo é muito baixo e $\epsilon = 10^{-3}$ contamina a rigidez; reduzir $\epsilon$ revelou queda mediana relevante de $f_1$ nas células abertas.
 
 ---
 
-## Slide 10 — Physics-Guided ResNet: Arquitetura e Função de Perda
-- **Título do Slide:** Aprendizado Profundo Guiado por Física (Physics-Guided ResNet)
-- **Tempo Estimado:** 01:30 (09:00 – 10:30)
-- **Conteúdo Visual:**
-  - Diagrama da arquitetura neural residual `CubeSatSurrogateResNet`: 5 entradas latentes, 2 blocos residuais com *LayerNorm* e ativações SiLU/GELU;
-  - Formulação da Função de Perda Física Composta:
-    $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{MSE}} + \lambda_{\text{phys}} \mathcal{L}_{\text{GA}} + \lambda_{\text{mono}} \mathcal{L}_{\text{mono}}$$
-    - $\mathcal{L}_{\text{GA}}$: Penalização assintótica baseada em Gibson-Ashby ($f_1 \propto \sqrt{\rho_{\text{rel}}}$);
-    - $\mathcal{L}_{\text{mono}}$: Penalização ReLU para assegurar monotonicidade estrita de rigidez.
-- **Roteiro de Fala:**
-  > "Para substituir o solver computacional de forma confiável, desenhamos a rede profunda residual CubeSatSurrogateResNet. O diferencial desta arquitetura reside na função de perda: ela não minimiza apenas o erro quadrático médio em relação aos dados. Acrescentamos termos de física explícitos. O termo de Gibson-Ashby força a rede a convergir para o comportamento celular assintótico, e o termo de monotonicidade penaliza qualquer gradiente negativo que sugerisse que um aumento na densidade pudesse reduzir a rigidez da estrutura. Isso elimina completamente 'alucinações' numéricas e generalizações não-físicas."
+## Slide 10 — Dispersão de Bloch–Floquet ($\mathbf{x}_0$, malha 128)
+- **Tempo:** 8:40 – 9:50 (70 s)
+- **Evidência contra bandgaps na faixa GEVS:**
+  - Início do 1º ramo óptico: **$39{,}94\text{ kHz}$** ($20\times$ acima do topo da banda GEVS de $2\text{ kHz}$).
+  - **Número de bandgaps completos:** **$0$**.
+  - Razão comprimento de célula / comprimento de onda: $a/\lambda \le 0{,}0042 \ll 1$.
+  - Mudança máxima malha 96 → 128: $1{,}25\%$.
+- **Conclusão física:** Na banda $20$–$2000\text{ Hz}$, não há mecanismo fonônico nem dispersão de Bragg atuando no chassi.
 
 ---
 
-## Slide 11 — Validação do Modelo Substituto e Paridade
-- **Título do Slide:** Desempenho Preditivo e Aceleração Computacional
-- **Tempo Estimado:** 01:00 (10:30 – 11:30)
-- **Conteúdo Visual:**
-  - Gráficos de paridade de 4 painéis (`reports/parity_plots.png`): $f_1$, $\sigma_{3\sigma}$, $G_{\text{rms}}$ e $T$;
-  - Métricas estatísticas no conjunto de teste cego ($N=50$):
-    - $\overline{R^2} = 0{,}9874$ (acurácia média de $98{,}74\%$); $\text{NRMSE}_{\text{médio}} = 2{,}07\%$;
-    - $R^2_{\sigma_{3\sigma}} = 0{,}9989$; $R^2_{T} = 0{,}9981$;
-  - **Latência de Inferência:** $0{,}405\text{ ms}$ por avaliação ($\approx 250.000\times$ mais rápido que o solver de alta fidelidade).
-- **Roteiro de Fala:**
-  > "Os resultados do treinamento em 350 épocas foram excepcionais. No conjunto de teste cego, a rede alcançou um R2 médio de 98,74% e erro relativo normalizado de apenas 2%. Em tensão de pico e transmissibilidade, o R2 superou 99,8%. O tempo de inferência obtido foi de apenas 0,405 milissegundos por avaliação. Ou seja, o que o solver de elementos finitos levava até dois minutos para calcular, a rede calcula mais de 2.400 vezes por segundo, permitindo viabilizar campanhas evolutivas de larga escala."
+## Slide 11 — Resposta Espectral PSD e Transmissibilidade ($T$)
+- **Tempo:** 9:50 – 11:00 (70 s)
+- **Saída em $\mathbf{x}^*$ (`guided_rails`, eixo Z, $1{,}0\text{ kg}$ payload):**
+  - $G_{\text{rms,pay}} = \mathbf{15{,}402\text{ G}_{\text{rms}}}$.
+  - **$T = 1{,}092$** (sobre $14{,}1\text{ G}_{\text{rms}}$ nominal) ou **$1{,}090$** (sobre $14{,}136\text{ G}_{\text{rms}}$ da PSD integrada).
+- **Transparência:** Há **leve amplificação** ($+9{,}2\%$), não atenuação. A diferença entre $1{,}090$ e $1{,}092$ decorre apenas do denominador (integral vs. nominal) e será padronizada na versão final.
 
 ---
 
-## Slide 12 — Orquestração Multi-Agente Determinística (LangGraph)
-- **Título do Slide:** Orquestração Multi-Agente Determinística via LangGraph
-- **Tempo Estimado:** 01:30 (11:30 – 13:00)
-- **Conteúdo Visual:**
-  - Máquina de estados finitos determinística baseada no contrato tipado `CubeSatState`;
-  - Grafo com 4 agentes especialistas e roteamento condicional:
-    `CadDfamAgent` $\rightarrow$ `NeuralSurrogateAgent` $\rightarrow$ `GevsQualifierAgent` $\rightarrow$ `GroundTruthFeaAgent`;
-  - Roteamento de descarte precoce: eliminação imediata de candidatos inviáveis (`REJECTED_DFAM` e `REJECTED_GEVS`);
-  - Trilha de auditoria cronológica UTC para cada decisão.
-- **Roteiro de Fala:**
-  > "Para gerenciar o ciclo de projeto de forma autônoma e auditável, estruturamos uma máquina de estados com o framework LangGraph. Em vez de agentes com comportamento probabilístico livre, implementamos uma governança estritamente determinística e tipada. Cada candidato é triado primeiro pelo CadDfamAgent. Se violar qualquer portão de impressão 3D, o fluxo encerra instantaneamente com código de rejeição. Se aprovado, o modelo neural calcula as respostas dinâmicas em sub-milissegundo, e o GevsQualifierAgent afere o desacoplamento e o dano de Steinberg. Apenas os designs qualificados consomem computação de alta ordem no GroundTruthFeaAgent."
+## Slide 12 — Projeto Selecionado $\mathbf{x}^*$ vs. Baselines (Mesma Massa)
+- **Tempo:** 11:00 – 12:15 (75 s)
+- **Tabela comparativa (`guided_rails`, $1{,}0\text{ kg}$ payload):**
+
+| Projeto | Massa (kg) | $f_1$ (Hz) | $f_1 / f_1(\mathbf{x}^*)$ | $T_z$ (int.) |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbf{x}^*$ (cruzada / X-bracing)** | **$0{,}1672$** | **$859{,}33$** | **$1{,}00\times$** | **$1{,}090$** |
+| Chapa maciça (mesma massa) | $0{,}1672$ | $385{,}32$ | $0{,}45\times$ | $1{,}082$ |
+| Al 6061-T6 usinado (mesma massa) | $0{,}1684$ | $386{,}42$ | $0{,}45\times$ | $1{,}080$ |
+| Chapa maciça ($1{,}6\text{ mm}$) | $0{,}2863$ | $1542{,}86$ | $1{,}80\times$ | $1{,}062$ |
+| Treliça em X $45^\circ$ (mesma massa) | $0{,}1672$ | **$991{,}12$** | **$1{,}15\times$** | $1{,}093$ |
+| Esqueleto aberto (sem painéis) | $0{,}1333$ | $2140{,}30$ | $2{,}49\times$ | $1{,}100$ |
+
+- Chapa maciça equivalente em $f_1$ exigiria $t_{\text{eq}} = 0{,}830\text{ mm}$ ($+27\%$ de massa sob `guided_rails`).
 
 ---
 
-## Slide 13 — Otimização Multiobjetivo NSGA-II
-- **Título do Slide:** Algoritmo Genético NSGA-II e Busca Evolutiva de Larga Escala
-- **Tempo Estimado:** 01:00 (13:00 – 14:00)
-- **Conteúdo Visual:**
-  - Formulação matemática multiobjetivo:
-    $$\min f_1 = m_{\text{total}}, \quad \min f_2 = T = G_{\text{rms, payload}} / G_{\text{rms, base}}$$
-  - Operadores: Cruzamento Binário Simulado (SBX, $\eta_c=15, p_c=0{,}90$), Mutação Polinomial ($\eta_m=20, p_m=0{,}25$);
-  - Critério de Dominação com Restrições de Deb (*Deb's Constrained Domination*);
-  - Campanha: 100 indivíduos $\times$ 100 gerações = **10.000 avaliações executadas em 4,82 segundos**.
-- **Roteiro de Fala:**
-  > "Acoplamos o modelo neural substituto ao algoritmo genético NSGA-II para resolver o problema multiobjetivo de minimizar simultaneamente a massa e a transmissibilidade da carga útil. Adotamos o critério de dominação restrita de Deb, onde indivíduos viáveis dominam inviáveis e soluções inviáveis são ordenadas pela menor violação de restrições normativas. Graças à aceleração neural, executamos 10.000 avaliações de candidatos em apenas 4,82 segundos — um processo que exigiria 277 horas ininterruptas de simulação numérica de alta fidelidade no Code_Aster."
+## Slide 13 — Margens Estáticas e Sensibilidade Pós-Alívio
+- **Tempo:** 12:15 – 13:20 (65 s)
+- **Referência ($FS_y = 1{,}25$, $FS_u = 1{,}40$, $\sigma_y = 230\text{ MPa}$):**
+  - `guided_rails` ($1{,}0\text{ kg}$): cota de parede $23{,}52\text{ MPa}$ → **$MS_{\text{parede}} = +3{,}89$**.
+  - `clamped_feet` ($2{,}00\text{ kg}$): cota de parede $272{,}92\text{ MPa}$ → **$MS_{\text{parede}} = -0{,}58$** (reprovado).
+- **Cenário EOS pós-alívio ($200/310\text{ MPa}$):** guiado $+3{,}25$; engastado $-0{,}63$ (nenhum sinal se inverte).
 
 ---
 
-## Slide 14 — Mapeamento da Fronteira de Pareto
-- **Título do Slide:** Fronteira de Pareto: Trade-off Dinâmico e Espaço de Decisão
-- **Tempo Estimado:** 01:00 (14:00 – 15:00)
-- **Conteúdo Visual:**
-  - Gráfico da Fronteira de Pareto de 4 painéis (`reports/pareto_frontier.png`):
-    - Massa vs. Transmissibilidade; Frequência $f_1$ vs. Massa; Tensão $3\sigma$ vs. Massa; Dano $D$ vs. Transmissibilidade;
-  - Identificação dos dois regimes extremos:
-    - **Regime Ultraleve:** $m < 0{,}10\text{ kg}$, $T \approx 0{,}23 - 0{,}28$, $\sigma_{3\sigma} \approx 180\text{ MPa}$;
-    - **Regime de Ultra-Atenuação:** $T < 0{,}18$, $m \approx 0{,}14 - 0{,}16\text{ kg}$.
-- **Roteiro de Fala:**
-  > "A convergência do NSGA-II gerou 100 designs Pareto-ótimos factíveis. A curva expõe um compromisso físico claro: células de menor espessura e esbeltas atingem massas ultrabaixas em torno de 100 gramas, mas com transmissibilidades em 0,25. No outro extremo, geometrias com maior espessura de costela maximizam o comportamento auxético e amortecem vibrações abaixo de 0,18, porém com massa de 150 gramas. Como selecionar a solução ideal para uma missão aeroespacial real? Para isso, recorremos ao método multicritério TOPSIS."
+## Slide 14 — Fadiga Espectral, Razão de Tensões e Murakami
+- **Tempo:** 13:20 – 14:30 (70 s)
+- **Por que NÃO usar $D \sim 10^{-15}$ como gate primário?**
+  - $D_{\text{Dirlik}} = 1{,}82\times 10^{-15}$, $D_{\text{TB}} = 1{,}63\times 10^{-15}$, $D_{\text{Steinberg}} = 2{,}39\times 10^{-15}$ (trilho macro) resultam da extrapolação de Basquin muito abaixo de $\sigma_e$.
+- **Critério primário adotado ($MS_e$ contra $\sigma_e = 45{,}7\text{ MPa}$, Marin *as-built* $k_a = 0{,}610$, $FS=1{,}0$):**
+  - `guided_rails` ($1{,}0\text{ kg}$): **$MS_e = +0{,}94$** (usinado $75\text{ MPa}$: $+2{,}19$).
+  - `clamped_feet` ($2{,}00\text{ kg}$): **$MS_e = -0{,}83$** (também **viola Murakami** para defeitos $20$–$100\ \mu\text{m}$).
 
 ---
 
-## Slide 15 — Tomada de Decisão Multicritério TOPSIS
-- **Título do Slide:** Método TOPSIS e Seleção do Design de Voo Ótimo (#28)
-- **Tempo Estimado:** 01:00 (15:00 – 16:00)
-- **Conteúdo Visual:**
-  - Formulação TOPSIS com vetor de pesos balanceado:
-    $\mathbf{w} = [w_m = 0{,}35, w_T = 0{,}30, w_{f_1} = 0{,}15, w_{\sigma} = 0{,}10, w_D = 0{,}10]^T$;
-  - Eleição do **Design #28** com coeficiente de proximidade relativa $C_{28}^* = 0{,}814$;
-  - Parametrização microestrutural ótima:
-    - $\theta = 65{,}75^\circ$; $t = 0{,}613\text{ mm}$; $l = 8{,}50\text{ mm}$; $h = 13{,}96\text{ mm}$;
-    - Densidade relativa: $\rho^* / \rho_s = 0{,}1252$ ($12{,}52\%$);
-    - Coeficiente de Poisson efetivo: $\nu_{\text{eff}} = -13{,}81$ (forte expansão lateral sob compressão).
-- **Roteiro de Fala:**
-  > "Pelo método TOPSIS, ponderamos a decisão atribuindo 35% de peso à redução de massa, 30% ao isolamento de vibração e os 35% restantes à rigidez modal, margem de segurança e fadiga. O algoritmo destacou inequivocamente o Design #28 como a melhor solução de compromisso. Esta célula possui ângulo de reentrada de 65,75 graus, espessura de costela de 0,61 milímetros e um coeficiente de Poisson efetivo de menos 13,81. Esse valor fortemente negativo confere ao núcleo uma capacidade ímpar de dissipar ondas acústicas e choques de ejeção."
+## Slide 15 — Memorial Complementar: Quase-Estático, Flambagem e Helicoil
+- **Tempo:** 14:30 – 15:30 (60 s)
+- **Flambagem de Euler ($K = 1$):** parede vertical ($13{,}83\text{ mm}$) $\sigma_{\text{cr}} = 110{,}9\text{ MPa}$; parede inclinada ($9{,}21\text{ mm}$) $\sigma_{\text{cr}} = 250{,}2\text{ MPa}$.
+- **Inserto Helicoil M3 (`15g` quase-estático):** capacidade ao arrancamento $6852\text{ N}$ vs. $147\text{ N}$ aplicados ($MS = +32{,}3$, $FS_u = 1{,}40$).
+- **Fora do escopo atual:** choque pirotécnico/SRS e verificação de impressão de quadros superiores em balanço.
 
 ---
 
-## Slide 16 — Validação Cruzada Física de Alta Ordem
-- **Título do Slide:** Validação Cruzada: FEA Ground Truth vs. Predição Neural
-- **Tempo Estimado:** 01:00 (16:00 – 17:00)
-- **Conteúdo Visual:**
-  - Tabela de validação cruzada para o Design #28:
-
-| Resposta Estrutural | Predição Neural | FEA Ground Truth | Erro Relativo | Limite Normativo | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Massa Estrutural Total** | $0{,}1155\text{ kg}$ | $0{,}1155\text{ kg}$ | $0{,}00\%$ | $\le 0{,}350\text{ kg}$ | **Aprovado** |
-| **Frequência Fundamental ($f_1$)** | $642{,}38\text{ Hz}$ | $579{,}62\text{ Hz}$ | $+10{,}83\%$ | $\ge 100{,}0\text{ Hz}$ | **Aprovado** |
-| **Pico de Tensão $3\sigma$** | $168{,}57\text{ MPa}$ | $166{,}91\text{ MPa}$ | **$+0{,}99\%$** | $\le 184{,}0\text{ MPa}$ | **Aprovado** |
-| **Aceleração da Carga Útil** | $2{,}814\text{ G}_{\text{rms}}$ | $2{,}816\text{ G}_{\text{rms}}$ | **$-0{,}07\%$** | $\le 14{,}1\text{ G}_{\text{rms}}$ | **Aprovado** |
-| **Transmissibilidade ($T$)** | $0{,}19973$ | $0{,}19974$ | **$-0{,}008\%$** | $< 1{,}00$ | **Aprovado** |
-| **Margem de Segurança ($MS_{\text{yield}}$)** | $+0{,}092$ | $+0{,}102$ | $-9{,}80\%$ | $> 0{,}00$ | **Aprovado** |
-| **Dano de Fadiga ($D$)** | $0{,}0543$ | $0{,}0458$ | $+18{,}56\%$ | $\le 0{,}25$ | **Aprovado** |
-
-- **Roteiro de Fala:**
-  > "Para homologar o resultado, reconstruímos a geometria tridimensional do Design #28 e a reanalisamos em alta fidelidade no Code_Aster (Ground Truth). A concordância foi extraordinária: o erro relativo na tensão de pico foi de apenas 0,99% (168,57 MPa predito contra 166,91 MPa real), ambas seguras frente ao limite admissível de 184 MPa. A transmissibilidade foi idêntica até a quarta casa decimal, com erro de 0,008%. A frequência fundamental real foi de 579,6 Hz — quase seis vezes acima do patamar da NASA — e o dano de fadiga de 0,046 garante uma vida útil cinco vezes superior aos 120 segundos do lançamento."
+## Slide 16 — Metamodelo ResNet e Diagnóstico do Viés de Prior
+- **Tempo:** 15:30 – 16:40 (70 s)
+- **Desempenho de produção ($N = 230$, 10 sementes):**
+  - Média por semente: $R^2_{f_1} = 0{,}904 \pm 0{,}065$ (NRMSE $7{,}59\%$), $R^2_\sigma = 0{,}922 \pm 0{,}101$, $R^2_{G_{\text{rms}}} = 0{,}899 \pm 0{,}047$.
+  - Agrupado (*pooled*, 350 pares): $R^2_{f_1} = 0{,}898$, $R^2_\sigma = 0{,}919$, $R^2_{G_{\text{rms}}} = 0{,}897$.
+- **Meta $R^2 \ge 0{,}95$ NÃO atingida.** Em $\mathbf{x}^*$, o metamodelo subestimou $f_1$ em **$-10{,}24\%$** ($771{,}32$ vs. $859{,}33\text{ Hz}$).
+- **Ablação ($K=5$ ensembles independentes):** o prior de monotonicidade sobre a densidade analítica (inválida após o cruzamento) causou **$-10{,}03\text{ pp}$** do viés ($p = 4{,}0 \times 10^{-4}$). Sem priors, o viés cai para **$-1{,}28\%$**.
 
 ---
 
-## Slide 17 — Benchmark com o Chassi Monolítico Convencional
-- **Título do Slide:** Comparação de Desempenho: Chassi Monolítico vs. Chassi Auxético
-- **Tempo Estimado:** 01:00 (17:00 – 18:00)
-- **Conteúdo Visual:**
-  - Tabela comparativa e gráficos de barras:
-
-| Parâmetro de Desempenho | Chassi Monolítico (Baseline Sólido) | Chassi Auxético Otimizado (Design #28) | Ganho Relativo |
-| :--- | :---: | :---: | :---: |
-| **Massa Estrutural** | $0{,}308\text{ kg}$ | $0{,}116\text{ kg}$ | **$-62{,}49\%$** ($192\text{ g}$ poupados) |
-| **Transmissibilidade ($T$)** | $0{,}850$ | $0{,}1997$ | **$-76{,}50\%$** ($12{,}6\text{ dB}$ atenuados) |
-| **Aceleração na Carga Útil** | $12{,}00\text{ G}_{\text{rms}}$ | $2{,}82\text{ G}_{\text{rms}}$ | **$-76{,}50\%$** (Proteção passiva total) |
-| **Primeira Frequência Natural** | $512{,}0\text{ Hz}$ | $579{,}6\text{ Hz}$ | **$+13{,}20\%$** (Rigidez dinâmica superior) |
-| **Margem de Segurança ($MS$)** | $+0{,}35$ | $+0{,}10$ | **Conforme NASA GEVS** |
-| **Dano de Fadiga ($D$)** | $0{,}012$ | $0{,}046$ | **Qualificado ($D \le 0{,}25$)** |
-
-- **Roteiro de Fala:**
-  > "Ao confrontarmos o design ótimo eleito com o chassi monolítico de alumínio sólido tradicional, as vantagens são contundentes. Reduzimos a massa em 62,5%, poupando 192 gramas que podem ser reinvestidos em instrumentação científica ou baterias de lítio. Atenuamos a energia vibratória transmitida à carga útil em 76,5% — uma redução de 12,6 decibéis. A aceleração nos PCBs caiu de 12 Grms para apenas 2,8 Grms, sem a necessidade de coxins viscoelásticos. Além disso, a frequência natural aumentou 13,2%, desmistificando a ideia de que estruturas celulares aliviadas seriam necessariamente mais moles."
+## Slide 17 — Otimização Multiobjetivo e Benchmark com BO em FEA Real
+- **Tempo:** 16:40 – 17:40 (60 s)
+- **Não dominância em $\mathbf{x}^*$:** `0` amostras entre as 230 do DoE dominam $\mathbf{x}^*$ em $(m, T, f_1)$ (fronteira viável de 41 pontos). Na projeção 2D $(m, f_1)$, $\mathbf{x}^*$ aparece abaixo da curva azul porque $T$ não é mostrado no plano.
+- **Benchmark (`qLogNEHVI` sobre FEA vs. `NSGA-II` no metamodelo, 10 sementes, mesmo custo):**
+  - $\text{HV}_{\text{norm}}$: **$0{,}535 \pm 0{,}004$** vs. $0{,}526 \pm 0{,}014$ (diferença pareada $+0{,}0091$, $7/10$ melhores, Wilcoxon $p = 0{,}064$).
 
 ---
 
-## Slide 18 — Conclusões
-- **Título do Slide:** Conclusões e Metas Alcançadas
-- **Tempo Estimado:** 00:45 (18:00 – 18:45)
-- **Conteúdo Visual:**
-  - Síntese dos objetivos superados:
-    - Viabilidade técnica e normativa de metamateriais auxéticos em nanossatélites;
-    - Alívio estrutural recorde de $62{,}5\%$ com plena conformidade CalPoly e NASA GEVS;
-    - Eficiência computacional: aceleração de $> 200.000\times$ com precisão física de $98{,}7\%$;
-    - Reprodutibilidade científica via código modular, tipado e coberto por 50 testes automatizados.
-- **Roteiro de Fala:**
-  > "Em conclusão, este trabalho comprova que a união entre manufatura aditiva metálica e aprendizado profundo guiado por física permite projetar satélites mais leves, mais rígidos e com capacidade intrínseca de proteção dinâmica. Atingimos plenamente todas as metas propostas: reduzimos a massa em mais de 62%, atenuamos a vibração em 76%, aceleramos a exploração de projeto em mais de 200.000 vezes e garantimos a qualificação de voo perante as normas da NASA."
+## Slide 18 — Sensibilidade a Tolerâncias L-PBF em $\mathbf{x}^*$
+- **Tempo:** 17:40 – 18:30 (50 s)
+- Varreduras determinísticas FEA ($35$ projetos; $21$ na vizinhança de tolerância):
+  - $f_1 \in [839{,}29;\ 865{,}73]\text{ Hz}$ ($-2{,}33\%$ a $+0{,}75\%$), $T \in [1{,}092;\ 1{,}094]$, $m \in [0{,}1615;\ 0{,}1731]\text{ kg}$.
+  - **Salto na fronteira de cruzamento:** de $c = +0{,}05\text{ mm}$ ($785{,}36\text{ Hz}$) para $c = +0{,}20\text{ mm}$ ($305{,}57\text{ Hz}$, queda de $-61{,}1\%$).
 
 ---
 
-## Slide 19 — Trabalhos Futuros
-- **Título do Slide:** Próximos Passos e Trabalhos Futuros
-- **Tempo Estimado:** 00:45 (18:45 – 19:30)
-- **Conteúdo Visual:**
-  - Manufatura física de corpos de prova L-PBF em AlSi10Mg e validação em mesa vibratória (*shaker table*);
-  - Caracterização termoelástica em câmara de vácuo térmico (TVAC, $-40^\circ\text{C}$ a $+85^\circ\text{C}$);
-  - Extensão da metodologia paramétrica para CubeSats de maior porte (3U, 6U e 12U) com Gradação Funcional de Densidade (FGL) tridimensional contínua;
-  - Ensaios de degradação por oxigênio atômico (AO) e radiação em ambiente LEO.
-- **Roteiro de Fala:**
-  > "Como continuidade natural desta pesquisa, recomendamos como próximos passos: primeiro, a impressão física de protótipos industriais em AlSi10Mg e realização de testes físicos em mesa vibratória triaxial para confronto espectral; segundo, a modelagem termoestrutural acoplada em câmara de vácuo térmico TVAC para avaliar a condutividade anisotrópica do núcleo durante eclipses orbitais; e terceiro, a extensão da formulação para arquiteturas maiores de 3U, 6U e 12U com gradação funcional contínua de rigidez."
+## Slide 19 — Limitações Declaradas e Trabalhos Futuros
+- **Tempo:** 18:30 – 19:20 (50 s)
+- Sem fabricação física, cupons de tração/fadiga, tomografia de porosidade ou teste em shaker (**verificação computacional, não qualificação de voo nem TRL formal**).
+- `Code_Aster` verificou apenas o problema modal; resposta PSD roda somente em `scikit-fem`.
+- Contato unilateral P-POD (`elastic_guides` inconclusivo), rugosidade efetiva L-PBF ($2Ra \approx 0{,}05\text{ mm}$), inércia rotacional/CG real da pilha PC/104 e choque de separação (SRS) ficam para etapas experimentais e numéricas futuras.
+- Próximo passo natural: manufatura de cupons em AlSi10Mg, caracterização de curva S-N real e validação em bancada vibratória.
 
 ---
 
-## Slide 20 — Agradecimentos e Arguição
-- **Título do Slide:** Agradecimentos e Abertura para a Banca Examinadora
-- **Tempo Estimado:** 00:30 (19:30 – 20:00)
-- **Conteúdo Visual:**
-  - Frase de fechamento do projeto;
-  - Agradecimentos à UESC, ao corpo docente de Engenharia e à orientadora Prof.ª Dr.ª Nila Cecília de Faria Lopes Medeiros;
-  - Dados para contato (e-mail institucional e repositório GitHub do projeto: `https://github.com/Marques-svnt/tcc-cubesats`);
-  - "Muito obrigado pela atenção. Estou à disposição para as perguntas da banca examinadora."
-- **Roteiro de Fala:**
-  > "Gostaria de expressar meus sinceros agradecimentos à Universidade Estadual de Santa Cruz, aos professores do curso de Engenharia e, de modo especial, à minha orientadora Prof.ª Dr.ª Nila Cecília pelo incentivo, orientação e rigor acadêmico ao longo de todo este percurso. Agradeço também aos membros da banca pelo tempo e pelas valiosas considerações. O repositório com o código-fonte, dados e documentação encontra-se disponível publicamente no GitHub. Muito obrigado e coloco-me à inteira disposição para as perguntas da banca examinadora."
+## Slide 20 — Síntese Final e Arguição
+- **Tempo:** 19:20 – 20:00 (40 s)
+- **Três mensagens finais:**
+  1. No envelope 1U, as células reentrantes cruzam e agem como treliça em X (não auxéticas), sem atenuação passiva ($T = 1{,}092$, 0 bandgaps).
+  2. Sob guias rígidas (`guided_rails`), $\mathbf{x}^*$ supera chapa maciça equivalente ($2{,}23\times$ em $f_1$), com margens positivas ($MS_{\text{parede}} = +3{,}89$, $MS_e = +0{,}94$), mas perde para treliça em X $45^\circ$ ($+15{,}3\%$).
+  3. A análise de ablação expõe o risco real de priors físicos inválidos fora do seu domínio (viés de $-10{,}03\text{ pp}$).
+- **Abertura para arguição da banca examinadora.** *(Sem agradecimentos a financiamento ou apoio institucional.)*
 
 ---
+
+## Guia de Arguição da Banca: 16 Perguntas Hostis e Respostas Blindadas (`truth.json`)
+
+1. **Por que o trabalho trata de células reentrantes/auxéticas se nem $\mathbf{x}_0$ nem $\mathbf{x}^*$ são auxéticos?**  
+   Porque o trabalho testa (e refuta) essa hipótese sob o envelope real 1U. A condição $h/l > 2\sin\theta + t/l$ separa células abertas auxéticas de células cruzadas. Em $\mathbf{x}_0$, $h/l = 1{,}425 < 1{,}824$ ($\nu_{zx}^H = +2{,}041$ em $\epsilon=10^{-3}$; $+2{,}282$ em $\epsilon=10^{-5}$); em $\mathbf{x}^*$, $h/l = 1{,}4961 < 1{,}4992$ ($\nu_{zx}^H = +1{,}062$). A célula não cruzada ($h=25\text{ mm}$) é auxética ($\nu_{zx}^H = -1{,}480$ em $\epsilon=10^{-3}$), mas perde rigidez estrutural.
+
+2. **A figura da fronteira de Pareto mostra $\mathbf{x}^*$ abaixo da linha azul — ele é dominado?**  
+   Não em 3D. Nenhuma das 230 análises do DoE domina $\mathbf{x}^*$ em $(m, T, f_1)$ (`n_dominating_samples = 0`, fronteira viável de 41 pontos). A linha azul é a projeção 2D em $(m, f_1)$, omitindo $T$; o ponto acima na mesma massa tem $T$ marginalmente superior. Ainda assim, reconhecemos que a Formulação A é plana em $T$.
+
+3. **Se a treliça em X a $45^\circ$ de mesma massa tem $f_1 = 991{,}12\text{ Hz}$ (contra $859{,}33\text{ Hz}$) e o esqueleto sem painéis tem $2140{,}30\text{ Hz}$, para que serve o painel reentrante?**  
+   Com guias rígidas, ele **não** vence a treliça em X nem o esqueleto — vence apenas a chapa maciça de mesma massa ($859{,}33$ vs. $385{,}32\text{ Hz}$, $2{,}23\times$). Os painéis fecham volume e suportam células solares, mas o achado honesto é que, uma vez cruzada, a geometria reentrante não é a topologia ótima de rigidez.
+
+4. **Com pés engastados ($2{,}00\text{ kg}$), $MS_{\text{parede}} = -0{,}58$, $MS_e = -0{,}83$ e até Murakami falha. O chassi quebra?**  
+   Sim, se for engastado apenas pelos pés sem guias laterais (`clamped_feet`, cota de parede $272{,}92\text{ MPa}$, RVE máx. $200{,}46\text{ MPa}$). O projeto é viável **exclusivamente** com guiamento lateral rígido dos trilhos previsto pela CDS/P-POD (`guided_rails`: $MS_{\text{parede}} = +3{,}89$, $MS_e = +0{,}94$).
+
+5. **Com guias elásticas ($k_{\text{guia}} = 10^3\text{ N/mm}$), $MS = +9{,}06$, mas a excursão lateral é $1{,}04\text{ mm}$ para folga de $0{,}20\text{ mm}$. Isso faz sentido?**  
+   Não como previsão física final — por isso o caso é declarado **inconclusivo**. Sem contato unilateral, o modelo linear bilateral permitiria penetração na parede do P-POD. Um modelo transiente com contato e atrito é necessário para fechar esse caso.
+
+6. **O metamodelo não atingiu $R^2 \ge 0{,}95$ ($0{,}904$, NRMSE $7{,}59\%$) e errou $-10{,}24\%$ em $f_1$ no $\mathbf{x}^*$. Por que usá-lo?**  
+   Ele apenas guiou a busca; todos os números finais vêm do FEA (`scikit-fem` + `Code_Aster`). A ablação ($K=5$ conjuntos independentes) provou que o prior de monotonicidade sobre a densidade analítica (inválida pós-cruzamento) explica $-10{,}03\text{ pp}$ do viés ($p = 4{,}0\times 10^{-4}$). Sem priors, o viés cai para $-1{,}28\%$.
+
+7. **Por que a legenda da Fig. 8 no TCC exibe $T = 1{,}090$ e a Tabela 7 exibe $T = 1{,}092$? E a Fig. 5 exibe $R^2 = 0{,}898$ vs. $0{,}904$ na Tabela 6?**  
+   São diferenças de definição de pós-processamento já mapeadas na auditoria: $T = 1{,}090$ divide pela integral da PSD ($14{,}1356\text{ G}_{\text{rms}}$) e $T = 1{,}092$ pelo nominal ($14{,}1\text{ G}_{\text{rms}}$); $R^2 = 0{,}898$ é agrupado (*pooled*, 350 pares) e $0{,}904$ é a média por semente. Ambos estão em unificação para o depósito final.
+
+8. **Como falar em "isolamento dinâmico" se $T = 1{,}092$ e não há bandgap?**  
+   Não falamos — a hipótese $H_2$ ($T < 0{,}5$) foi **formalmente refutada**. Em $20$–$2000\text{ Hz}$, $a/\lambda \le 0{,}0042 \ll 1$, o 1º ramo óptico abre em $39{,}94\text{ kHz}$ (0 gaps completos) e há leve amplificação acima de $800\text{ Hz}$.
+
+9. **Por que $t = 0{,}616\text{ mm}$ é válido sem considerar rugosidade L-PBF ($Ra \approx 10$–$25\ \mu\text{m}$)?**  
+   O limite $t_{\min} = 0{,}50\text{ mm}$ segue a regra mínima de parede L-PBF sem *knockdown* geométrico; perda bilateral de $2Ra \approx 0{,}05\text{ mm}$ reduziria $t$ em $\sim 8\%$. Na varredura $t \pm 0{,}08\text{ mm}$, $f_1$ varia só $3{,}3\text{ Hz}$ no lado cruzado, mas flambagem ($\propto t^2$) e tensões locais precisam de reavaliação após ensaio de cupons.
+
+10. **O dano de fadiga é $D \sim 10^{-15}$. Como confiar num número 15 ordens de grandeza abaixo de 1?**  
+    Não confiamos nele como critério primário — é artefato da extrapolação de Basquin abaixo de $\sigma_e$. O gate primário é a razão de tensões $MS_e = \sigma_e/\sigma_{3\sigma} - 1$ contra $\sigma_e = 45{,}7\text{ MPa}$ (*as-built*, $k_a = 0{,}610$), resultando em $+0{,}94$ (guiado) e $-0{,}83$ (engastado).
+
+11. **O fator de Marin $k_a = 0{,}610$ vem da curva "forjado" para aço, não AlSi10Mg *as-built*. E se for pior?**  
+    É uma limitação declarada. Mesmo com $k_a = 0{,}50$, a margem guiada segue positiva ($+0{,}59$); contudo, tensão residual de tração ($+44\text{ MPa}$, Strauß & Löwisch, 2024) e ausência de FS adicional sobre $\sigma_e$ exigem curva S-N experimental do lote real.
+
+12. **O material é *as-manufactured* ($230/460\text{ MPa}$), mas a rota usa alívio de tensões. Não há contradição?**  
+    É uma hipótese explícita testada por sensibilidade: com EOS pós-alívio ($200/310\text{ MPa}$), $MS_{\text{parede}}$ guiado cai de $+3{,}89$ para $+3{,}25$ e engastado vai de $-0{,}58$ para $-0{,}63$ — nenhum sinal se inverte.
+
+13. **Por que a célula aberta ($h = 25\text{ mm}$) depende tanto de $\epsilon$ da fase vazia?**  
+    Porque células abertas dominadas por flexão têm módulo efetivo muito baixo ($\sim 0{,}01$–$0{,}17\text{ GPa}$), e mesmo $\epsilon = 10^{-4}$ contamina o vazio. Adotando $\epsilon = 10^{-5}$, $\nu_{zx}^H$ e $f_1$ convergem de modo mais fidedigno (queda mediana relevante nas células abertas).
+
+14. **Por que a carga útil de $1{,}0\text{ kg}$ não tem inércia rotacional nem CG realista?**  
+    Simplificação explicitada nas limitações: foi distribuída como massa não estrutural nos trilhos. Modos de tombamento (*rocking modes*) da pilha PC/104 não são capturados e são prioridade de trabalho futuro.
+
+15. **O `Code_Aster` rodou só no modal e não houve ensaio físico. Qual o grau de confiança?**  
+    Há **verificação numérica cruzada** (`scikit-fem` vs. `Code_Aster`: diff máx. $7{,}17\times 10^{-6}$ nos 12 modos; painel resolvido vs. homogeneizado $-6{,}20\%$ em $f_1$, conservador), **não validação experimental**. Não reivindicamos TRL formal nem qualificação de voo.
+
+16. **Sem choque de separação (SRS) e sem fonte normativa para a mola do P-POD, o memorial está completo?**  
+    Cobre cargas quase-estáticas ($15g$), flambagem de paredes ($110{,}9/250{,}2\text{ MPa}$) e Helicoil M3 ($6852$ vs. $147\text{ N}$, $MS = +32{,}3$), mas declara explicitamente que choque pirotécnico/SRS e verificação de impressão de quadros em balanço estão fora do escopo atual.

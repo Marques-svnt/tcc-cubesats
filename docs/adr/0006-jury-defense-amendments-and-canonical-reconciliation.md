@@ -1,8 +1,10 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 ---
 title: "ADR 0006: Reconciliação Canônica Multiescala e Cumprimento das Exigências da Banca Examinadora"
 domain: "Estruturas Aeroespaciais / Metamateriais / Otimização"
 date: 2026-10-11
-status: "Aceito"
+status: \"Substituído (pré-FUV v3.0)\"
 tags:
   - adr
   - arquitetura

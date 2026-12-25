@@ -1,9 +1,12 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # 0001. Delimitation between PLA Interface Prototype and AlSi10Mg Flight Structure under Incomplete Similarity
 
 Establish strict technical separation between the 3D printed polymer model (PLA) used exclusively for virtual/physical CAD packaging fit-checks and the metallic flight chassis (AlSi10Mg LPBF) evaluated for dynamic space qualification, explicitly rejecting any cross-material structural extrapolation due to incomplete similitude.
 
 ## Status
-Accepted
+Superseded (pré-FUV v3.0 — ver `truth.json` e ADR-0008)
+
 
 ## Context & Problem Statement
 During initial CubeSat development, a rapid polymeric prototype was fabricated in Polylactic Acid (PLA) to evaluate volumetric packaging of internal PC/104 electronic boards, antenna release clearance, and sliding tolerance within the P-POD deployer rails. 

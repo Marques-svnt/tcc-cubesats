@@ -1,9 +1,12 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # 0003. Re-entrant Auxetic Unit Cell Parameterization and LPBF DfAM Geometric Constraints
 
 Parameterize the auxetic cellular lattice using a 4-parameter re-entrant geometry $[\theta, t, l, h]^\top$ designed to achieve negative Poisson's ratio ($\nu_{\text{eff}} < 0$) and broadband vibration attenuation, while embedding strict Design for Additive Manufacturing (DfAM) constraints directly into the optimization search space to ensure support-free Laser Powder Bed Fusion (LPBF) printability.
 
 ## Status
-Accepted
+Superseded (pré-FUV v3.0 — ver `truth.json` e ADR-0008)
+
 
 ## Context & Problem Statement
 Conventional CubeSat chassis rely on monolithic machined aluminum panels (Al 6061-T6), which are rigid and simple to machine but exhibit poor acoustic damping, transferring high dynamic shock and random vibration directly to internal electronics. 

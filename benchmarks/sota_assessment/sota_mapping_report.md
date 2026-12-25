@@ -1,9 +1,11 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # Relatório de Mapeamento do Estado da Arte (SOTA)
 
 **Tema da Pesquisa:** Otimização Estrutural de Chassi CubeSat 1U com Metamateriais Auxéticos em AlSi10Mg sob Cargas Dinâmicas de Lançamento  
 **Data:** 2026-10-11  
 **Responsável:** Comitê Técnico de Pesquisa Aeroespacial & Especialista em Cienciometria (Padrão Qualis A1 / Q1)  
-**Status:** Mapeamento Concluído e Auditado  
+**Status:** Substituído (DOCUMENTO HISTÓRICO pré-FUV v3.0 — ver `truth.json`)
 
 ---
 

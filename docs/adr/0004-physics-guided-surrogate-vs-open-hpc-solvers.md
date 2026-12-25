@@ -1,9 +1,12 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # 0004. Hybrid Evaluation Architecture: Physics-Guided ResNet Surrogate coupled with Open-Source High-Fidelity FEA Solvers
 
 Deploy a Physics-Guided Deep Residual Neural Network (ResNet) incorporating Gibson-Ashby loss penalties as an ultra-fast surrogate model ($0.405\text{ ms}$ inference) for iterative multi-objective evolutionary optimization, while maintaining an open-source high-fidelity numerical pipeline (Gmsh + Code_Aster + CalculiX + OpenRadioss) for ground-truth validation and modal verification.
 
 ## Status
-Accepted
+Superseded (pré-FUV v3.0 — ver `truth.json` e ADR-0008)
+
 
 ## Context & Problem Statement
 Multi-objective optimization algorithms (such as NSGA-II) typically require thousands of candidate evaluations to thoroughly explore the 4D geometric design space and map the Pareto frontier. 

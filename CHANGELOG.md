@@ -231,3 +231,44 @@ Redação: tabela de material (livro) com σy e σu "EOS, as manufactured, verti
 ### EAAI: declaração de IA igual à do AST (1/11/2026)
 
 `03-Engineering-Applications-of-AI-Elsevier/main.tex` e manuscrito anônimo: "Claude (Anthropic) and Gemini (Google) … support the writing" → texto idêntico ao do AST (Claude Code e Antigravity, revisão de código e resultados, edição e formatação do texto, orquestração das tarefas). Decisão do autor; substitui a alteração anterior do mesmo dia.
+
+## Rodada Final Pré-Banca (Onda 2 — 25/12/2026)
+
+Revisão e correção de código, lint, testes, CI, documentação pública e manuscritos (base `truth.json`, FUV v3.0):
+
+### Código, Física, Lint e Ferramentas (`fixer-code-ci`)
+- **`[CODE-01]` Timeout de otimização corrigido:** `src/optimization/nsga2_optimizer.py` recebeu `use_voxel_density: bool = False` (padrão rápido usando densidade analítica limitada a `[0, 1]` durante a busca; opção de densidade voxel exata RVE-96 via `use_voxel_density=True` no pós-processamento). `tests/test_optimization.py` deixou de sofrer timeout (>240 s) e passou integralmente (9/9).
+- **`[TCC-01]` Denominador de `T` documentado sem alterar `truth.json`:** `src/analysis/scikit_fem_chassis_solver.py` explicita que `solve_chassis()` divide pela RMS integrada da PSD (`~14.1356 G_rms`, `T ≈ 1.0896` em `x*`, usado em `F1_baselines`), enquanto `evaluate_chassis_design()` divide pelo nível nominal `14.1 G_rms` (`T = 1.09235` em `x*` / `truth.json`).
+- **Bugs reais, avisos legados e docstrings (`[CODE-06/07/08/09/10/11]`, `[TCC-07/09/11/16]`):**
+  - `src/core/geometry.py`: corrigido `B023` em `unit()` (`axis: int = s_axis`), docstring `45 <= theta <= 89`, e log `warning` explícito quando `h/l <= 2*sin(theta)` (valor numérico preservado).
+  - `src/neural/surrogate_model.py`: `epoch` → `_epoch` (`B007`).
+  - `src/analysis/spectral_fatigue_flife.py`: guarda `stress_amplitude_mpa <= 0` e nota/log para valores não físicos (> `1e6 µm`) em `murakami_critical_defect_um`.
+  - `src/cad/cadquery_engine.py`: `'Approved'` → `'Research Model - Not Flight Qualified'` no cabeçalho STEP.
+  - `src/core/schemas.py`: `CanonicalFlightParameters` marcado como `DEPRECATED (pre-FUV v3.0 legacy Design #28)` (mantido para compatibilidade com `tests/test_properties.py`).
+  - `src/analysis/open_fea_kernel.py`, `calculix_runner.py`, `ansys_batch_runner.py`: aviso `DEPRECATED (pre-FUV v3.0 proxy/stub)` no docstring.
+  - `src/analysis/code_aster_runner.py`: `Lanczos` → `SORENSEN`, `7000A` → `7000B`.
+  - `src/analysis/nasa_gevs_utils.py`: `NASA-STD-5020` / `f1 >= 500.0 Hz` → `NASA GSFC-STD-7000B` / `f1 >= 100.0 Hz`.
+  - `src/core/physics.py`: `FoS = 2.0 on life` → `4.0 on life`; `NASA-STD-5020B` → `NASA-STD-5001B / GSFC-STD-7000B`.
+  - `src/agents/orchestrator.py`: `AntigravitySkill` e `MissionPhase` migrados para `enum.StrEnum` (`UP042`).
+  - `src/cad/cadquery_engine.py` e `src/mesh/gmsh_engine.py`: `importlib.util.find_spec` no lugar de imports não usados (`F401`).
+  - `run_pipeline.py`: `3.14159` → `math.pi` e aviso explícito de que é demonstração analítica simplificada (não o solver `scikit-fem`).
+  - `scripts/setup_linux_env.sh`: `uv sync --frozen --extra test`, `calculix-ccx` marcado como opcional e comando real de compilação LaTeX (removida referência a `./scripts/compile_monografia.sh`).
+  - `tools/scan_legacy.py`: suporte a arquivos avulsos na CLI (`if root_path.is_file()`).
+  - `scripts/export_springer_brief_artifacts.py`: removida a frase ociosa `"Margins above 100 are written as $> 100$."` de `tab_margins.tex` para sincronizar com a revisão da monografia (`[MS-12]`).
+- **Testes, CI, Makefile e `pyproject.toml` (`[CODE-02/03/12/15/16]`):**
+  - `tests/test_monograph_and_synthesis.py`: removidos os 3 testes sempre pulados (`monografia_v3..v5`) e substituída a validação do legado `reports/flight_design_comparison.json` / `reports/pareto_frontier.png` por validação de `truth.json` (FUV v3.0); título do Slide 20 atualizado para `Síntese Final e Arguição`.
+  - `tests/test_eaai_artifacts.py`: asserção de `PENDING-USER` atualizada de `== 1` para `== 0` (após `[MS-01]`).
+  - `ci/workflows/ci.yml`: `monograph-compilation` condicional (`if: hashFiles('monografia/Main.tex') != ''`) e smoke test validando `truth.json` + testes de sincronização (`make check`).
+  - `.gitignore`: adicionado `.scratch/`. `.github/` permanece ignorado por política local (`.github/workflows/ci.yml` não foi alterado/versionado nesta rodada).
+  - `Makefile`: adicionados alvos `lint` e `test`.
+  - `pyproject.toml`: adicionado grupo `dev = ["ruff>=0.6.0", "mypy>=1.10.0"]` em `optional-dependencies`.
+- **Verificações finais:**
+  - `ruff check src tests` → `All checks passed!` (0 erros; eram 444).
+  - `ruff format --check src tests` → `76 files already formatted`.
+  - `make check` → `28 passed in 4.43s`.
+  - `.venv/bin/pytest -q --tb=short` → `224 passed, 1 warning in 173.89s (0:02:53)` (0 falhas, 0 skips, 0 timeouts).
+
+### Docs Públicos, Reports e Manuscritos (`fixer-docs-presentation`, `fixer-manuscripts`)
+- Documentação pública (`README.md`, `AGENTS.md`, `GLOSSARY.md`, `CLAUDE.md`, `docs/CANONICAL_PARAMETERS.md`, `docs/FIGURE_PROVENANCE.md`), banners históricos em ADRs/specs/benchmarks/reports legados, limpeza de `reports/` (incl. `flight_design_comparison.json` e `pareto_frontier.png`), `reports/apresentacao_banca_tcc.md` (20 slides FUV v3.0) e `reports/uncertainty_quantification_flight_report.{md,json}`.
+- PDFs recompilados e verificados sem erros/undefined: TCC UESC (62 pp.), SpringerBriefs (121 pp.), AST (35 pp.) e EAAI (26/23/1 pp.).
+- Relatório consolidado: `reports/AUDITORIA_FINAL_PRE_BANCA.md`.

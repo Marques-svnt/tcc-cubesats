@@ -1,3 +1,5 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # ADR 0005: Integração do Pipeline CAD B-Rep (build123d/OpenCASCADE), Malhador Gmsh Tet10 e Qualificação Espectral NASA GEVS
 
 **Status:** Aprovado / Implementado  

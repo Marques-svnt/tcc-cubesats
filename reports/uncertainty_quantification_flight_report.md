@@ -1,7 +1,7 @@
 ---
 title: Relatório Executivo de Quantificação de Incerteza (UQ) e Tolerâncias LPBF
 domain: Aerospace Structural Optimization & Metamaterials
-date_synced: 2026-12-06
+date_synced: 2026-12-25
 author: Gabriel Marques de Andrade
 institution: Universidade Estadual de Santa Cruz (UESC 2026)
 project: CubeSat 1U Auxetic Chassis Optimization & NASA GEVS Qualification
@@ -27,7 +27,7 @@ Este relatório formaliza a verificação de conformidade segundo a norma **NASA
 * **Comprimento da Costela ($l$):** $\Delta l \sim \mathcal{N}(0, (20\ \mu	ext{m})^2)$
 * **Altura Vertical ($h$):** $\Delta h \sim \mathcal{N}(0, (20\ \mu	ext{m})^2)$
 * **Amostras de Monte Carlo:** $N = 10,000$ realizações vetorizadas via rede neural *Physics-Guided ResNet*.
-* **Tempo de Inferência:** 0.0098 s
+* **Tempo de Inferência:** 0.0054 s
 
 ---
 

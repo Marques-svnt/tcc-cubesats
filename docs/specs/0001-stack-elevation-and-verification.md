@@ -1,3 +1,5 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # Spec: Stack Elevation, Verification & Validation according to NASA-STD-7009B and ASME V&V 10
 
 ## Problem Statement

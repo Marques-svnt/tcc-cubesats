@@ -15,7 +15,10 @@ tags:
   - mlops
   - devops-ci-cd
   - cubesat
+status: "Substituído (pré-FUV v3.0)"
 ---
+
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
 
 # Pesquisa e Plano Diretor de Elevação Arquitetural: Confiabilidade, Reprodutibilidade e Qualidade de Software na Stack Tecnológica
 **Projeto:** CubeSat 1U em Baixa Órbita (LEO) — Otimização de Volume e Geometria para Maximização de Desempenho Estrutural e Funcional  

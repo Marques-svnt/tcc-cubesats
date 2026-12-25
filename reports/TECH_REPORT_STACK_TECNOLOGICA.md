@@ -15,7 +15,10 @@ tags:
   - ai-surrogate
   - nasa-gevs
   - open-source-hpc
+status: "Substituído (pré-FUV v3.0)"
 ---
+
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
 
 # Relatório Técnico de Avaliação Arquitetural da Stack Tecnológica
 **Projeto:** Otimização Estrutural de Chassi CubeSat 1U com Metamateriais Auxéticos em AlSi10Mg sob Cargas Dinâmicas de Lançamento  

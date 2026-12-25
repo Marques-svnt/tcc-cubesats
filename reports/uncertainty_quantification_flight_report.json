@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp_utc": "2026-12-06T13:20:53.826794+00:00",
+    "timestamp_utc": "2026-12-25T19:05:56.608167+00:00",
     "standard": "NASA GSFC-STD-7000A / ASME V&V 10",
     "material": "AlSi10Mg L-PBF Stress Relieved",
     "monte_carlo_draws": 10000
@@ -95,7 +95,7 @@
         "prob_ms_yield_positive": 1.0,
         "prob_ms_ultimate_positive": 1.0,
         "prob_fatigue_qualified": 1.0,
-        "execution_time_sec": 0.009822353997151367
+        "execution_time_sec": 0.0054418540003098315
       }
     },
     {
@@ -181,7 +181,7 @@
         "prob_ms_yield_positive": 1.0,
         "prob_ms_ultimate_positive": 1.0,
         "prob_fatigue_qualified": 1.0,
-        "execution_time_sec": 0.009651102998759598
+        "execution_time_sec": 0.005092842000522069
       }
     },
     {
@@ -267,7 +267,7 @@
         "prob_ms_yield_positive": 1.0,
         "prob_ms_ultimate_positive": 1.0,
         "prob_fatigue_qualified": 1.0,
-        "execution_time_sec": 0.009265018001315184
+        "execution_time_sec": 0.005101224999634724
       }
     }
   ]

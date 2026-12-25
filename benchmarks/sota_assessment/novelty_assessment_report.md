@@ -1,9 +1,11 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 # Relatório de Avaliação do Grau de Inovação Científica
 
 **Projeto / Artigo:** Otimização Estrutural de Chassi CubeSat 1U com Metamateriais Auxéticos em AlSi10Mg sob Cargas Dinâmicas de Lançamento  
 **Data:** 2026-10-11  
 **Avaliador:** Comitê de Avaliação de Originalidade e Auditoria Científica (Padrão Qualis A1 / Q1)  
-**Status:** Avaliação Concluída e Certificada  
+**Status:** Substituído (DOCUMENTO HISTÓRICO pré-FUV v3.0 — ver `truth.json`)
 
 ---
 

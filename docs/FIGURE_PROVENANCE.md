@@ -1,36 +1,36 @@
-# Figure provenance (F0, FUV v2)
+# Figure Provenance (FUV v3.0 — `truth.json`)
 
-Obras: TCC = TCC UESC, BK = livro SpringerBriefs, P1/P2/P3 = artigos. Status: **dados** = gerada a partir de saída de solver do repositório; **esquema** = ilustração sem dados numéricos; **legado** = depende de modelo proxy ou calibrado e não pode sustentar conclusões.
+Obras: **TCC** = TCC UESC (`Entregas-finais/03-TCC-Graduacao-UESC/`), **SB** = livro SpringerBriefs, **AST** = *Aerospace Science and Technology* (em preparação), **EAAI** = *Engineering Applications of Artificial Intelligence* (em preparação).
+
+Status: **dados** = gerada a partir de saída de solver em `truth.json` (FUV v3.0); **esquema** = ilustração geométrica/conceitual sem resultados numéricos de desempenho; **legado** = artefato pré-FUV v3.0 (proibido sustentar conclusões).
+
+## Figuras Ativas (FUV v3.0 — `x_star_fuv_v30.json`)
 
 | Figura | Obras | Script gerador | Fonte dos dados | Status |
-|---|---|---|---|---|
-| `bloch_dispersion_canonical` | BK | `scripts/generate_real_dispersion_figure.py` | `BlochFloquetAnalyzer.compute_dispersion_relation` (Bloch-FEM, x₀) | dados |
-| `parity_plots` | BK, P3, TCC | `scripts/generate_real_fea_figures.py` | `models/surrogate_ensemble/` sobre `data/processed/real_fea_chassis_doe.csv` (teste de cada seed) | dados |
-| `pareto_frontier` | BK, P3, TCC | `scripts/generate_real_fea_figures.py` | `real_fea_chassis_doe.csv` + `t06_optimization_validation.json` | dados |
-| `psd_gevs_vs_payload_response` | BK, P2, TCC | `scripts/generate_real_fea_figures.py` | `spectral_fatigue_and_murakami_results.json` → `psd` (FEA de x\*) | dados |
-| `sota_pareto_spectral_fatigue` | BK | `scripts/generate_real_fea_figures.py` | `spectral_fatigue_and_murakami_results.json` (FLife + Murakami) | dados |
-| `fluxograma_cae` | TCC | `scripts/generate_cae_workflow_figure.py` | — | esquema |
-| `auxetic_cell_geometry` | BK, P1, TCC | `scripts/generate_figures.py` | geometria paramétrica | esquema (conferir convenção de ângulo V04) |
-| `cubesat_1u_isometric_assembly` | BK, P2, TCC | `scripts/generate_scientific_figures.py` | CAD | esquema |
-| `lpbf_am_build_chamber`, `lpbf_am_scan_strategy` | BK, P1, TCC | `scripts/generate_lpbf_additive_manufacturing_figures.py` | — | esquema (o script contém selos "APPROVED"; revisar rótulos) |
-| `lpbf_am_build_strategy_and_hatching` | BK | sem script no repositório | — | esquema, origem a documentar |
-| `interface_cubesat_deployer`, `ppod_explodido` | BK, TCC | sem script no repositório | — | esquema, origem a documentar |
-| `tet10_mesh_refinement_notch_zoom` | BK | `scripts/generate_via_a_figures.py` | malha de demonstração Gmsh, não usada nos resultados | esquema; legenda não pode sugerir verificação |
-| `ppod_separation_shock_srs` | BK | `scripts/generate_scientific_figures.py` | `openradioss_shock_runner.py`: modelo analítico com fator de isolamento fixo 0,25 | **legado** (só com aviso de ilustrativo) |
+| :--- | :--- | :--- | :--- | :---: |
+| `bloch_dispersion_canonical` | TCC, SB, AST | `scripts/generate_real_dispersion_figure.py` | `truth.json` (`bloch_x0`, `F1_bloch_mesh_convergence`, malha 128) | dados |
+| `parity_plots` | TCC, SB, EAAI | `scripts/generate_real_fea_figures.py` | `models/surrogate_ensemble/` sobre `data/processed/real_fea_chassis_doe.csv` ($R^2$ agrupado / 350 pares) | dados |
+| `pareto_frontier` | TCC, SB, EAAI | `scripts/generate_real_fea_figures.py` | `real_fea_chassis_doe.csv` + `data/processed/x_star_fuv_v30.json` (projeção 2D de fronteira 3D) | dados |
+| `psd_gevs_vs_payload_response` | TCC, SB, AST | `scripts/generate_real_fea_figures.py` | `data/processed/x_star_fuv_v30.json` + `artigo_I_psd_curves.json` (atenção: verificar unificação $T=1{,}090$ vs $1{,}092$) | dados |
+| `sota_pareto_spectral_fatigue` | SB | `scripts/generate_real_fea_figures.py` | `truth.json` (`stress_and_fatigue_x_star`, FLife + Murakami) | dados |
+| `cubesat_1u_isometric_assembly` | TCC, SB, AST | `scripts/generate_tcc_schematics_pt.py` / `export_springer_brief_artifacts.py` | geometria do modelo FEA em $\mathbf{x}^*$ (`x_star_fuv_v30.json`) | esquema |
+| `cell_patterns`, `build_orientation` | SB, AST | `scripts/export_springer_brief_artifacts.py` / `export_artigo_I_artifacts.py` | `reentrant_wall_indicator`, `ChassisModelConfig` | esquema |
+| `crossing_design_map`, `homogenization_convergence`, `chassis_convergence`, `transmissibility_function`, `doe_density_frequency`, `surrogate_bias_ablation`, `benchmark_hypervolume`, `tolerance_scatter` | SB, AST, EAAI | `scripts/export_springer_brief_artifacts.py`, `export_artigo_I_artifacts.py`, `export_eaai_artifacts.py` | `truth.json` (FUV v3.0: `F1_*`, `F3_*`) e `data/processed/x_star_fuv_v30.json` | dados |
+| `fluxograma_cae` | TCC | `scripts/generate_cae_workflow_figure.py` | fluxo computacional | esquema |
+| `auxetic_cell_geometry` | TCC | `scripts/generate_figures.py` | geometria paramétrica (cuidado: célula (a) é cruzada) | esquema |
 
-## Livro SpringerBriefs (F6, FUV v2.1)
+## Figuras Legadas / Não Utilizadas nos Manuscritos FUV v3.0
 
-Todas as figuras do livro foram regeneradas na F6; as legadas (`interface_cubesat_deployer`, `ppod_explodido`, `lpbf_am_*`, `tet10_mesh_refinement_notch_zoom`, `ppod_separation_shock_srs`, `phononic_dispersion_bandgap`, `multi_agent_workflow` etc.) não são mais incluídas no texto.
+As seguintes figuras pré-FUV v3.0 **não devem** ser incluídas em manuscritos ativos nem na apresentação de banca:
+- `reports/pareto_frontier.png`, `reports/parity_plots.{png,pdf}` (duplicatas antigas removidas na limpeza FUV v3.0).
+- `ppod_separation_shock_srs` (gerada por `openradioss_shock_runner.py` com fator de isolamento fixo 0,25 — **legado**).
+- `tet10_mesh_refinement_notch_zoom` (malha demonstrativa Gmsh não usada nos resultados FUV v3.0).
+- `phononic_dispersion_bandgap`, `multi_agent_workflow`, `lpbf_am_*` (substituídas ou descontinuadas).
 
-| Figura do livro | Script gerador | Fonte dos dados | Status |
-|---|---|---|---|
-| `cubesat_1u_isometric_assembly` | `scripts/generate_tcc_schematics_pt.py` (`chassis_figure(out, lang="en")`, chamado por `export_springer_brief_artifacts`) | geometria do modelo FEA, padrão de x\* | esquema |
-| `cell_patterns`, `build_orientation` | `scripts/export_springer_brief_artifacts.py` (`figures`) | `reentrant_wall_indicator`, `ChassisModelConfig` | esquema |
-| `crossing_design_map`, `homogenization_convergence`, `chassis_convergence`, `transmissibility_function`, `doe_density_frequency`, `surrogate_bias_ablation`, `benchmark_hypervolume`, `tolerance_scatter` | `scripts/export_springer_brief_artifacts.py` (`data_figures`) | `truth.json`, DoE, `artigo_I_psd_curves.json` | dados |
-| `parity_plots`, `pareto_frontier`, `psd_gevs_vs_payload_response`, `sota_pareto_spectral_fatigue` | `scripts/generate_real_fea_figures.py <livro>/figures en` | ensemble, DoE, `x_star_fuv_v21.json`, `truth.json` (fadiga: FUV v2.1, 3 níveis de tensão) | dados |
-| `bloch_dispersion_canonical` | `scripts/generate_real_dispersion_figure.py` | Bloch-FEM de x₀ | dados |
+## Riscos Registrados
 
-## Riscos registrados
-
-- `scripts/generate_scientific_figures.py` também escreve `psd_gevs_vs_payload_response` e `sota_pareto_spectral_fatigue` com as versões legadas. Rodá-lo depois de `generate_real_fea_figures.py` **sobrescreve as figuras reais**. Até ser corrigido, rodar sempre `generate_real_fea_figures.py` por último.
-- A varredura `tools/scan_legacy.py` aponta rótulos legados dentro de `generate_scientific_figures.py`, `generate_via_a_figures.py`, `build_presentation_pptx.py` e `export_3d_cad_and_viewer.py` (`reports/scan_legacy_F0_baseline.txt`).
+1. **`scripts/generate_scientific_figures.py`** ainda sobrescreve `psd_gevs_vs_payload_response` e `sota_pareto_spectral_fatigue` com versões legadas se executado por último. Sempre executar `scripts/generate_real_fea_figures.py` por último (ou usar `make exports`).
+2. **Divergência de definição identificada na auditoria (`[TCC-01]`, `[TCC-04]`):**
+   - `psd_gevs_vs_payload_response` exibe $T = 1{,}090$ (divisor $14{,}1356\text{ G}_{\text{rms}}$ integrado) enquanto o texto principal usa $T = 1{,}092$ (divisor $14{,}1\text{ G}_{\text{rms}}$ nominal).
+   - `parity_plots` exibe $R^2$ agrupado (*pooled*, 350 pares: `0.898 / 0.919 / 0.897`) enquanto tabelas de resumo reportam média por semente (`0.904 / 0.922 / 0.899`).
+3. **Frescor de PDFs:** Garantir sempre que `timestamp(main.pdf) >= timestamp(figures/*.pdf)` após `make exports`.

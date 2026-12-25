@@ -1,8 +1,10 @@
+> [!WARNING] DOCUMENTO HISTÓRICO (pré-FUV v3.0) — Substituído por `truth.json` (FUV v3.0) e `docs/CANONICAL_PARAMETERS.md`. Mantido apenas para rastreabilidade.
+
 ---
 title: "ADR 0007: Integração SOTA Integral — Fadiga Espectral (FLife/pyLife), Dinâmica Craig-Bampton/SRS (pyYeti), Homogeneização 6x6 (scikit-fem/microgen) e Otimização (pymoo/BoTorch/SALib)"
 domain: "Estruturas Aeroespaciais / Mecânica Computacional / Metamateriais / Otimização Multi-Objetivo"
 date: 2026-10-17
-status: "Aceito"
+status: \"Substituído (pré-FUV v3.0)\"
 tags:
   - adr
   - arquitetura
